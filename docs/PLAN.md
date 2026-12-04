@@ -80,6 +80,13 @@ THE WHOLE SITE IS ONE THREAD. It runs from the top of the page to the bottom, an
 7. THE JOURNAL. How this site was made, one entry for each step, from the first question to today, each with Clive's words and the address of the change on GitHub. It grows with every leg and every later change. Clive's ASIDES go in as well (added 4 Dec), each its own short entry on note paper, marked "An aside": what else he was doing while the site was built, in his words.
 8. CONTRIBUTIONS. One quiet line and a button at the thread's end and at the foot of each procedure. Never a wall. Until Clive gives the link it reads as pending.
 9. MADE THE SAME WAY (added 4 Dec, 17:18, section 1a). Clive's other products, one card each: what it is, who it helps, the era of the method it was made in, and a link. Its own station in the Evidence, and one line pointing to it at the thread's end beside Contributions. The names in the Journey (LineSwiper, Qrious Bee, Fly By Words) come first; any other product only once Clive names it. Until Clive gives an address, a card reads "Address pending". Nothing private: no client's project appears here.
+   THE LIST, from Clive, 4 Dec, 17:26, in his order (his words in quotes; pictures in `docs/EXHIBITS.md`):
+   - SPAM RADIO, https://spamradio.co.uk/ : selected poetry and music; "tested how much I could get ai to make in php snippets". The pasting era's first test.
+   - LINESWIPER, https://lineswiper.com/ : "Turn one thought into a swipeable book"; "helps me expand my thoughts", "my atomic thought engine", "my first serious project after spam radio". The pasting era.
+   - QRIOUS BEE: address pending. The repo era.
+   - FLY BY WORDS: address pending. The relay era; its first VJ came on board on 4 Dec (journal 015).
+   - QRIOUS THERAPY: address pending; what it is and who it helps, in his words, pending.
+   Each card's "who it helps" line is in his words or waits for them; never guessed.
 10. BY THE CLOCK (added 4 Dec, 17:18, section 1a). The whole making of this site on one line of hours, from the journal's own dates and times: the first question, the site live, each leg, each aside. In the Evidence, beside what it cost in sessions.
 
 ## 5. The look (fresh; not the Department's beige and black)

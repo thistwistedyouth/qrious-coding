@@ -18,6 +18,8 @@ Clive, 4 Dec: "Ask for screen shots you can use as we go." He sends them in the 
 | `github-secrets-four-names.png` | The same list a minute later with four names; values never shown | Procedure 5 |
 | `sessions-starting-each-other.png` | Clive's list of sessions: each leg nested under the one that started it, for this site and for Fly By Words (cropped to the relay; the rest of the list held clients' names) | Procedure 8, the relay; the journal |
 | `leg-one-at-work.png` | The first leg of this site at work: the one prompt, then the session saying which leg is its own and getting on with it | Procedure 8; Procedure 4 |
+| `spam-radio-the-player.png` | Spam Radio's player: the title, level bars, a line of poetry, the track Lost Dreams by the pen name Subject Zero, the station buttons | The pasting era (shown there); Made the same way |
+| `lineswiper-the-published-feed.webp` | LineSwiper's published feed: book covers with topic tags, the pen names shown on the public feed, "Expand Your Thinking" | The pasting era (shown there); Made the same way |
 | `fly-by-words-the-same-afternoon.webp` | Fly By Words on Clive's other screen, 4 Dec, while this site was being built: its visuals and controls, nothing private | Journal 015 (an aside); the relay era |
 
 STILL ASKED FOR (`STATUS.md`): the Actions page, skipped then green; a report's first line; the thread on Clive's phone; LineSwiper's list of snippets; Qrious Bee; Fly By Words' front page and a relay board; anything from a year ago.

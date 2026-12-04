@@ -11,9 +11,8 @@ Leg 4 of 8 is DONE (`docs/steps/04-the-procedures.md`, journal 014): the eight p
 
 ## Waiting for Clive (none of it holds the relay back)
 
-- For Made the same way (leg 6): which of his products to show, beyond LineSwiper, Qrious Bee and Fly By Words, and the web address of each. Until then each card reads "Address pending".
-
-- A sentence or two in his own words for each of the three eras: each era's card "In his own words" reads "Statement pending" until then.
+- For Made the same way (leg 6): the web addresses of Qrious Bee, Fly By Words and Qrious Therapy, and a line on who Qrious Therapy helps. Spam Radio and LineSwiper are in (`docs/PLAN.md`, section 4, part 9).
+- A sentence or two in his own words for the repo era and the relay era (the pasting era has his, 17:26): each era's card "In his own words" reads "Statement pending" until then.
 - Check the eras' facts: the pasting era's start is given as his "a year ago", with the oldest dated notes (February 2026) beside it.
 - Consent for the eye-communication video, then its link.
 - The link for voluntary contributions.
