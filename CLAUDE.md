@@ -6,14 +6,15 @@ Purpose: the rules and the map every session needs | Read when: every session, f
 
 **Qrious Coding** (qriouscoding.com) is a free site from the Department of Qrious Threads. It takes a person who copies and pastes snippets of code to building real things with a plan, a repo and a relay of AI sessions. It is an experience to travel through, not a set of ordinary pages: `docs/PLAN.md`, section 3, "Follow the thread".
 
-It is plain files published by GitHub Pages (GitHub's own free hosting for a repo). No WordPress, no database, no server code. **THIS REPO IS PUBLIC: anyone can read every file and every commit message.**
+It is plain files on Clive's own hosting (a 20i package), built and uploaded by GitHub each time a change is saved to `main`. No WordPress, no database, no server code: `docs/PLAN.md`, section 8. **THIS REPO IS PUBLIC: anyone can read every file and every commit message.**
 
 Clive is not a coder. Plain words, exact steps, and explain any jargon the first time. Discuss before doing anything complex. His other projects: the private repo `thistwistedyouth/clive-hub`.
 
 ## Branch, and what a push does
 
 - `main` is the one home. Never force push.
-- A push to `main` is LIVE within a few minutes: GitHub builds the site from `content/` and publishes it. Push once per leg, after the quick round has passed.
+- A push to `main` is LIVE within a few minutes: GitHub builds the site from `content/` and uploads it to the server. Push once per leg, after the quick round has passed.
+- THE SERVER'S LOGIN LIVES ONLY IN GITHUB'S LOCKED SETTINGS (Settings, Secrets and variables, Actions), entered by Clive. A session never asks for it, never prints it and never writes the server's address or username into a file here. Until it is entered the upload step says so and is skipped, and the leg carries on.
 - After the push, open the live address once and look. Say in the report whether the site has the change.
 
 ## Hard rules (no exceptions)

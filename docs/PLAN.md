@@ -8,7 +8,7 @@ Nothing here is built. Clive's own words are in `DECISIONS.md`; this plan is wha
 
 A free site that takes one kind of person on one journey. THE PERSON: someone with ideas and a website who is not a coder and is still copying lines of code from a chat window into their site, as Clive was a year ago. THE JOURNEY: from that to a project in a repo, a rules file, written plans, and a relay of AI sessions that builds while they do something else.
 
-It teaches by three things: THE METHOD in seven short procedures; THE FORMS, the blank files of the method, to copy; THE PROOF, Clive's own projects and this site's own making.
+It teaches by three things: THE METHOD in eight short procedures; THE FORMS, the blank files of the method, to copy; THE PROOF, Clive's own projects and this site's own making.
 
 It is from the Department of Qrious Threads, through a small sub-department, THE OFFICE OF WORKING METHODS. The line under the name: BUILT IN PLAIN WORDS.
 
@@ -25,7 +25,7 @@ It is from the Department of Qrious Threads, through a small sub-department, THE
 
 THE WHOLE SITE IS ONE THREAD. It runs from the top of the page to the bottom, and the visitor travels along it by scrolling, swiping or the arrow keys. There are no menus to learn: the thread is the way through.
 
-- STATIONS sit on the thread, in the order of the journey: the Notice, the three eras, why it matters, the seven procedures, the forms, the evidence, the journal, contributions. A station is a knot of light with a short title.
+- STATIONS sit on the thread, in the order of the journey: the Notice, the three eras, why it matters, the eight procedures, the forms, the evidence, the journal, contributions. A station is a knot of light with a short title.
 - A STATION OPENS IN PLACE as a few cards that swipe sideways, one idea on each, the way Clive's swipe books work. Closing it puts the visitor back on the thread exactly where they were.
 - THE WORLD CHANGES AS YOU TRAVEL, so the journey is felt and not only read. In the pasting era, loose fragments of code drift past, carried one at a time. In the repo era, the fragments gather into an ordered shape. In the relay era, a small light runs along the thread from station to station by itself. All of it slow, quiet and behind the words.
 - THE MAP is the thread in miniature at the edge of the screen: a thin line, a dot for each station, a brighter dot for where you are. Tap a dot to go there.
@@ -41,16 +41,17 @@ THE WHOLE SITE IS ONE THREAD. It runs from the top of the page to the bottom, an
    - THE REPO ERA: Qrious Bee. The project lives on GitHub; sessions build in it; a planning chat thinks while Claude Code builds.
    - THE RELAY ERA: Fly By Words. A rules file, written plans, switches, one prompt that runs many pieces of work in a row.
 3. WHY IT MATTERS. What the method makes possible: pages a person can use with their eyes alone, built in a day and now in use. The video is an exhibit, PENDING until consent is in. It says plainly that the day stood on a year of method.
-4. THE SEVEN PROCEDURES. Each: a Department title and opening line, then plain steps, one thing to do, and what you should see.
+4. THE EIGHT PROCEDURES. Each: a Department title and opening line, then plain steps, one thing to do, and what you should see.
    1. Stop carrying code by hand: put the project in a repo and let the AI work there.
    2. Write the rules once, so every session starts knowing them.
    3. Talk it through before anything is built.
    4. One small brief at a time, with a report you can read.
-   5. Tests and switches, so a mistake cannot take the site down.
-   6. Decisions and ideas written down, so nothing is asked twice or lost.
-   7. The relay: one prompt, each session starting the next.
+   5. The keys stay with you: a saved change uploads itself to the server, and the login is entered by you alone, where no session can read it.
+   6. Tests and switches, so a mistake cannot take the site down.
+   7. Decisions and ideas written down, so nothing is asked twice or lost.
+   8. The relay: one prompt, each session starting the next.
 5. THE FORMS. The kit: the blank rules file, status note, decisions log, ideas list, relay file with one prompt, brief template and report shape, in `kit/`, each explained in a line, with exact steps to copy them and a single download.
-6. THE EVIDENCE. Real pieces from Fly By Words, each with one line on what to notice: a brief, a report, a page of decisions, a relay's order with its times. What it honestly costs is here too: a paid Claude plan, a GitHub account, a domain; and what this fast way of working leaves out (nobody reads the code first, no test copy of the site), which is fine for a new project and not for one with customers.
+6. THE EVIDENCE. Real pieces from Fly By Words, each with one line on what to notice: a brief, a report, a page of decisions, a relay's order with its times. What it honestly costs is here too: a paid Claude plan, a GitHub account, a domain; and what this fast way of working leaves out (nobody reads the code first, no test copy of the site), which is fine for a new project and not for one with customers. Here too: THIS SITE HAS NO WORDPRESS, AND WHY (when a site is changed by saying what you want, the machinery for changing it by hand is not needed); WHEN WORDPRESS IS STILL THE RIGHT TOOL (a client who must edit their own pages, a shop, bookings); and that the method works there as well: Fly By Words is a WordPress plugin built and uploaded this same way.
 7. THE JOURNAL. How this site was made, one entry for each step, from the first question to today, each with Clive's words and the address of the change on GitHub. It grows with every leg and every later change.
 8. CONTRIBUTIONS. One quiet line and a button at the thread's end and at the foot of each procedure. Never a wall. Until Clive gives the link it reads as pending.
 
@@ -79,30 +80,37 @@ THE WHOLE SITE IS ONE THREAD. It runs from the top of the page to the bottom, an
 - No cookies, no analytics, no forms; one line says so.
 - No em dashes. No keys. Nothing private (`CLAUDE.md`).
 
-## 8. Publishing and the domain
+## 8. Publishing: a real server, as for a client
 
-- GitHub Pages, from a build run by GitHub on each push. Clive's one click: Settings, Pages, Source: GitHub Actions (leg 1's report gives the exact clicks).
-- The free address works first. qriouscoding.com is pointed at it in leg 8: the session reads GitHub's own instructions that day, gives Clive the exact records to enter where the domain is kept (20i), and never asks for a login. No hosting package is needed.
+Clive, 4 Dec: "I want to set it up as a website on a server so people can see how they would build for a client." The site is on his own hosting, a Linux package at 20i with qriouscoding.com already attached to it.
+
+- ON EVERY PUSH TO `main` GITHUB BUILDS THE SITE AND UPLOADS IT to the package's web folder, over an encrypted connection (FTP with TLS, the kind every host offers; no SSH is needed).
+- THE LOGIN IS CLIVE'S TO ENTER, ONCE, in GitHub's locked settings for this repo (Settings, Secrets and variables, Actions): the server's address, the username, the password and the folder. Leg 1 names the four entries and gives the exact clicks. The repo is public; those settings are not. A session never sees them, and the server's address and username are never written in a file here.
+- A LOGIN MADE FOR THIS SITE ALONE, if 20i offers one that reaches only this site's folder, is better than the account's main one.
+- NOTHING WAITS FOR IT: until the login is entered, the upload step says so in plain words and is skipped, and the build and the checks still run.
+- AFTER AN UPLOAD the leg reads the live address once and compares it with what it built (`tools/check-live.mjs`). A green run is not proof: say in the report whether the site has it.
+- THE UPLOAD ONLY EVER WRITES INSIDE THE SITE'S OWN FOLDER, and removes only files it put there.
+- The padlock (the free certificate) is switched on by Clive at 20i.
 
 ## 9. The legs (one brief each; the order and the prompt are in `docs/RELAY.md`)
 
-1. THE FOUNDATION (Fable, high). The content's shape, the build, the quick round, publishing; a plain but whole site live at the free address: the Notice, the Index, the journal's first entries. The names every later leg relies on, written into this plan as section 13. The checks of legs 2 to 7 written first.
+1. THE FOUNDATION (Fable, high). The content's shape, the build, the quick round, the upload to the server (section 8) with the exact clicks for Clive; a plain but whole site: the Notice, the Index, the journal's first entries, live as soon as his login is in. The names every later leg relies on, written into this plan as section 13. The checks of legs 2 to 7 written first.
 2. THE THREAD (Fable, high). Section 3 and section 5, whole: the thread, stations, cards, the map, the three worlds, the loose end, the still and script-free forms, a phone and a computer, pictures taken and looked at. THEN THE ONE STOP: Clive travels it and reads the Notice.
 3. THE JOURNEY (Opus, high). The three eras from the real history of Clive's repos (`docs/JOURNEY-NOTES.md`), and Why it matters with its exhibit pending.
-4. THE PROCEDURES (Opus, high). The seven.
+4. THE PROCEDURES (Opus, high). The eight.
 5. THE FORMS (Opus, high). The kit, its station and its download.
-6. THE EVIDENCE (Opus, high). The real pieces, the costs, what the fast way leaves out.
+6. THE EVIDENCE (Opus, high). The real pieces, the costs, what the fast way leaves out, and the cards on WordPress.
 7. THE JOURNAL, CONTRIBUTIONS AND THE NEW MARKS (Opus, high). The journal as the thread's last stretch, "new since your last visit", the contributions line, how a link looks when pasted into a message.
-8. THE WALK, THE DOMAIN AND THE STOP (Opus, high). Four sizes, keyboard alone, Less motion, scripts off, the speed; every snag mended; the exact steps to point qriouscoding.com; one checklist for Clive. THE END.
+8. THE WALK AND THE STOP (Opus, high). Four sizes, keyboard alone, Less motion, scripts off, the speed, the padlock, the live site read against the build; every snag mended; one checklist for Clive. THE END.
 
 ## 10. Decided without asking (Claude, 4 Dec; Clive's to overrule)
 
-1. GitHub Pages and plain files, not WordPress and not a 20i package.
+1. Plain files, not WordPress (Clive: "we are stepping into a new age so should we just break free?"), on his 20i package, uploaded by FTP with TLS and not SSH.
 2. One thread as the whole experience, with a plain Index beside it.
 3. The Office of Working Methods; "Built in plain words".
 4. A night archive: ink, a thread of light, documents on paper.
 5. The three eras are LineSwiper, Qrious Bee and Fly By Words.
-6. Seven procedures, in the order of section 4.
+6. Eight procedures, in the order of section 4.
 7. The kit lives in this repo, in `kit/`.
 8. No pictures made by a machine; slots wait for his own.
 9. One stop, after leg 2.

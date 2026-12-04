@@ -22,14 +22,14 @@ Purpose: how the site is built by sessions that start each other | Read when: yo
 5. THE FORMS (Opus, high).
 6. THE EVIDENCE (Opus, high).
 7. THE JOURNAL, CONTRIBUTIONS AND THE NEW MARKS (Opus, high).
-8. THE WALK, THE DOMAIN AND THE STOP (Opus, high). THE END.
+8. THE WALK AND THE STOP (Opus, high). THE END.
 
 ## What Clive does
 
 - TO BEGIN: paste the prompt (Fable, high), best in Claude Code on the web, where a session carries on through a power cut.
-- WHEN LEG 1's REPORT ASKS: one click on GitHub (Settings, Pages, Source: GitHub Actions).
+- WHEN LEG 1's REPORT ASKS: enter the server's login in GitHub's locked settings (four entries, exact clicks in the report), and switch on the padlock at 20i. Never paste a password into a chat.
 - AFTER LEG 2: travel the thread at the address its report gives, read the Notice, say what to change or paste the prompt again (Opus, high).
-- AFTER LEG 8: enter the records its report gives where the domain is kept, and walk the checklist.
+- AFTER LEG 8: walk the checklist.
 - TO PAUSE: stop the session that is running. To go on: paste the prompt.
 
 ## The prompt (the same for every leg)

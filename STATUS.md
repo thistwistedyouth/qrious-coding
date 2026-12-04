@@ -2,14 +2,13 @@
 
 ## Now (2026-12-04)
 
-The repo holds the plan and the relay, nothing else. Nothing is built and nothing is published. Clive has bought qriouscoding.com (at 20i) and made this repo.
+The repo holds the plan and the relay, nothing else. Nothing is built and nothing is uploaded. Clive has bought qriouscoding.com, made this repo, and made a Linux hosting package for the domain at 20i.
 
 ## Next
 
-1. Clive pastes the prompt in `docs/RELAY.md` into Claude Code (Fable, high). Leg 1 builds the foundation and publishes a plain first version at the free GitHub address.
-2. Clive's one click, when leg 1's report asks: Settings, Pages, Source: GitHub Actions.
-3. THE ONE STOP is after leg 2: Clive looks at the thread and reads the Notice, then pastes the prompt again.
-4. The domain is pointed at the site in leg 8, with exact steps. Until then NOTHING IS NEEDED AT 20i: no hosting package.
+1. Clive pastes the prompt in `docs/RELAY.md` into Claude Code (Fable, high). Leg 1 builds the foundation and the upload.
+2. Clive, when leg 1's report gives the clicks: the server's login into GitHub's locked settings (four entries), and the padlock on at 20i. No SSH is needed.
+3. THE ONE STOP is after leg 2: Clive travels the thread at qriouscoding.com and reads the Notice, then pastes the prompt again (Opus, high).
 
 ## Waiting for Clive (none of it holds the relay back)
 
