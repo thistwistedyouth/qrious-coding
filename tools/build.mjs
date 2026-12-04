@@ -66,7 +66,7 @@ function cardsHtml(station, level = 2) {
   return station.cards
     .map(
       (card, n) =>
-        `<section class="card sheet" data-card="${n + 1}">${card.heading ? `<h${level}>${inline(card.heading)}</h${level}>` : ''}${card.html}</section>`,
+        `<section class="card sheet${/^Watch for\b/i.test(card.heading || '') ? ' sheet-watch' : ''}" data-card="${n + 1}">${card.heading ? `<h${level}>${inline(card.heading)}</h${level}>` : ''}${card.html}</section>`,
     )
     .join('\n');
 }

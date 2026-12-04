@@ -290,6 +290,17 @@ const LEGS = {
       });
       check(!bad.length, 'Leg 4: every procedure has numbered steps and "you should see".', `Leg 4: missing numbered steps or "you should see": ${bad.join(', ')}`);
     },
+    // Added by leg 4 itself (docs/steps/04-the-procedures.md).
+    () => {
+      const procs = stations.filter((s) => s.section === 'procedures');
+      const bad = procs.filter((s) => !s.cards.length || !/^Watch for\b/i.test(s.cards[s.cards.length - 1].heading || '') || s.meta.exhibit);
+      check(!bad.length, 'Leg 4: every procedure ends with a Watch for card.', `Leg 4: the last card is not "Watch for" (or a top-line exhibit follows it) in: ${bad.map((s) => s.file).join(', ')}`);
+    },
+    () => {
+      const named = [...textOf('procedures').matchAll(/^\s*!\[[^\]]*\]\(([^)\s"]+)/gm)].map((m) => m[1]).filter((n) => !/^(https?:)?\//.test(n));
+      const missing = named.filter((n) => !fs.existsSync(path.join(CONTENT, 'exhibits', n)));
+      check(!missing.length, `Leg 4: every picture a procedure shows is in content/exhibits (${named.length}).`, `Leg 4: pictures not in content/exhibits: ${missing.join(', ')}`);
+    },
   ],
   5: [
     // The forms (docs/PLAN.md, section 4, part 5)

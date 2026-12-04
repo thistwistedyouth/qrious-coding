@@ -117,6 +117,17 @@ export function renderCard(lines) {
       heading = t.slice(3);
       continue;
     }
+    // A picture alone on its line (leg 4): ![what it shows](file in content/exhibits "caption").
+    // A tap opens it full size, for a wide screenshot on a small phone.
+    const pic = t.match(/^!\[([^\]]*)\]\(([^)\s"]+)(?:\s+"([^"]*)")?\)$/);
+    if (pic) {
+      flushPara();
+      flushList();
+      const src = /^(https?:)?\//.test(pic[2]) ? pic[2] : `/exhibits/${pic[2]}`;
+      const caption = pic[3] ? `<figcaption>${inline(pic[3])}</figcaption>` : '';
+      out.push(`<figure class="exhibit card-picture" data-exhibit="picture"><a href="${escapeHtml(src)}" title="Open the picture full size"><img src="${escapeHtml(src)}" alt="${escapeHtml(pic[1])}" loading="lazy" decoding="async"></a>${caption}</figure>`);
+      continue;
+    }
     const ul = t.match(/^[-*]\s+(.*)$/);
     const ol = t.match(/^\d+[.)]\s+(.*)$/);
     if (ul || ol) {

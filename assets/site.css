@@ -390,6 +390,21 @@ html:has(body.home) { scroll-snap-type: y mandatory; scroll-padding-top: var(--m
 .sheet-exhibit .exhibit-pending { border-color: var(--paper-dim); }
 .sheet-exhibit figcaption { color: var(--paper-dim); }
 
+/* A picture inside a card (leg 4): kept short enough that the card still fits. */
+.sheet .card-picture { margin: 0.25rem 0 0.9rem; }
+.sheet .card-picture img { display: block; max-height: 34svh; width: auto; max-width: 100%; border: 1px solid var(--paper-edge); }
+.sheet .card-picture figcaption { margin-top: 0.4rem; color: var(--paper-dim); font-size: 0.85rem; }
+/* The Watch for card that ends every procedure: a red rule and a stamped heading. */
+.sheet-watch { border-top: 4px solid var(--stamp); }
+.sheet.sheet-watch h2, .station-cards > .sheet.sheet-watch h4 {
+  font-family: var(--type);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--stamp);
+  border-bottom-color: var(--stamp);
+}
+
 .card-controls { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 44px; }
 .card-meter { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.35rem; }
 .card-count { margin: 0; font-family: var(--type); font-size: 0.72rem; letter-spacing: 0.06em; color: var(--moon-dim); text-align: center; }

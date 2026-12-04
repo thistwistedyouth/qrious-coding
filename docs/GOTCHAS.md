@@ -34,6 +34,22 @@ HOW THEY ARE USED: every procedure ends with a WATCH FOR card drawn from here, i
 
 12. THE CHEAPEST TIME TO CHANGE YOUR MIND IS BEFORE THE BUILD. HAPPENED: this site's hosting changed from GitHub's free pages to a real server, and seven procedures became eight, in a few minutes of notes, because nothing had been built yet (`content/journal/006-a-real-server.md`).
 
+## Procedure 2, Write the rules once
+
+14. THE RULES FILE THAT GREW TOO LONG. What you see: sessions slower to start, and rules near the bottom followed less well. Why: every lesson became a line and the file only grew. The fix: keep the rules file to the rules and point to longer notes for the rest. HAPPENED: Fly By Words, where the plugin's own rules file was cut back to under about 40 KB, the long form moved to a folder of notes with a check that no line was lost (30 Nov 2026).
+
+## Procedure 4, One small brief at a time
+
+15. ONE NOTE, THREE BRIEFS. What you see: a session trying to do several things at once, none done well. The fix: when a note holds several changes, one brief each. HAPPENED: Fly By Words, Clive's note after trying a page on his phone became three briefs (210 to 212), built one after another.
+
+## Procedure 6, Tests and switches
+
+16. TESTS THAT COST MORE THAN THEY CATCH. What you see: sessions spending most of their time running long tests. The fix: the quick round every time; long tests once at the end of a batch, or when asked (it spends less power too). HAPPENED: Fly By Words, 30 Nov and 1 Dec 2026: the long browser tests were set to wait until Clive asks; and on his Windows computer the antivirus stopped the test server, so some long tests could not run there at all.
+
+## Procedure 7, Decisions and ideas written down
+
+17. THE OLD DECISION STILL FOLLOWED. What you see: a session doing what was said last week, not today. Why: the new decision went in as a new line and the old one still stood. The fix: say which line a new decision replaces, and mark the old one. HAPPENED: Fly By Words, 30 Nov 2026, the rule on when to run the long tests changed twice in a day; the new line names the one it replaces.
+
 ## And one that is not a snag
 
 13. THE NAME YOU WANT MAY BE GONE. qriouscode.com was taken, and unused. Have a second name ready.
