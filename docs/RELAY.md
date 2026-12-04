@@ -18,7 +18,7 @@ Purpose: how the site is built by sessions that start each other | Read when: yo
 1. THE FOUNDATION (Fable, high). DONE 2026-12-04: the build, the quick round with the checks of legs 2 to 7, the upload waiting for Clive's login, a plain site; run on Opus 5.5, not Fable.
 2. THE THREAD (Fable, high). DONE 2026-12-04: the thread of knots that open in place, the map, the three worlds, the loose end, the site's own fonts and the whole look; run on Opus 5.5, not Fable. THEN THE ONE STOP.
 3. THE UNDERTAKING AND THE JOURNEY (Opus, high). DONE 2026-12-04: the Undertaking as the second station with its key and the dimmer thread beyond, the Notice's stamp and way on, the three eras and Why it matters from the repos' own dates (`docs/steps/03-the-undertaking-and-the-journey.md`); run on Opus 5.5, as named.
-4. THE PROCEDURES (Opus, high).
+4. THE PROCEDURES (Opus, high). DONE 2026-12-04: the eight procedures, each with plain steps, "you should see" and Watch for cards from `docs/GOTCHAS.md`, Clive's pictures inside the cards (`docs/steps/04-the-procedures.md`); run on Opus 5.5, as named.
 5. THE FORMS (Opus, high).
 6. THE EVIDENCE (Opus, high).
 7. THE JOURNAL, CONTRIBUTIONS AND THE NEW MARKS (Opus, high).

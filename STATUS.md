@@ -2,12 +2,12 @@
 
 ## Now (2026-12-04)
 
-Leg 3 of 8 is DONE (`docs/steps/03-the-undertaking-and-the-journey.md`, journal 013): the Undertaking is the second station, with its key (the date kept on the visitor's device only) and a dimmer thread beyond until it is made; the Notice's stamp reads "Free, on one condition"; the three eras and Why it matters are written from the repos' own dates and counts. Leg 4, THE PROCEDURES (Opus, high), is next and is started by leg 3.
+Leg 4 of 8 is DONE (`docs/steps/04-the-procedures.md`, journal 014): the eight procedures are on the thread, each with plain steps, "you should see", and red-ruled Watch for cards drawn from `docs/GOTCHAS.md` (four new lines from Fly By Words); Clive's screenshots sit inside the cards they explain, a tap opening each full size. Leg 5, THE FORMS (Opus, high), is next and is started by leg 4.
 
 ## Next
 
-1. Leg 4: the eight procedures, each ending in a Watch for card from `docs/GOTCHAS.md`, with Clive's pictures from `docs/EXHIBITS.md`.
-2. Then legs 5 to 8 by the relay; the walk and the stop at leg 8.
+1. Leg 5: the kit in `kit/`, its station and one download; the rules file and brief template begin with WHO DOES THIS HELP?, the undertaking as the kit's first page. The procedures already point "further along the thread" to it.
+2. Then legs 6 to 8 by the relay; the walk and the stop at leg 8.
 
 ## Waiting for Clive (none of it holds the relay back)
 
@@ -22,8 +22,10 @@ Leg 3 of 8 is DONE (`docs/steps/03-the-undertaking-and-the-journey.md`, journal 
 - [x] Leg 1, the foundation
 - [x] Leg 2, the thread, and the one stop (stations you flick through)
 - [x] Leg 3, the Undertaking and the Journey
-- [ ] Try it: on the thread, press "I undertake this"; you should see the stamp with today's date and the thread beyond brighten. Press "Forget it on this device"; the key comes back and the stations beyond dim with one line.
-- [ ] Legs 4 to 8
+- [x] Leg 4, the procedures
+- [ ] Try it: on the thread, flick down to The keys stay with you and swipe to the last cards; you should see red-ruled Watch for cards with your own screenshots. Tap one; it opens full size.
+- [ ] Try it: press "I undertake this" on the second station; you should see the stamp with today's date and the thread beyond brighten.
+- [ ] Legs 5 to 8
 
 ## Known issues
 
