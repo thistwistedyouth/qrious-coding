@@ -30,7 +30,7 @@ You should see: the file on your project's page, short enough to read in two min
 You should see: your own rules, said back to you, without you pasting them. If one is missing or wrong, the file is not clear yet: say what to change and let the session mend it.
 
 ## Let it grow, a line at a time
-When a session gets the same thing wrong twice, a rule is missing: add one line. The blank rules file is in the Forms, further along the thread, and [this site's own rules file](https://github.com/thistwistedyouth/qrious-coding/blob/main/CLAUDE.md) is public for anyone to read.
+When a session gets the same thing wrong twice, a rule is missing: add one line. The blank rules file is in [the Forms](/forms/1-the-kit/), further along the thread, and [this site's own rules file](https://github.com/thistwistedyouth/qrious-coding/blob/main/CLAUDE.md) is public for anyone to read.
 
 ## Watch for: the rules file that grew too long
 What you see: sessions slower to start, and the rules near the bottom followed less well. Why: every lesson became a line, and the file only ever grew. HAPPENED on Fly By Words: the plugin's own rules file was cut back to under about 40 KB, with the long version moved into a folder of notes and a check that no line was lost on the way. The fix: keep the rules file to the rules, and point from it to longer notes for the rest.

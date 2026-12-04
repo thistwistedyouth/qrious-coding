@@ -8,6 +8,7 @@ import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { ROOT, CONTENT, SITE, loadContent, parseFile } from './lib.mjs';
 import { build } from './build.mjs';
+import { readZip } from './zip.mjs';
 
 const results = [];
 const pass = (msg) => results.push({ ok: true, msg });
@@ -311,6 +312,35 @@ const LEGS = {
     },
     () => check(!!pageFor('/downloads/qrious-coding-kit.zip'), 'Leg 5: the kit downloads in one go.', 'Leg 5: /downloads/qrious-coding-kit.zip is not built.'),
     () => check(filesIn('forms').length >= 1, 'Leg 5: the Forms station is written.', 'Leg 5: content/forms is empty.'),
+    // Added by leg 5 itself (docs/steps/05-the-forms.md).
+    () => {
+      const bad = ['CLAUDE.md', 'BRIEF.md'].filter((f) => {
+        const p = path.join(ROOT, 'kit', f);
+        return !fs.existsSync(p) || !read(p).replace(/^﻿/, '').startsWith('WHO DOES THIS HELP?');
+      });
+      check(!bad.length, 'Leg 5: the blank rules file and the blank brief begin with WHO DOES THIS HELP?', `Leg 5: not beginning with WHO DOES THIS HELP?: ${bad.join(', ')}`);
+    },
+    () => {
+      const zipFile = path.join(SITE, 'downloads', 'qrious-coding-kit.zip');
+      let files = [];
+      try {
+        files = readZip(fs.readFileSync(zipFile));
+      } catch {}
+      const kit = fs.existsSync(path.join(ROOT, 'kit')) ? fs.readdirSync(path.join(ROOT, 'kit')) : [];
+      const names = files.map((f) => f.name.replace(/^qrious-coding-kit\//, ''));
+      const ok =
+        files.length &&
+        files.every((f) => f.ok && f.name.startsWith('qrious-coding-kit/')) &&
+        /UNDERTAKING/.test(names[0]) &&
+        kit.every((f) => names.includes(f) && files[names.indexOf(f)].data.equals(fs.readFileSync(path.join(ROOT, 'kit', f))));
+      check(ok, `Leg 5: the zip opens, the undertaking first, with every form in kit/ (${files.length} files).`, 'Leg 5: the zip does not open whole, or the undertaking is not its first file, or a form is missing from it.');
+    },
+    () => {
+      const bad = stations
+        .filter((s) => s.section === 'forms')
+        .filter((s) => !s.cards.length || !/^Watch for\b/i.test(s.cards[s.cards.length - 1].heading || '') || !/<ol>/.test(s.cards.map((c) => c.html).join('')) || !/you should see/i.test(s.cards.map((c) => c.html).join('')));
+      check(!bad.length, 'Leg 5: the Forms have numbered steps, "you should see" and a Watch for card last.', `Leg 5: steps, "you should see" or the last Watch for card missing in: ${bad.map((s) => s.file).join(', ')}`);
+    },
   ],
   6: [
     // The evidence (docs/PLAN.md, section 4, part 6)

@@ -7,6 +7,7 @@ import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { ROOT, CONTENT, SITE, SECTIONS, loadContent, escapeHtml, inline, longDate } from './lib.mjs';
+import { makeZip } from './zip.mjs';
 
 const REPO = 'https://github.com/thistwistedyouth/qrious-coding';
 
@@ -131,6 +132,17 @@ export function build() {
   fs.mkdirSync(SITE, { recursive: true });
   copyDir(path.join(ROOT, 'assets'), path.join(SITE, 'assets'));
   copyDir(path.join(CONTENT, 'exhibits'), path.join(SITE, 'exhibits'));
+
+  // The kit (leg 5, docs/steps/05-the-forms.md): each blank form readable at
+  // /kit/<file>, and all of them in one zip, the undertaking first.
+  const kitDir = path.join(ROOT, 'kit');
+  if (fs.existsSync(kitDir)) {
+    copyDir(kitDir, path.join(SITE, 'kit'));
+    const kitFiles = fs.readdirSync(kitDir).filter((f) => fs.statSync(path.join(kitDir, f)).isFile()).sort();
+    const zip = makeZip(kitFiles.map((f) => ({ name: `qrious-coding-kit/${f}`, data: fs.readFileSync(path.join(kitDir, f)) })));
+    fs.mkdirSync(path.join(SITE, 'downloads'), { recursive: true });
+    fs.writeFileSync(path.join(SITE, 'downloads', 'qrious-coding-kit.zip'), zip);
+  }
 
   const pages = [];
   const add = (rel, html, url) => {
@@ -291,7 +303,8 @@ ${SECTIONS.filter((sec) => stations.some((s) => s.section === sec.key))
     'sitemap.xml',
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `<url><loc>${address}${p}</loc></url>`).join('\n')}\n</urlset>\n`,
   );
-  write('.htaccess', 'DirectoryIndex index.html\nErrorDocument 404 /404.html\nOptions -Indexes\n');
+  // The kit's forms open to read in the browser, as plain text (leg 5).
+  write('.htaccess', 'DirectoryIndex index.html\nErrorDocument 404 /404.html\nOptions -Indexes\nAddType text/plain .md\nAddCharset UTF-8 .md\n');
   write('build.json', JSON.stringify({ build, lastMadeLonger: lastDate, pages }, null, 2) + '\n');
 
   return { stations, pages, build };

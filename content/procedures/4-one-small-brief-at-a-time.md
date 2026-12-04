@@ -12,7 +12,7 @@ A brief is one short file for one piece of work: who it helps, what to build, wh
 ## Step 1: the brief, then the build
 1. Start a session on your project.
 2. Type: "Write the brief for the next piece of the plan in docs/steps, starting with WHO DOES THIS HELP?, then build it."
-3. Or fill in the blank brief yourself: it is in the Forms, further along the thread.
+3. Or fill in the blank brief yourself: it is in [the Forms](/forms/1-the-kit/), further along the thread.
 You should see: a new file in `docs/steps/` you can read in a minute, then the work starting.
 
 ## Small enough to check

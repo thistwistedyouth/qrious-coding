@@ -175,7 +175,7 @@ THE CONTENT
 THE ADDRESSES
 - A station's address is its part and file name: `content/journal/007-the-foundation.md` is `/journal/007-the-foundation/`. Never renamed once live; a replaced file is retired and its old address may point on.
 - `/` the Notice and the thread; `/index/` the plain Index; `/<part>/` each part's list; `/404.html`; `/build.json` (the save it was built from, the date the thread was last made longer, every page); `/sitemap.xml`; `/robots.txt`; `/.htaccess`.
-- `/assets/` is copied from the repo's `assets/`: styles in `/assets/site.css`, the thread's script in `/assets/site.js` (home page only, and only an extra), the site's own fonts in `/assets/fonts/` with their licences. `/exhibits/` from `content/exhibits/`. Leg 5's kit: `/kit/<file>` and `/downloads/qrious-coding-kit.zip`.
+- `/assets/` is copied from the repo's `assets/`: styles in `/assets/site.css`, the thread's script in `/assets/site.js` (home page only, and only an extra), the site's own fonts in `/assets/fonts/` with their licences. `/exhibits/` from `content/exhibits/`. Leg 5's kit (`docs/steps/05-the-forms.md`): `kit/` in the repo holds nine flat files, `00-UNDERTAKING.md` and `01-READ-ME.md` first, then the seven forms (`CLAUDE.md` and `BRIEF.md` begin with `WHO DOES THIS HELP?`); the build copies them to `/kit/<file>` (served as plain text by `.htaccess`) and zips them, inside one folder `qrious-coding-kit/`, to `/downloads/qrious-coding-kit.zip` (`tools/zip.mjs`, a fixed date inside so the same kit makes the same file).
 - Filing numbers: `OWM/<part code>/<nnn>`; the codes are NOT, UND, JNY, PRC, FRM, EVD, JNL.
 
 THE MARKS IN THE PAGES (scripts and checks find things by these)
