@@ -160,9 +160,10 @@ export function build() {
       ? `<a class="next-cue" href="#station-${next.id}"><span class="filing">Next</span> <span class="next-title">${inline(next.title)}</span></a>`
       : `<a class="next-cue" href="#loose-end"><span class="filing">Next</span> <span class="next-title">The loose end</span></a>`;
     const pips = n > 1 ? `<span class="pips" aria-hidden="true">${'<span></span>'.repeat(n)}</span>` : '';
-    return `<li class="station" id="station-${s.id}" data-station="${s.id}" data-section="${s.section}" data-world="${s.world}"${beyond ? ' data-beyond' : ''}>
+    const aside = s.meta.kind === 'aside';
+    return `<li class="station${aside ? ' is-aside' : ''}" id="station-${s.id}" data-station="${s.id}" data-section="${s.section}" data-world="${s.world}"${beyond ? ' data-beyond' : ''}>
 <section class="knot" aria-labelledby="title-${s.id}">
-<header class="knot-head"><span class="knot-dot" aria-hidden="true"></span><p class="filing"><span class="part-name">${escapeHtml(s.sectionTitle)}</span> <span>${escapeHtml(s.filing)}</span></p><h3 class="station-title" id="title-${s.id}">${inline(s.title)}</h3>${line}${condition}</header>
+<header class="knot-head"><span class="knot-dot" aria-hidden="true"></span><p class="filing"><span class="part-name">${escapeHtml(s.sectionTitle)}</span> <span>${escapeHtml(s.filing)}</span>${aside ? '<span class="aside-mark">An aside</span>' : ''}</p><h3 class="station-title" id="title-${s.id}">${inline(s.title)}</h3>${line}${condition}</header>
 <div class="station-cards" data-station-cards="${s.id}" tabindex="0" role="group" aria-label="${escapeHtml(s.title)}: ${n} ${n === 1 ? 'card' : 'cards'}${n > 1 ? ', swipe sideways' : ''}">
 ${cardsHtml(s, 4)}${exhibit}
 </div>

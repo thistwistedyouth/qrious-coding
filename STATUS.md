@@ -2,7 +2,7 @@
 
 ## Now (2026-12-04)
 
-Leg 4 of 8 is DONE (`docs/steps/04-the-procedures.md`, journal 014): the eight procedures are on the thread, each with plain steps, "you should see", and red-ruled Watch for cards drawn from `docs/GOTCHAS.md` (four new lines from Fly By Words); Clive's screenshots sit inside the cards they explain, a tap opening each full size. Leg 5, THE FORMS (Opus, high), is next and is started by leg 4.
+Leg 4 of 8 is DONE (`docs/steps/04-the-procedures.md`, journal 014): the eight procedures are on the thread, each with plain steps, "you should see", and red-ruled Watch for cards drawn from `docs/GOTCHAS.md` (four new lines from Fly By Words); Clive's screenshots sit inside the cards they explain, a tap opening each full size. Leg 5, THE FORMS (Opus, high), is next and is started by leg 4. At 17:14 Clive's asides joined the journal (journal 015, `kind: aside`, rule in `CLAUDE.md`).
 
 ## Next
 

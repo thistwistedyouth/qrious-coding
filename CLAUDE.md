@@ -29,6 +29,7 @@ Clive is not a coder. Plain words, exact steps, and explain any jargon the first
 - **Nothing is stored about a visitor.** No cookies, no analytics, no forms. The one thing kept is on the visitor's own device (which stations they have seen), and the site says so.
 - **The content is plain text files in `content/`.** Adding a file adds a page with the design applied. A session never makes Clive touch the layout to add words.
 - **The journal is part of the work.** Every leg adds one entry to `content/journal/`: the date, what Clive asked in his own words, what was built, and the address of the change on GitHub.
+- **Clive's asides go in too.** A thought he mentions in passing (what else he is working on, how it feels, what he noticed) becomes its own short journal entry, `kind: aside`, in his own words, added by whichever session hears it, with any picture he sends (checked for anything private first, and a line in `docs/EXHIBITS.md`). Clive, 4 Dec: "My aside thoughts can also be included so if I give them to you please throw them into the site as you see fit."
 - **Watch for.** Every procedure ends with a WATCH FOR card drawn from `docs/GOTCHAS.md`. Only real snags go in. When something trips a leg or Clive, add it there the same day.
 - Retire, do not delete: content that is replaced moves to `content/retired/` with a line saying why.
 - Nothing is built that is not in `docs/PLAN.md` or a brief in `docs/steps/`. A quick idea costs one line in `IDEAS.md` first.

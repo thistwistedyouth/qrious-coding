@@ -385,6 +385,23 @@ html:has(body.home) { scroll-snap-type: y mandatory; scroll-padding-top: var(--m
   .station-cards > .sheet { overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--paper-edge) transparent; }
   .station-cards > .sheet.has-more { box-shadow: 0 1px 0 var(--paper-edge), 0 14px 34px rgba(0, 0, 0, 0.4), inset 0 -2.6rem 1.6rem -1.6rem rgba(29, 27, 23, 0.22); }
 }
+/* AN ASIDE (kind: aside): one of Clive's thoughts in passing, on note paper
+   with a margin rule, marked "An aside" beside its filing number. */
+.aside-mark {
+  color: var(--moon);
+  border: 1px solid var(--moon-dim);
+  border-radius: 999px;
+  padding: 0 0.55rem;
+  font-style: normal;
+}
+.is-aside .station-title { font-weight: 500; font-style: italic; letter-spacing: -0.01em; }
+.is-aside .station-cards > .sheet {
+  background-color: #f3e7bf;
+  background-image:
+    linear-gradient(90deg, transparent 0 0.85rem, rgba(157, 59, 42, 0.35) 0.85rem calc(0.85rem + 1px), transparent calc(0.85rem + 1px)),
+    repeating-linear-gradient(180deg, transparent 0 1.75rem, rgba(107, 100, 85, 0.12) 1.75rem calc(1.75rem + 1px));
+}
+.is-aside .station-cards > .sheet::after { display: none; }
 [data-ready] .station-cards > .sheet:not(.is-shown) { opacity: 0.62; transform: scale(0.97); }
 .sheet-exhibit .exhibit { margin: 0; }
 .sheet-exhibit .exhibit-pending { border-color: var(--paper-dim); }
