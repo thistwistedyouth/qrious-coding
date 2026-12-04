@@ -1,5 +1,7 @@
 # Decisions (one line each, newest first; Clive's own words in quotes)
 
+- 2026-12-04, 17:18: INSPIRE BY WHAT WAS BUILT AND HOW FAST; POINT ON TO HIS OTHER PRODUCTS; AI USED WELL, FOR "our intelligence and kindness"; IDEAS THOUGHT THROUGH: "Imagine chopping a tree down and burning it for no good reason.. or to make some quick cash, is that really what you want?" (`docs/PLAN.md`, section 1a, and section 4, parts 9 Made the same way and 10 By the clock, for legs 6 and 7; journal 016).
+
 - 2026-12-04, 17:14: HIS ASIDES GO IN THE JOURNAL: "I love the way you update my site like a diary time line. My aside thoughts can also be included so if I give them to you please throw them into the site as you see fit." Each is its own entry, `kind: aside` (rule in `CLAUDE.md`); the first is journal 015.
 - 2026-12-04, 16:53: THE UNDERTAKING'S FOUR LINES AND HOW IT WORKS ARE APPROVED: "ok lets go with this" (`docs/PLAN.md`, section 4, 1a).
 - 2026-12-04, 16:49: AT THE STOP, STATIONS YOU FLICK THROUGH: "the steps could be swipable and a bit more nicely styled and easy to flick down to the next step fully visable but looking good". Each station is now one screen with its cards showing (`docs/steps/02b-stations-you-flick.md`).

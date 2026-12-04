@@ -24,6 +24,13 @@ It is from the Department of Qrious Threads, through a small sub-department, THE
 - HONEST ABOUT ITSELF: the site says what its own making cost, in sessions (the Evidence).
 - NO FIGURE ABOUT ENERGY OR WATER WITHOUT ITS SOURCE NAMED BESIDE IT. Without one, say it in words.
 
+Clive, 4 Dec, 17:18: "It should inspire people what has been built and on what time scale this journey is a good example but should link and promote my other products and ethos of helping others. and using ai well to reduce energy consumption and improve our intelligence and kindness. That ideas should be well thought out and serve a puirpose. Imagine chopping a tree down and burning it for no good reason.. or to make some quick cash, is that really what you want?"
+
+- IT INSPIRES BY SHOWING, NOT BY TELLING: what was built, and how long it took, by the clock (from the first question at 14:14 to each leg, from the journal's own times). The time is the proof; no boast is added to it.
+- AN IDEA IS THOUGHT THROUGH AND SERVES A PURPOSE before any machine runs. HIS PICTURE FOR WHY: a tree cut down and burned for no good reason, or for quick cash. A session spent on nothing is that tree. Use his picture where the reason is given; keep it a question, as he asked it, never a scolding.
+- AI USED WELL MAKES US SHARPER AND KINDER, not lazier: the aim, in his words, is to "improve our intelligence and kindness", and to use less energy by thinking first.
+- IT POINTS ON TO HIS OTHER WORK that helps people: each of his products, what it is, who it helps, and a link (section 4, part 9). Shown as proof the method works, in the Department's quiet voice, never as an advert.
+
 ## 2. What it must be (Clive)
 
 - "Clear for all", and it must "just run".
@@ -72,6 +79,8 @@ THE WHOLE SITE IS ONE THREAD. It runs from the top of the page to the bottom, an
 6. THE EVIDENCE. Real pieces from Fly By Words, each with one line on what to notice: a brief, a report, a page of decisions, a relay's order with its times. What it honestly costs is here too: a paid Claude plan, a GitHub account, a domain; and what this fast way of working leaves out (nobody reads the code first, no test copy of the site), which is fine for a new project and not for one with customers. Here too: THIS SITE HAS NO WORDPRESS, AND WHY (when a site is changed by saying what you want, the machinery for changing it by hand is not needed); WHEN WORDPRESS IS STILL THE RIGHT TOOL (a client who must edit their own pages, a shop, bookings); and that the method works there as well: Fly By Words is a WordPress plugin built and uploaded this same way.
 7. THE JOURNAL. How this site was made, one entry for each step, from the first question to today, each with Clive's words and the address of the change on GitHub. It grows with every leg and every later change. Clive's ASIDES go in as well (added 4 Dec), each its own short entry on note paper, marked "An aside": what else he was doing while the site was built, in his words.
 8. CONTRIBUTIONS. One quiet line and a button at the thread's end and at the foot of each procedure. Never a wall. Until Clive gives the link it reads as pending.
+9. MADE THE SAME WAY (added 4 Dec, 17:18, section 1a). Clive's other products, one card each: what it is, who it helps, the era of the method it was made in, and a link. Its own station in the Evidence, and one line pointing to it at the thread's end beside Contributions. The names in the Journey (LineSwiper, Qrious Bee, Fly By Words) come first; any other product only once Clive names it. Until Clive gives an address, a card reads "Address pending". Nothing private: no client's project appears here.
+10. BY THE CLOCK (added 4 Dec, 17:18, section 1a). The whole making of this site on one line of hours, from the journal's own dates and times: the first question, the site live, each leg, each aside. In the Evidence, beside what it cost in sessions.
 
 ## 5. The look (fresh; not the Department's beige and black)
 
@@ -118,8 +127,8 @@ Clive, 4 Dec: "I want to set it up as a website on a server so people can see ho
 3. THE UNDERTAKING AND THE JOURNEY (Opus, high). FIRST the Undertaking (section 4, 1a): its station, its key, the Notice's stamp and way on, the dimmed thread, the script-free form. THEN the three eras from the real history of Clive's repos (`docs/JOURNEY-NOTES.md`), and Why it matters with its exhibit pending.
 4. THE PROCEDURES (Opus, high). The eight.
 5. THE FORMS (Opus, high). The kit, its station and its download. The blank rules file and the brief template both begin with WHO DOES THIS HELP?, and the kit carries the undertaking as its first page.
-6. THE EVIDENCE (Opus, high). The real pieces, the costs, what the fast way leaves out, the cards on WordPress, and WHAT THIS SITE COST TO MAKE, counted honestly in sessions from the journal and the repo.
-7. THE JOURNAL, CONTRIBUTIONS AND THE NEW MARKS (Opus, high). The journal as the thread's last stretch, "new since your last visit", the contributions line, how a link looks when pasted into a message.
+6. THE EVIDENCE (Opus, high). The real pieces, the costs, what the fast way leaves out, the cards on WordPress, and WHAT THIS SITE COST TO MAKE, counted honestly in sessions from the journal and the repo; BY THE CLOCK and MADE THE SAME WAY (section 4, parts 9 and 10; section 1a, Clive at 17:18).
+7. THE JOURNAL, CONTRIBUTIONS AND THE NEW MARKS (Opus, high). The journal as the thread's last stretch, "new since your last visit", the contributions line with its pointer to Made the same way beside it, how a link looks when pasted into a message.
 8. THE WALK AND THE STOP (Opus, high). Four sizes, keyboard alone, Less motion, scripts off, the speed, the padlock, the live site read against the build; every snag mended; one checklist for Clive. THE END.
 
 ## 10. Decided without asking (Claude, 4 Dec; Clive's to overrule)
