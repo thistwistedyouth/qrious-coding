@@ -22,6 +22,8 @@ HOW THEY ARE USED: every procedure ends with a WATCH FOR card drawn from here, i
 
 ## Procedure 1, Stop carrying code by hand (the repo)
 
+8b. THE PASTE THAT LANDS IN THE WRONG PLACE. What you see: a change that worked in the chat breaks the site once pasted, and the next hour goes on asking the AI to check whole pages of code. Why: a piece of code carried by hand lands a line too high, or half of it is missed, or the old copy is left beside the new. The fix: let the AI change the files itself, where they live (this procedure). HAPPENED: Clive, for months, before the turn about eight months before this site, in his words: "I often pasted the code wrong and ended up having to get it to trouble shoot and check whole pages of code every time using another search and more energy and time."
+
 9. PUBLIC MEANS EVERY WORD. In a public repo anyone can read every file, every picture and every note written when saving. HAPPENED: Clive's first screenshot for this site showed his email address and the names of his private repos; it was cropped to one row before it was used. Picture: `the-repo-on-github.png`.
 
 ## Procedure 8, The relay

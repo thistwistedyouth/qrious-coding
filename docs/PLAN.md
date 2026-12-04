@@ -83,9 +83,10 @@ THE WHOLE SITE IS ONE THREAD. It runs from the top of the page to the bottom, an
    THE LIST, from Clive, 4 Dec, 17:26, in his order (his words in quotes; pictures in `docs/EXHIBITS.md`):
    - SPAM RADIO, https://spamradio.co.uk/ : selected poetry and music; "tested how much I could get ai to make in php snippets". The pasting era's first test.
    - LINESWIPER, https://lineswiper.com/ : "Turn one thought into a swipeable book"; "helps me expand my thoughts", "my atomic thought engine", "my first serious project after spam radio". The pasting era.
-   - QRIOUS BEE: address pending. The repo era.
-   - FLY BY WORDS: address pending. The relay era; its first VJ came on board on 4 Dec (journal 015).
-   - QRIOUS THERAPY: address pending; what it is and who it helps, in his words, pending.
+   - QRIOUS BEE, https://qriousbee.com/ (from the Journey): a site used without touch, by head or eyes. The repo era.
+   - FLY BY WORDS, https://flybywords.com/ (from the Journey): a words visualiser for independent artists. The relay era; its first VJ came on board on 4 Dec (journal 015).
+   - QRIOUS THERAPY, https://qrioustherapy.com/ (Clive, 17:30): a night sky of videos, podcasts, books and words. Who it helps, in his words, pending.
+   - RENTHERAPY, https://rentherapy.co.uk/ (Clive, 17:30): an unofficial night sky of one musician's songs; the site itself says it is not therapy. One of the sites "made in a very short time" once the pasting stopped. Who it helps, in his words, pending. Name the musician only as the site does.
    Each card's "who it helps" line is in his words or waits for them; never guessed.
 10. BY THE CLOCK (added 4 Dec, 17:18, section 1a). The whole making of this site on one line of hours, from the journal's own dates and times: the first question, the site live, each leg, each aside. In the Evidence, beside what it cost in sessions.
 

@@ -1,5 +1,7 @@
 # Decisions (one line each, newest first; Clive's own words in quotes)
 
+- 2026-12-04, 17:30: THE TURN, IN HIS WORDS: "One day about 8 months ago I saw it could edit its own code and replace it" (now the repo era's "In his own words"); RenTherapy (https://rentherapy.co.uk/) and Qrious Therapy (https://qrioustherapy.com/) added to Made the same way as sites "made in a very short time".
+
 - 2026-12-04, 17:26: HIS PRODUCTS FOR MADE THE SAME WAY: Spam Radio (https://spamradio.co.uk/), LineSwiper (https://lineswiper.com/), Qrious Bee, Fly By Words, Qrious Therapy (`docs/PLAN.md`, section 4, part 9). His words on LineSwiper and Spam Radio are now the pasting era's "In his own words".
 
 - 2026-12-04, 17:18: INSPIRE BY WHAT WAS BUILT AND HOW FAST; POINT ON TO HIS OTHER PRODUCTS; AI USED WELL, FOR "our intelligence and kindness"; IDEAS THOUGHT THROUGH: "Imagine chopping a tree down and burning it for no good reason.. or to make some quick cash, is that really what you want?" (`docs/PLAN.md`, section 1a, and section 4, parts 9 Made the same way and 10 By the clock, for legs 6 and 7; journal 016).
