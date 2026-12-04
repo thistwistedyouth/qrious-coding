@@ -2,12 +2,12 @@
 
 ## Now (2026-12-04)
 
-Leg 4 of 8 is DONE (`docs/steps/04-the-procedures.md`, journal 014): the eight procedures are on the thread, each with plain steps, "you should see", and red-ruled Watch for cards drawn from `docs/GOTCHAS.md` (four new lines from Fly By Words); Clive's screenshots sit inside the cards they explain, a tap opening each full size. Leg 5, THE FORMS (Opus, high), is next and is started by leg 4. At 17:14 Clive's asides joined the journal (journal 015, `kind: aside`, rule in `CLAUDE.md`).
+Leg 5 of 8 is DONE (`docs/steps/05-the-forms.md`, journal 017): the kit is in `kit/` and on the thread as The Forms, nine plain files (the undertaking first, a read-me, seven blank forms; the rules file and the brief begin with WHO DOES THIS HELP?), one zip at `/downloads/qrious-coding-kit.zip`. Procedures 2 and 4 link to it. Leg 6, THE EVIDENCE (Opus, high), is next and is started by leg 5.
 
 ## Next
 
-1. Leg 5: the kit in `kit/`, its station and one download; the rules file and brief template begin with WHO DOES THIS HELP?, the undertaking as the kit's first page. The procedures already point "further along the thread" to it.
-2. Then legs 6 to 8 by the relay; the walk and the stop at leg 8.
+1. Leg 6: the Evidence, what it cost, what the fast way leaves out, the cards on WordPress, By the clock and Made the same way (`docs/PLAN.md`, section 4, parts 6, 9 and 10).
+2. Then legs 7 and 8 by the relay; the walk and the stop at leg 8.
 
 ## Waiting for Clive (none of it holds the relay back)
 
@@ -24,9 +24,11 @@ Leg 4 of 8 is DONE (`docs/steps/04-the-procedures.md`, journal 014): the eight p
 - [x] Leg 2, the thread, and the one stop (stations you flick through)
 - [x] Leg 3, the Undertaking and the Journey
 - [x] Leg 4, the procedures
+- [x] Leg 5, the forms
 - [ ] Try it: on the thread, flick down to The keys stay with you and swipe to the last cards; you should see red-ruled Watch for cards with your own screenshots. Tap one; it opens full size.
 - [ ] Try it: press "I undertake this" on the second station; you should see the stamp with today's date and the thread beyond brighten.
-- [ ] Legs 5 to 8
+- [ ] Try it: on the thread, flick to The kit and press Download the kit in its fourth card; you should see a zip with nine files, the undertaking first.
+- [ ] Legs 6 to 8
 
 ## Known issues
 
