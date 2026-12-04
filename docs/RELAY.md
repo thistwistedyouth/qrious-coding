@@ -16,7 +16,7 @@ Purpose: how the site is built by sessions that start each other | Read when: yo
 ## The legs (their full lines are `docs/PLAN.md`, section 9)
 
 1. THE FOUNDATION (Fable, high). DONE 2026-12-04: the build, the quick round with the checks of legs 2 to 7, the upload waiting for Clive's login, a plain site; run on Opus 5.5, not Fable.
-2. THE THREAD (Fable, high). THEN THE ONE STOP.
+2. THE THREAD (Fable, high). DONE 2026-12-04: the thread of knots that open in place, the map, the three worlds, the loose end, the site's own fonts and the whole look; run on Opus 5.5, not Fable. THEN THE ONE STOP.
 3. THE JOURNEY (Opus, high).
 4. THE PROCEDURES (Opus, high).
 5. THE FORMS (Opus, high).
