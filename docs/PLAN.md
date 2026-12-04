@@ -1,0 +1,123 @@
+# The plan: Qrious Coding, a thread to follow from pasted snippets to a relay that runs by itself
+
+Purpose: the whole plan of the site | Read when: every leg | Reviewed: 2026-12-04
+
+Nothing here is built. Clive's own words are in `DECISIONS.md`; this plan is what the session made of them, and its section 10 lists every choice made for him.
+
+## 1. What this is, and who it is for
+
+A free site that takes one kind of person on one journey. THE PERSON: someone with ideas and a website who is not a coder and is still copying lines of code from a chat window into their site, as Clive was a year ago. THE JOURNEY: from that to a project in a repo, a rules file, written plans, and a relay of AI sessions that builds while they do something else.
+
+It teaches by three things: THE METHOD in seven short procedures; THE FORMS, the blank files of the method, to copy; THE PROOF, Clive's own projects and this site's own making.
+
+It is from the Department of Qrious Threads, through a small sub-department, THE OFFICE OF WORKING METHODS. The line under the name: BUILT IN PLAIN WORDS.
+
+## 2. What it must be (Clive)
+
+- "Clear for all", and it must "just run".
+- "Not a normal website": "an immersive and intuitive easy to navigate experience that evolves".
+- "Really beautiful and modern".
+- Built so he "can go back and add more info and evolve it and show the journey".
+- As little from him as possible to reach a working copy; screenshots and extras after.
+- Free, with voluntary contributions.
+
+## 3. The experience: follow the thread
+
+THE WHOLE SITE IS ONE THREAD. It runs from the top of the page to the bottom, and the visitor travels along it by scrolling, swiping or the arrow keys. There are no menus to learn: the thread is the way through.
+
+- STATIONS sit on the thread, in the order of the journey: the Notice, the three eras, why it matters, the seven procedures, the forms, the evidence, the journal, contributions. A station is a knot of light with a short title.
+- A STATION OPENS IN PLACE as a few cards that swipe sideways, one idea on each, the way Clive's swipe books work. Closing it puts the visitor back on the thread exactly where they were.
+- THE WORLD CHANGES AS YOU TRAVEL, so the journey is felt and not only read. In the pasting era, loose fragments of code drift past, carried one at a time. In the repo era, the fragments gather into an ordered shape. In the relay era, a small light runs along the thread from station to station by itself. All of it slow, quiet and behind the words.
+- THE MAP is the thread in miniature at the edge of the screen: a thin line, a dot for each station, a brighter dot for where you are. Tap a dot to go there.
+- THE INDEX is a plain list of everything, one tap away at all times, for anyone who wants an ordinary menu. It is also what a screen reader and a search engine get.
+- IT EVOLVES IN SIGHT. The thread ends in a loose end that is still moving, with the date it was last made longer. Every new journal entry and every new station lengthens it. A returning visitor sees a small mark on what is new since their last visit (kept on their own device, nowhere else).
+- EVERY STATION HAS ITS OWN ADDRESS and its own plain page, built from the same text file, so a link to "procedure 3" can be shared and read anywhere.
+
+## 4. The parts
+
+1. THE NOTICE. The first screen. A Department notice, a few lines: what has been observed (people carrying lines of code by hand), that a procedure exists, that the forms are free. One clear way on: Follow the thread.
+2. THE JOURNEY, three eras, each a real project of Clive's (`docs/JOURNEY-NOTES.md`):
+   - THE PASTING ERA: LineSwiper. Told with dignity: it worked, and it shows where pasting starts to strain.
+   - THE REPO ERA: Qrious Bee. The project lives on GitHub; sessions build in it; a planning chat thinks while Claude Code builds.
+   - THE RELAY ERA: Fly By Words. A rules file, written plans, switches, one prompt that runs many pieces of work in a row.
+3. WHY IT MATTERS. What the method makes possible: pages a person can use with their eyes alone, built in a day and now in use. The video is an exhibit, PENDING until consent is in. It says plainly that the day stood on a year of method.
+4. THE SEVEN PROCEDURES. Each: a Department title and opening line, then plain steps, one thing to do, and what you should see.
+   1. Stop carrying code by hand: put the project in a repo and let the AI work there.
+   2. Write the rules once, so every session starts knowing them.
+   3. Talk it through before anything is built.
+   4. One small brief at a time, with a report you can read.
+   5. Tests and switches, so a mistake cannot take the site down.
+   6. Decisions and ideas written down, so nothing is asked twice or lost.
+   7. The relay: one prompt, each session starting the next.
+5. THE FORMS. The kit: the blank rules file, status note, decisions log, ideas list, relay file with one prompt, brief template and report shape, in `kit/`, each explained in a line, with exact steps to copy them and a single download.
+6. THE EVIDENCE. Real pieces from Fly By Words, each with one line on what to notice: a brief, a report, a page of decisions, a relay's order with its times. What it honestly costs is here too: a paid Claude plan, a GitHub account, a domain; and what this fast way of working leaves out (nobody reads the code first, no test copy of the site), which is fine for a new project and not for one with customers.
+7. THE JOURNAL. How this site was made, one entry for each step, from the first question to today, each with Clive's words and the address of the change on GitHub. It grows with every leg and every later change.
+8. CONTRIBUTIONS. One quiet line and a button at the thread's end and at the foot of each procedure. Never a wall. Until Clive gives the link it reads as pending.
+
+## 5. The look (fresh; not the Department's beige and black)
+
+- A NIGHT ARCHIVE. Deep ink for the space, one thread of warm light through it, and DOCUMENTS ON WARM PAPER: each card is a sheet with a filing number, a stamp, a ruled line.
+- LETTERING DOES THE WORK: one strong modern face for titles, one very readable face for steps, one plain typewriter face for filing numbers and code. Large, generous, never crowded. Fonts are loaded from the site itself, never from another company's server.
+- ONE ACCENT COLOUR, the thread's, used for the way on and nothing else.
+- MOVEMENT IS SLOW AND MEANS SOMETHING: travel, a station opening, the relay's light. Nothing bounces, nothing flashes, and a device that asks for Less motion gets a still thread with everything else intact.
+- NO PHOTOGRAPHS OR GENERATED PICTURES. What is drawn is drawn by the page itself. A slot waiting for Clive's screenshot or video reads EXHIBIT PENDING, in the Department's hand.
+- A phone held upright comes first (390 by 664), then a computer.
+
+## 6. Built to grow
+
+- EVERY PIECE OF CONTENT IS ONE PLAIN TEXT FILE in `content/`: a few labelled lines at the top (title, order, kind, date), then the words, with a blank line between cards. Folders: `content/notice`, `journey`, `procedures`, `forms`, `evidence`, `journal`, `retired`.
+- ADD A FILE AND A STATION APPEARS on the thread, in order, with its own page, its dot on the map and its line in the Index. Nobody touches the layout to add words.
+- A SMALL BUILD SCRIPT (`tools/build.mjs`) turns `content/` into the finished site; GITHUB PUBLISHES IT on every push to `main`. `tools/check.mjs` is the quick round.
+- PICTURES AND VIDEO: a file dropped in `content/exhibits/` and named in a station's top lines fills its slot; a video is a link.
+- TO ADD LATER, Clive tells a session "add this", or edits a text file on GitHub's own site.
+
+## 7. Clear for all (the rules every leg keeps)
+
+- Every instruction: plain words, exact steps, "you should see".
+- The whole site reads with scripts off, with Less motion, by keyboard, by screen reader, on a small phone.
+- The first screen loads fast on a phone signal: the first load stays under about 300 KB before any exhibit.
+- No cookies, no analytics, no forms; one line says so.
+- No em dashes. No keys. Nothing private (`CLAUDE.md`).
+
+## 8. Publishing and the domain
+
+- GitHub Pages, from a build run by GitHub on each push. Clive's one click: Settings, Pages, Source: GitHub Actions (leg 1's report gives the exact clicks).
+- The free address works first. qriouscoding.com is pointed at it in leg 8: the session reads GitHub's own instructions that day, gives Clive the exact records to enter where the domain is kept (20i), and never asks for a login. No hosting package is needed.
+
+## 9. The legs (one brief each; the order and the prompt are in `docs/RELAY.md`)
+
+1. THE FOUNDATION (Fable, high). The content's shape, the build, the quick round, publishing; a plain but whole site live at the free address: the Notice, the Index, the journal's first entries. The names every later leg relies on, written into this plan as section 13. The checks of legs 2 to 7 written first.
+2. THE THREAD (Fable, high). Section 3 and section 5, whole: the thread, stations, cards, the map, the three worlds, the loose end, the still and script-free forms, a phone and a computer, pictures taken and looked at. THEN THE ONE STOP: Clive travels it and reads the Notice.
+3. THE JOURNEY (Opus, high). The three eras from the real history of Clive's repos (`docs/JOURNEY-NOTES.md`), and Why it matters with its exhibit pending.
+4. THE PROCEDURES (Opus, high). The seven.
+5. THE FORMS (Opus, high). The kit, its station and its download.
+6. THE EVIDENCE (Opus, high). The real pieces, the costs, what the fast way leaves out.
+7. THE JOURNAL, CONTRIBUTIONS AND THE NEW MARKS (Opus, high). The journal as the thread's last stretch, "new since your last visit", the contributions line, how a link looks when pasted into a message.
+8. THE WALK, THE DOMAIN AND THE STOP (Opus, high). Four sizes, keyboard alone, Less motion, scripts off, the speed; every snag mended; the exact steps to point qriouscoding.com; one checklist for Clive. THE END.
+
+## 10. Decided without asking (Claude, 4 Dec; Clive's to overrule)
+
+1. GitHub Pages and plain files, not WordPress and not a 20i package.
+2. One thread as the whole experience, with a plain Index beside it.
+3. The Office of Working Methods; "Built in plain words".
+4. A night archive: ink, a thread of light, documents on paper.
+5. The three eras are LineSwiper, Qrious Bee and Fly By Words.
+6. Seven procedures, in the order of section 4.
+7. The kit lives in this repo, in `kit/`.
+8. No pictures made by a machine; slots wait for his own.
+9. One stop, after leg 2.
+
+## 11. Open (Clive's, when it comes up)
+
+- The contributions link, and which name stands behind it.
+- Whose name is on the site as its owner, and whether a privacy line is enough or a page is wanted.
+- Consent for the video; whether it shows a face or only the screen.
+- Whether his filmed journey of the build goes on the site.
+
+## 12. Later (not in this relay)
+
+`IDEAS.md`.
+
+## 13. The contract (leg 1 writes it here)
+
+Not written yet.
