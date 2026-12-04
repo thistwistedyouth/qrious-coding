@@ -103,11 +103,11 @@ a:focus-visible, summary:focus-visible, button:focus-visible, [tabindex]:focus-v
   gap: 1rem;
   min-height: var(--mast);
   padding: 0.4rem 1rem;
-  background: rgba(13, 16, 22, 0.9);
+  /* Solid, not see-through: a paper card passing under a see-through bar
+     showed through it as a grey smudge (Clive, 4 Dec, after leg 8). */
+  background: var(--ink);
   border-bottom: 1px solid var(--ink-line);
-}
-@supports (backdrop-filter: blur(4px)) {
-  .masthead { background: rgba(13, 16, 22, 0.72); backdrop-filter: blur(10px); }
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
 }
 .brand { text-decoration: none; display: flex; flex-direction: column; line-height: 1.15; }
 .brand-name { font-family: var(--title); font-weight: 700; font-size: 1.1rem; letter-spacing: -0.01em; }
