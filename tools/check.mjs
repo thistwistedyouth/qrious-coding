@@ -246,6 +246,39 @@ const LEGS = {
         'Leg 3: no medical claim in the journey.',
         'Leg 3: the journey uses a word that reads as a medical claim.',
       ),
+    // The Undertaking (docs/PLAN.md, section 4, 1a), added by leg 3 itself
+    // (docs/steps/03-the-undertaking-and-the-journey.md).
+    () =>
+      check(
+        stations[0] && stations[0].section === 'notice' && stations[1] && stations[1].section === 'undertaking',
+        'Leg 3: the Undertaking is the second station, straight after the Notice.',
+        'Leg 3: the Undertaking must sit straight after the Notice (content/undertaking/).',
+      ),
+    () => {
+      const words = textOf('undertaking');
+      const lines = [
+        'I will use this to make things that help: a person, a place or the planet.',
+        'I will plan before I build, because every session spends power and water somewhere.',
+        'I will not make things just because I can.',
+        'I will leave this place nicer than I found it.',
+        "Let's make this place nicer.",
+      ];
+      check(lines.every((l) => words.includes(l)), "Leg 3: the Undertaking holds Clive's four approved lines and the motto, word for word.", "Leg 3: the Undertaking's approved words have changed or are missing.");
+    },
+    () =>
+      check(
+        /data-undertake[\s>]/.test(home()) && /data-undertaking-plain/.test(home()),
+        'Leg 3: the Undertaking has its key, and a plain line for when scripts are off.',
+        'Leg 3: the key (data-undertake) or its plain line is missing from the home page.',
+      ),
+    () => {
+      const beyond = stations.length - 1 - stations.findIndex((s) => s.section === 'undertaking');
+      check(
+        count(home(), /data-condition-line/g) === beyond && count(home(), /data-beyond/g) === beyond * 2,
+        'Leg 3: every station beyond the Undertaking (and its dot on the map) can show the one condition.',
+        'Leg 3: some stations beyond the Undertaking have no condition line or data-beyond mark.',
+      );
+    },
   ],
   4: [
     // The eight procedures (docs/PLAN.md, section 4, part 4)

@@ -84,7 +84,7 @@ THE WHOLE SITE IS ONE THREAD. It runs from the top of the page to the bottom, an
 
 ## 6. Built to grow
 
-- EVERY PIECE OF CONTENT IS ONE PLAIN TEXT FILE in `content/`: a few labelled lines at the top (title, order, kind, date), then the words, with a blank line between cards. Folders: `content/notice`, `journey`, `procedures`, `forms`, `evidence`, `journal`, `retired`.
+- EVERY PIECE OF CONTENT IS ONE PLAIN TEXT FILE in `content/`: a few labelled lines at the top (title, order, kind, date), then the words, with a blank line between cards. Folders: `content/notice`, `undertaking`, `journey`, `procedures`, `forms`, `evidence`, `journal`, `retired`.
 - ADD A FILE AND A STATION APPEARS on the thread, in order, with its own page, its dot on the map and its line in the Index. Nobody touches the layout to add words.
 - A SMALL BUILD SCRIPT (`tools/build.mjs`) turns `content/` into the finished site; GITHUB PUBLISHES IT on every push to `main`. `tools/check.mjs` is the quick round.
 - PICTURES AND VIDEO: a file dropped in `content/exhibits/` and named in a station's top lines fills its slot; a video is a link.
@@ -149,7 +149,7 @@ Clive, 4 Dec: "I want to set it up as a website on a server so people can see ho
 ## 13. The contract (written by leg 1, 4 Dec; every later leg keeps these names or changes them here first)
 
 THE CONTENT
-- One `.md` file per station in `content/<part>/`. The parts, in thread order: `notice`, `journey`, `procedures`, `forms`, `evidence`, `journal` (the list is `SECTIONS` in `tools/lib.mjs`). `content/retired/` is never built. A file starting `_` is skipped.
+- One `.md` file per station in `content/<part>/`. The parts, in thread order: `notice`, `undertaking` (added by leg 3), `journey`, `procedures`, `forms`, `evidence`, `journal` (the list is `SECTIONS` in `tools/lib.mjs`). `content/retired/` is never built. A file starting `_` is skipped.
 - Top lines, `label: words`, then a blank line: `title` (needed), `order` (a number; else the number the file name starts with), `kind`, `date` (YYYY-MM-DD), `time`, `summary` (the line search engines and link previews show), `number` (a filing number, if not the made one), `exhibit` (`pending`, a file name in `content/exhibits/`, or a link), `exhibit-caption`, `exhibit-alt`, `world` (added by leg 2: `pasting`, `repo` or `relay`, the world the visitor travels through at that station; without it the part decides: notice and journey pasting, procedures and forms repo, evidence and journal relay; `SECTIONS` in `tools/lib.mjs`). A new label may be added; say so here.
 - The words: a blank line starts a new card. A card's first line `## Words` is its heading. Inside a card: `- ` lists, `1. ` numbered steps, `> ` a quote, three backticks fence code (blank lines inside a fence do not split the card). Inline: `` `code` ``, `**strong**`, `*emphasis*`, `[words](address)`.
 - The journal is in date and time order; every other part in `order`.
@@ -159,13 +159,14 @@ THE ADDRESSES
 - A station's address is its part and file name: `content/journal/007-the-foundation.md` is `/journal/007-the-foundation/`. Never renamed once live; a replaced file is retired and its old address may point on.
 - `/` the Notice and the thread; `/index/` the plain Index; `/<part>/` each part's list; `/404.html`; `/build.json` (the save it was built from, the date the thread was last made longer, every page); `/sitemap.xml`; `/robots.txt`; `/.htaccess`.
 - `/assets/` is copied from the repo's `assets/`: styles in `/assets/site.css`, the thread's script in `/assets/site.js` (home page only, and only an extra), the site's own fonts in `/assets/fonts/` with their licences. `/exhibits/` from `content/exhibits/`. Leg 5's kit: `/kit/<file>` and `/downloads/qrious-coding-kit.zip`.
-- Filing numbers: `OWM/<part code>/<nnn>`; the codes are NOT, JNY, PRC, FRM, EVD, JNL.
+- Filing numbers: `OWM/<part code>/<nnn>`; the codes are NOT, UND, JNY, PRC, FRM, EVD, JNL.
 
 THE MARKS IN THE PAGES (scripts and checks find things by these)
 - Every page: `<main id="main">`, one `<h1>`, a link to `/index/` marked `data-index-link`, `<meta name="build">`.
 - Home: the thread `ol[data-thread]`, one `li[data-station="<part>-<file name>"]` per station, in order, then `li[data-loose-end]`. Each station `li` has `id="station-<id>"`, `data-world`, and a `section.knot` holding its head (`.part-name`, the filing number, the title as `h3`), `[data-station-cards="<id>"]` (its cards, always showing, card headings `h4`), the card controls and `a.next-cue` to the next station (the last points at `#loose-end`). Changed at the stop, 4 Dec: the `details` element and `li.part-mark` are gone (`docs/steps/02b-stations-you-flick.md`). The map `nav[data-map]` has one `a[data-map-dot]` per station, pointing at `#station-<id>`; the current one gets `aria-current`. The world behind the words is `.world[data-world]` (on the home page and every station's page); the script sets `data-world` on `body` too.
 - A station's page: `article[data-station-page="<id>"]`, cards `section.card.sheet[data-card="n"]`, the way along `nav.along` with `a[rel=prev]` and `a[rel=next]`, an exhibit slot `figure[data-exhibit="pending|picture|link"]`.
 - The Index: `li[data-index-entry="<id>"]` for each station.
+- The Undertaking (leg 3, `docs/steps/03-the-undertaking-and-the-journey.md`): its key `[data-undertaking-key]`, holding `[data-undertaking-plain]` (the line shown with scripts off), `button[data-undertake]`, `[data-undertaking-stamp]` with a `time`, and `button[data-undertaking-forget]`, on the thread and on its own page (the only station page that loads the script). Each station beyond it, and its map dot, carries `data-beyond`; each such station has `[data-condition-line]`. The script sets `body[data-undertaking="made|not-yet"]`. The one thing kept on the device: `localStorage` `qc-undertaking`, the date pressed (YYYY-MM-DD). Leg 7's marks for what is new keep to the same device and say so.
 - Leg 7 adds `[data-contributions]` and `og:title` / `og:description` on every page.
 
 THE TOOLS

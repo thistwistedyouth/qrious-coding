@@ -50,6 +50,18 @@ function exhibitHtml(meta) {
   return `<figure class="exhibit" data-exhibit="picture"><img src="/exhibits/${escapeHtml(value)}" alt="${alt}" loading="lazy">${caption}</figure>`;
 }
 
+// The Undertaking's key (docs/PLAN.md, section 4, 1a; docs/steps/03-*.md).
+// With scripts off only the plain line shows: the condition, and that
+// everything can be read. The script shows the key, or the stamp once pressed.
+function undertakingKeyHtml() {
+  return `<div class="undertaking-key" data-undertaking-key>
+<p class="key-plain" data-undertaking-plain>This is the condition of use. Everything on this site can be read.</p>
+<button type="button" class="undertake" data-undertake hidden>I undertake this</button>
+<p class="stamp undertaking-stamp" data-undertaking-stamp hidden>Undertaken <time></time></p>
+<button type="button" class="forget" data-undertaking-forget hidden>Forget it on this device</button>
+</div>`;
+}
+
 function cardsHtml(station, level = 2) {
   return station.cards
     .map(
@@ -130,7 +142,16 @@ export function build() {
   // each station fills the screen with its cards already showing. Flick down and
   // the page snaps to the next station whole; swipe sideways through its cards.
   // All of it is the browser's own scroll snap, so it works with scripts off.
+  // The stations beyond the Undertaking show one line while it is not made
+  // (the script shows it; with scripts off nothing is dimmed).
+  const undertaking = stations.find((s) => s.section === 'undertaking');
+  const undertakingAt = undertaking ? stations.indexOf(undertaking) : -1;
   const stationHtml = (s, i) => {
+    const beyond = undertakingAt >= 0 && i > undertakingAt;
+    const condition = beyond
+      ? `<p class="condition-line" data-condition-line hidden><a href="#station-${undertaking.id}">The method is free on one condition</a></p>`
+      : '';
+    const key = s.section === 'undertaking' ? `\n${undertakingKeyHtml()}` : '';
     const n = s.cards.length + (s.meta.exhibit ? 1 : 0);
     const exhibit = s.meta.exhibit ? `\n<section class="card sheet sheet-exhibit" data-card="${n}">${exhibitHtml(s.meta)}</section>` : '';
     const line = s.meta.date ? `<p class="station-line">${longDate(s.meta.date)}</p>` : '';
@@ -139,9 +160,9 @@ export function build() {
       ? `<a class="next-cue" href="#station-${next.id}"><span class="filing">Next</span> <span class="next-title">${inline(next.title)}</span></a>`
       : `<a class="next-cue" href="#loose-end"><span class="filing">Next</span> <span class="next-title">The loose end</span></a>`;
     const pips = n > 1 ? `<span class="pips" aria-hidden="true">${'<span></span>'.repeat(n)}</span>` : '';
-    return `<li class="station" id="station-${s.id}" data-station="${s.id}" data-section="${s.section}" data-world="${s.world}">
+    return `<li class="station" id="station-${s.id}" data-station="${s.id}" data-section="${s.section}" data-world="${s.world}"${beyond ? ' data-beyond' : ''}>
 <section class="knot" aria-labelledby="title-${s.id}">
-<header class="knot-head"><span class="knot-dot" aria-hidden="true"></span><p class="filing"><span class="part-name">${escapeHtml(s.sectionTitle)}</span> <span>${escapeHtml(s.filing)}</span></p><h3 class="station-title" id="title-${s.id}">${inline(s.title)}</h3>${line}</header>
+<header class="knot-head"><span class="knot-dot" aria-hidden="true"></span><p class="filing"><span class="part-name">${escapeHtml(s.sectionTitle)}</span> <span>${escapeHtml(s.filing)}</span></p><h3 class="station-title" id="title-${s.id}">${inline(s.title)}</h3>${line}${condition}</header>
 <div class="station-cards" data-station-cards="${s.id}" tabindex="0" role="group" aria-label="${escapeHtml(s.title)}: ${n} ${n === 1 ? 'card' : 'cards'}${n > 1 ? ', swipe sideways' : ''}">
 ${cardsHtml(s, 4)}${exhibit}
 </div>
@@ -149,7 +170,7 @@ ${cardsHtml(s, 4)}${exhibit}
 <button type="button" class="step" data-step="-1" hidden>Back</button>
 <div class="card-meter">${pips}<p class="card-count" aria-live="polite">${n === 1 ? 'One card' : `${n} cards, swipe sideways`}</p></div>
 <button type="button" class="step" data-step="1" hidden>On</button>
-</div>
+</div>${key}
 <p class="station-links">${wayOn}<a class="own-page" href="${s.url}">Its own page</a></p>
 </section>
 </li>`;
@@ -166,7 +187,7 @@ ${threadItems.join('\n')}
   // The map: the thread in miniature at the edge of the screen.
   const map = `<nav class="map" data-map aria-label="Map of the thread">
 <ol>
-${stations.map((s) => `<li><a data-map-dot href="#station-${s.id}"><span class="map-label">${inline(s.title)}</span></a></li>`).join('\n')}
+${stations.map((s, i) => `<li><a data-map-dot href="#station-${s.id}"${undertakingAt >= 0 && i > undertakingAt ? ' data-beyond' : ''}><span class="map-label">${inline(s.title)}</span></a></li>`).join('\n')}
 </ol>
 </nav>
 `;
@@ -178,10 +199,10 @@ ${stations.map((s) => `<li><a data-map-dot href="#station-${s.id}"><span class="
 <div class="notice-sheet">
 <p class="letterhead"><span>${escapeHtml(site.department || 'Department of Qrious Threads')}</span><span>${escapeHtml(site.office || 'Office of Working Methods')}</span></p>
 <p class="filing">${escapeHtml(notice ? notice.filing : '')}${filed}</p>
-<div class="notice-title"><h1 id="notice-title">${notice ? inline(notice.title) : 'Notice'}</h1><p class="stamp notice-stamp" aria-hidden="true">Free</p></div>
+<div class="notice-title"><h1 id="notice-title">${notice ? inline(notice.title) : 'Notice'}</h1><p class="stamp notice-stamp"><span>Free,</span> <span>on one condition</span></p></div>
 <div class="notice-body">${notice ? cardsHtml(notice) : ''}</div>
 </div>
-<p class="way-on"><a href="#thread">${escapeHtml(site['way-on'] || 'Follow the thread')}</a></p>
+<p class="way-on"><a href="${undertaking ? `#station-${undertaking.id}` : '#thread'}">${escapeHtml(site['way-on'] || 'Follow the thread')}</a></p>
 </article>
 <section id="thread" class="thread-section" aria-labelledby="thread-title">
 <div class="thread-intro">
@@ -213,11 +234,11 @@ ${next ? `<a rel="next" href="${next.url}"><span class="filing">On</span> ${inli
 <h1>${inline(s.title)}</h1>
 ${details ? `<p class="details">${details}</p>` : ''}
 <div class="cards">${cardsHtml(s)}</div>
-${exhibitHtml(s.meta)}
+${s.section === 'undertaking' ? `${undertakingKeyHtml()}\n` : ''}${exhibitHtml(s.meta)}
 ${along}
 </article>`;
     const description = s.meta.summary || (s.cards[0] ? s.cards[0].html.replace(/<[^>]+>/g, '').slice(0, 155) : '');
-    add(`${s.section}/${s.slug}/index.html`, page({ title: s.title, description, url: s.url, bodyClass: `station section-${s.section}`, main, site, build, world: s.world }), s.url);
+    add(`${s.section}/${s.slug}/index.html`, page({ title: s.title, description, url: s.url, bodyClass: `station section-${s.section}`, main, site, build, world: s.world, script: s.section === 'undertaking' }), s.url);
   });
 
   // A page for each part that has stations.

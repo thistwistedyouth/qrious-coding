@@ -14,7 +14,7 @@ It is honest work and it gets real things done. It also gets slow and fragile as
 There is another way. Put the project in one place, write down in plain words what you want, and let AI sessions build it while you keep the notes. No coding is needed. Planning is.
 
 ## The forms are free
-The Office of Working Methods has written the procedure down in eight short steps, with blank forms to copy and real projects to look at. There is nothing to pay and nothing to sign up for.
+The Office of Working Methods has written the procedure down in eight short steps, with blank forms to copy and real projects to look at. There is nothing to pay and nothing to sign up for. There is one condition, on the next sheet: that what you make helps someone.
 
 ## This site was made that way
 Every step of its making is in the journal along the thread, with the words that started it.

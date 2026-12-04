@@ -1,7 +1,97 @@
 // Qrious Coding: the thread (leg 2, docs/PLAN.md, section 3).
+// The Undertaking (leg 3, docs/PLAN.md, section 4, 1a) runs first, on the home
+// page and on the Undertaking's own page.
 // Everything here is an extra. With scripts off every station still shows its
 // cards and they still swipe (the browser's own scroll snap), the map still
-// works and every station has its own page. Nothing is stored or sent anywhere.
+// works and every station has its own page. Nothing is sent anywhere; the one
+// thing kept is the Undertaking's date, on this device, if its key is pressed.
+
+// THE UNDERTAKING. One key: pressed, the date is kept in this browser's own
+// storage under one name and nowhere else; "Forget it on this device" removes
+// it. Not pressed, the stations beyond are a little dimmer with one line, and
+// still open. With scripts off, or no storage, nothing is dimmed.
+(function () {
+  'use strict';
+  var KEY = 'qc-undertaking';
+  var keys = Array.prototype.slice.call(document.querySelectorAll('[data-undertaking-key]'));
+  var lines = Array.prototype.slice.call(document.querySelectorAll('[data-condition-line]'));
+  if (!keys.length && !lines.length) return;
+  var store = null;
+  try {
+    store = window.localStorage;
+    store.getItem(KEY);
+  } catch (e) {
+    store = null;
+  }
+  if (!store) return;
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function made() {
+    try {
+      var v = store.getItem(KEY);
+      return v && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null;
+    } catch (e) {
+      return null;
+    }
+  }
+  function today() {
+    var d = new Date();
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+  function longDate(iso) {
+    var m = iso.split('-');
+    return Number(m[2]) + ' ' + MONTHS[Number(m[1]) - 1] + ' ' + m[0];
+  }
+  function show() {
+    var date = made();
+    document.body.setAttribute('data-undertaking', date ? 'made' : 'not-yet');
+    keys.forEach(function (k) {
+      var plain = k.querySelector('[data-undertaking-plain]');
+      var key = k.querySelector('[data-undertake]');
+      var stamp = k.querySelector('[data-undertaking-stamp]');
+      var forget = k.querySelector('[data-undertaking-forget]');
+      if (plain) plain.hidden = true;
+      if (key) key.hidden = !!date;
+      if (forget) forget.hidden = !date;
+      if (stamp) {
+        stamp.hidden = !date;
+        var t = stamp.querySelector('time');
+        if (t && date) {
+          t.setAttribute('datetime', date);
+          t.textContent = longDate(date);
+        }
+      }
+    });
+    lines.forEach(function (l) { l.hidden = !!date; });
+  }
+  keys.forEach(function (k) {
+    var key = k.querySelector('[data-undertake]');
+    var stamp = k.querySelector('[data-undertaking-stamp]');
+    var forget = k.querySelector('[data-undertaking-forget]');
+    if (stamp) {
+      stamp.setAttribute('tabindex', '-1');
+      stamp.setAttribute('role', 'status');
+    }
+    if (key) key.addEventListener('click', function () {
+      try { store.setItem(KEY, today()); } catch (e) { return; }
+      show();
+      if (stamp) {
+        stamp.classList.remove('is-new');
+        void stamp.offsetWidth;
+        stamp.classList.add('is-new');
+        stamp.focus({ preventScroll: true });
+      }
+    });
+    if (forget) forget.addEventListener('click', function () {
+      try { store.removeItem(KEY); } catch (e) { /* nothing kept to remove */ }
+      if (stamp) stamp.classList.remove('is-new');
+      show();
+      if (key) key.focus({ preventScroll: true });
+    });
+  });
+  window.addEventListener('storage', function (e) { if (e.key === KEY) show(); });
+  show();
+})();
 
 (function () {
   'use strict';

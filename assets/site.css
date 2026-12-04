@@ -210,7 +210,8 @@ code, pre { font-family: var(--type); font-size: 0.88em; }
 .notice-sheet .filing { color: var(--paper-dim); margin: 0; display: flex; flex-wrap: wrap; gap: 0 1rem; justify-content: space-between; }
 .notice-sheet h1 { margin: 0.35rem 0 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
 .notice-title { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.notice-stamp { font-size: 0.85rem; transform: rotate(-8deg); flex: none; }
+.notice-stamp { font-size: 0.72rem; letter-spacing: 0.05em; transform: rotate(-8deg); flex: none; text-align: center; line-height: 1.35; padding: 0.35rem 0.6rem; }
+.notice-stamp span { display: block; white-space: nowrap; }
 .notice-body .sheet { background: none; box-shadow: none; padding: 0; border-radius: 0; }
 .notice-body section { margin: 0 0 0.8rem; }
 .notice-body section:last-child { margin-bottom: 0; }
@@ -660,6 +661,78 @@ button.step[data-step="1"]::after { content: "  \2192"; }
   .w-frags span { font-size: 1rem; }
   .w-tree { left: 2.5rem; bottom: 3rem; font-size: 0.95rem; }
 }
+
+/* THE UNDERTAKING (docs/PLAN.md, section 4, 1a; docs/steps/03-*.md).
+   The key is the way on, so it wears the thread's colour. With scripts off
+   only the plain line shows and nothing is dimmed. */
+.undertaking-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+  margin: 0.9rem 0 0;
+  min-height: 56px;
+  flex: none;
+}
+.undertaking-key [hidden], .condition-line[hidden] { display: none; }
+.key-plain { margin: 0; font-family: var(--type); font-size: 0.78rem; letter-spacing: 0.04em; color: var(--moon-dim); text-align: center; }
+button.undertake {
+  min-height: 52px;
+  padding: 0.8rem 1.6rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--thread);
+  color: var(--ink);
+  font-family: var(--title);
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 0 0 6px rgba(240, 180, 76, 0.12), 0 0 40px rgba(240, 180, 76, 0.25);
+}
+button.undertake:hover { box-shadow: 0 0 0 6px rgba(240, 180, 76, 0.22), 0 0 48px rgba(240, 180, 76, 0.4); }
+.undertaking-stamp {
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  background: var(--paper);
+  color: var(--stamp);
+  opacity: 1;
+  transform: rotate(-4deg);
+  padding: 0.45rem 0.9rem;
+  box-shadow: 0 0 0 3px var(--paper), 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+.undertaking-stamp:focus { outline: none; }
+.undertaking-stamp.is-new { animation: stamped 0.7s ease-out both; }
+@keyframes stamped {
+  from { transform: rotate(-4deg) scale(1.5); opacity: 0; }
+  to { transform: rotate(-4deg) scale(1); opacity: 1; }
+}
+button.forget {
+  min-height: 44px;
+  padding: 0 0.4rem;
+  border: 0;
+  background: none;
+  color: var(--moon-dim);
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+button.forget:hover { color: var(--moon); }
+.station-page .undertaking-key { justify-content: flex-start; margin-top: 1.5rem; }
+.condition-line { margin: 0.4rem 0 0; font-family: var(--type); font-size: 0.74rem; letter-spacing: 0.04em; }
+.condition-line a { color: var(--moon); display: inline-block; padding: 0.3rem 0; }
+.condition-line a::before { content: "\2191  "; color: var(--thread); }
+.station[data-beyond]::before, .station[data-beyond] .station-cards, .station[data-beyond] .knot-dot, .map a[data-beyond]::before {
+  transition: opacity var(--slow) ease, box-shadow var(--slow) ease, transform var(--slow) ease, background var(--slow) ease;
+}
+body[data-undertaking="not-yet"] .station[data-beyond]::before { opacity: 0.35; box-shadow: none; }
+body[data-undertaking="not-yet"] .station[data-beyond] .station-cards { opacity: 0.72; }
+body[data-undertaking="not-yet"] .station[data-beyond] .knot-dot { opacity: 0.55; }
+body[data-undertaking="not-yet"] .map a[data-beyond]::before { opacity: 0.45; }
+body[data-undertaking="made"] .station::before { box-shadow: 0 0 18px rgba(240, 180, 76, 0.7); }
 
 /* Less motion: a still thread, with everything else there. */
 @media (prefers-reduced-motion: reduce) {
