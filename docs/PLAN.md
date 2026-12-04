@@ -12,6 +12,18 @@ It teaches by three things: THE METHOD in eight short procedures; THE FORMS, the
 
 It is from the Department of Qrious Threads, through a small sub-department, THE OFFICE OF WORKING METHODS. The line under the name: BUILT IN PLAIN WORDS.
 
+## 1a. What it is for: the ethos, and the one condition (Clive, 4 Dec, 16:48)
+
+"The department would like to release this as a means for people to create stuff that will help others, it is an empowerment method to help ideas come to life but should be used well.. AI uses a lot of power this is not for making things willy nilly it is to be used for making things that help others and help the planet.. Lets make this place nicer... That is the ethos you must agree to if you want to use this site. I want this to be clear and a usp."
+
+- THE MOTTO, in his words: LET'S MAKE THIS PLACE NICER.
+- THE METHOD IS FREE ON ONE CONDITION: it is used to make things that help other people or the planet. This is what sets the site apart, and it is said on the first screen, not in small print.
+- THE REASON IS SAID PLAINLY: every AI session spends electricity and water somewhere. So nothing is made willy nilly. And the method itself is the careful way: plan first, small pieces, test once, so the machine runs as little as it needs to.
+- IT IS BUILT INTO THE METHOD, NOT ONLY WRITTEN ON THE WALL: the first line of the blank rules file and of every brief is WHO DOES THIS HELP? A session reads the answer before it builds anything.
+- THE TONE: an undertaking a person makes, not a test the Department marks. It empowers responsibility without shame; it never preaches and never judges a visitor's idea.
+- HONEST ABOUT ITSELF: the site says what its own making cost, in sessions (the Evidence).
+- NO FIGURE ABOUT ENERGY OR WATER WITHOUT ITS SOURCE NAMED BESIDE IT. Without one, say it in words.
+
 ## 2. What it must be (Clive)
 
 - "Clear for all", and it must "just run".
@@ -25,7 +37,7 @@ It is from the Department of Qrious Threads, through a small sub-department, THE
 
 THE WHOLE SITE IS ONE THREAD. It runs from the top of the page to the bottom, and the visitor travels along it by scrolling, swiping or the arrow keys. There are no menus to learn: the thread is the way through.
 
-- STATIONS sit on the thread, in the order of the journey: the Notice, the three eras, why it matters, the eight procedures, the forms, the evidence, the journal, contributions. A station is a knot of light with a short title.
+- STATIONS sit on the thread, in the order of the journey: the Notice, the Undertaking, the three eras, why it matters, the eight procedures, the forms, the evidence, the journal, contributions. A station is a knot of light with a short title.
 - EACH STATION IS ONE SCREEN, its cards already showing, a few cards that swipe sideways, one idea on each, the way Clive's swipe books work. A flick down lands the next station whole (scroll snap). Changed at the stop, Clive, 4 Dec: "easy to flick down to the next step fully visable" (`docs/steps/02b-stations-you-flick.md`).
 - THE WORLD CHANGES AS YOU TRAVEL, so the journey is felt and not only read. In the pasting era, loose fragments of code drift past, carried one at a time. In the repo era, the fragments gather into an ordered shape. In the relay era, a small light runs along the thread from station to station by itself. All of it slow, quiet and behind the words.
 - THE MAP is the thread in miniature at the edge of the screen: a thin line, a dot for each station, a brighter dot for where you are. Tap a dot to go there.
@@ -36,6 +48,12 @@ THE WHOLE SITE IS ONE THREAD. It runs from the top of the page to the bottom, an
 ## 4. The parts
 
 1. THE NOTICE. The first screen. A Department notice, a few lines: what has been observed (people carrying lines of code by hand), that a procedure exists, that the forms are free. One clear way on: Follow the thread.
+1a. THE UNDERTAKING. The second station, straight after the Notice, and the one condition of use (section 1a). A single sheet, a form of the Department, in plain words:
+   - THE WORDS (a draft; Clive's own wording wins): "1. I will use this to make things that help: a person, a place or the planet. 2. I will plan before I build, because every session spends power and water somewhere. 3. I will not make things just because I can. 4. I will leave this place nicer than I found it." Under it: "Let's make this place nicer."
+   - ONE KEY: "I undertake this". Pressed, the sheet is stamped with the date, the thread beyond it brightens, and the choice is remembered ON THE VISITOR'S OWN DEVICE and nowhere else (the one thing the site keeps there). Not pressed, the stations beyond stay dim with one line, "The method is free on one condition", and still open: it is an honest undertaking, not a lock, and the site says so.
+   - WITH SCRIPTS OFF, for a screen reader and in the Index: the undertaking is shown whole as the condition of use, and everything can be read.
+   - THE NOTICE says it too: its stamp reads "Free, on one condition", and its way on leads to the Undertaking.
+   - It is not a legal licence. If Clive wants terms that bind, that is a question for his reviewer (section 11).
 2. THE JOURNEY, three eras, each a real project of Clive's (`docs/JOURNEY-NOTES.md`):
    - THE PASTING ERA: LineSwiper. Told with dignity: it worked, and it shows where pasting starts to strain.
    - THE REPO ERA: Qrious Bee. The project lives on GitHub; sessions build in it; a planning chat thinks while Claude Code builds.
@@ -79,6 +97,7 @@ THE WHOLE SITE IS ONE THREAD. It runs from the top of the page to the bottom, an
 - The first screen loads fast on a phone signal: the first load stays under about 300 KB before any exhibit.
 - No cookies, no analytics, no forms; one line says so.
 - No em dashes. No keys. Nothing private (`CLAUDE.md`).
+- The ethos of section 1a in every part: never preached, never a figure without its source.
 
 ## 8. Publishing: a real server, as for a client
 
@@ -96,10 +115,10 @@ Clive, 4 Dec: "I want to set it up as a website on a server so people can see ho
 
 1. THE FOUNDATION (Fable, high). The content's shape, the build, the quick round, the upload to the server (section 8) with the exact clicks for Clive; a plain but whole site: the Notice, the Index, the journal's first entries, live as soon as his login is in. The names every later leg relies on, written into this plan as section 13. The checks of legs 2 to 7 written first.
 2. THE THREAD (Fable, high). Section 3 and section 5, whole: the thread, stations, cards, the map, the three worlds, the loose end, the still and script-free forms, a phone and a computer, pictures taken and looked at. THEN THE ONE STOP: Clive travels it and reads the Notice.
-3. THE JOURNEY (Opus, high). The three eras from the real history of Clive's repos (`docs/JOURNEY-NOTES.md`), and Why it matters with its exhibit pending.
+3. THE UNDERTAKING AND THE JOURNEY (Opus, high). FIRST the Undertaking (section 4, 1a): its station, its key, the Notice's stamp and way on, the dimmed thread, the script-free form. THEN the three eras from the real history of Clive's repos (`docs/JOURNEY-NOTES.md`), and Why it matters with its exhibit pending.
 4. THE PROCEDURES (Opus, high). The eight.
-5. THE FORMS (Opus, high). The kit, its station and its download.
-6. THE EVIDENCE (Opus, high). The real pieces, the costs, what the fast way leaves out, and the cards on WordPress.
+5. THE FORMS (Opus, high). The kit, its station and its download. The blank rules file and the brief template both begin with WHO DOES THIS HELP?, and the kit carries the undertaking as its first page.
+6. THE EVIDENCE (Opus, high). The real pieces, the costs, what the fast way leaves out, the cards on WordPress, and WHAT THIS SITE COST TO MAKE, counted honestly in sessions from the journal and the repo.
 7. THE JOURNAL, CONTRIBUTIONS AND THE NEW MARKS (Opus, high). The journal as the thread's last stretch, "new since your last visit", the contributions line, how a link looks when pasted into a message.
 8. THE WALK AND THE STOP (Opus, high). Four sizes, keyboard alone, Less motion, scripts off, the speed, the padlock, the live site read against the build; every snag mended; one checklist for Clive. THE END.
 
@@ -117,6 +136,8 @@ Clive, 4 Dec: "I want to set it up as a website on a server so people can see ho
 
 ## 11. Open (Clive's, when it comes up)
 
+- The Undertaking's exact words (the draft is in section 4, 1a).
+- Whether the undertaking should also be terms that bind, which needs his reviewer.
 - The contributions link, and which name stands behind it.
 - Whose name is on the site as its owner, and whether a privacy line is enough or a page is wanted.
 - Consent for the video; whether it shows a face or only the screen.

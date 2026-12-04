@@ -16,5 +16,7 @@ Clive, 4 Dec: "Ask for screen shots you can use as we go." He sends them in the 
 | `the-site-in-the-wrong-folder.png` | The site one folder down, at /public_html/, plain and unstyled, because the upload went into a folder inside the folder | Procedure 5, the Watch for card on the folder; journal 010 |
 | `github-secrets-three-names.png` | GitHub's list of locked entries showing three names: the fourth had been typed and not saved | Procedure 5, Watch for: typed is not saved |
 | `github-secrets-four-names.png` | The same list a minute later with four names; values never shown | Procedure 5 |
+| `sessions-starting-each-other.png` | Clive's list of sessions: each leg nested under the one that started it, for this site and for Fly By Words (cropped to the relay; the rest of the list held clients' names) | Procedure 8, the relay; the journal |
+| `leg-one-at-work.png` | The first leg of this site at work: the one prompt, then the session saying which leg is its own and getting on with it | Procedure 8; Procedure 4 |
 
-STILL ASKED FOR (`STATUS.md`): the Actions page, skipped then green; the list of sessions starting each other; a report's first line; the thread on Clive's phone; LineSwiper's list of snippets; Qrious Bee; Fly By Words' front page and a relay board; anything from a year ago.
+STILL ASKED FOR (`STATUS.md`): the Actions page, skipped then green; a report's first line; the thread on Clive's phone; LineSwiper's list of snippets; Qrious Bee; Fly By Words' front page and a relay board; anything from a year ago.

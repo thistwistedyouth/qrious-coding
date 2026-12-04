@@ -9,8 +9,11 @@ Leg 2 of 8 is DONE, and Clive's first change at the stop is in (16:49): each sta
 1. CLIVE: flick through the thread again (on this computer: `node tools/build.mjs`, then `node tools/serve.mjs`, then open http://localhost:4321; or on https://qriouscoding.com). Say what to change, or paste the relay prompt alone (Opus, high) to start leg 3, THE JOURNEY.
 2. DONE BY CLIVE, 15:41: the four locked entries (the folder is `./`), the FTP lock set to stay open, the padlock on. Added at the stop from the planning chat: `docs/GOTCHAS.md`, `docs/EXHIBITS.md`, six pictures in `content/exhibits/`, journal 009.
 
+4. ADDED AT THE STOP, 16:50: THE ETHOS (`docs/PLAN.md`, section 1a): the method is free on one condition. Leg 3 now builds THE UNDERTAKING first, then the Journey.
+
 ## Waiting for Clive (none of it holds the relay back)
 
+- THE UNDERTAKING'S WORDS: the draft is in `docs/PLAN.md`, section 4, 1a; his own wording wins.
 - The link for voluntary contributions.
 - Consent for the eye-communication video, then its link.
 - A sentence or two in his own words for each of the three eras.

@@ -1,7 +1,7 @@
 # Decisions (one line each, newest first; Clive's own words in quotes)
 
 - 2026-12-04, 16:49: AT THE STOP, STATIONS YOU FLICK THROUGH: "the steps could be swipable and a bit more nicely styled and easy to flick down to the next step fully visable but looking good". Each station is now one screen with its cards showing (`docs/steps/02b-stations-you-flick.md`).
-
+- 2026-12-04, 16:48: THE ETHOS, AND THE ONE CONDITION: "The department would like to release this as a means for people to create stuff that will help others, it is an empowerment method to help ideas come to life but should be used well.. AI uses a lot of power this is not for making things willy nilly it is to be used for making things that help others and help the planet.. Lets make this place nicer... That is the ethos you must agree to if you want to use this site. I want this to be clear and a usp." (`docs/PLAN.md`, section 1a and section 4, 1a.)
 - 2026-12-04, 15:41: THE SNAGS ARE PART OF THE TEACHING: "flag these as gotchas.. or to watch fors" (`docs/GOTCHAS.md`; a Watch for card ends every procedure). The four locked entries are in and the FTP lock is set to stay open.
 - 2026-12-04, 15:16: HIS OWN PICTURES AS WE GO: "Ask for screen shots you can use as we go" (`docs/EXHIBITS.md`).
 - 2026-12-04, 14:53: PLAIN FILES, NO WORDPRESS, his lean and the session's view: "lots of people know wordpress so it is familiar but we are stepping into a new age so should we just break free?" The hosting package is made.
@@ -23,3 +23,4 @@
 - Dark ink, a thread of light, documents on warm paper (`docs/PLAN.md`, section 5).
 - One stop for Clive, after leg 2.
 - Contributions, not "donations": the Department is not a charity.
+- The Undertaking is a second station with one key, remembered on the visitor's device; an honest undertaking, not a lock; the question WHO DOES THIS HELP? at the head of the rules file and of every brief; no energy figure without a source.
