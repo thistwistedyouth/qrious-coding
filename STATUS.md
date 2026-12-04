@@ -2,28 +2,28 @@
 
 ## Now (2026-12-04)
 
-Leg 2 of 8 is DONE, and Clive's first change at the stop is in (16:49): each station is now one screen with its cards showing; flick down and the next lands whole; swipe sideways through the cards (`docs/steps/02b-stations-you-flick.md`, journal 011). THE RELAY IS STILL AT ITS ONE STOP: it waits for Clive.
+Leg 3 of 8 is DONE (`docs/steps/03-the-undertaking-and-the-journey.md`, journal 013): the Undertaking is the second station, with its key (the date kept on the visitor's device only) and a dimmer thread beyond until it is made; the Notice's stamp reads "Free, on one condition"; the three eras and Why it matters are written from the repos' own dates and counts. Leg 4, THE PROCEDURES (Opus, high), is next and is started by leg 3.
 
 ## Next
 
-1. CLIVE: flick through the thread again (on this computer: `node tools/build.mjs`, then `node tools/serve.mjs`, then open http://localhost:4321; or on https://qriouscoding.com). Say what to change, or paste the relay prompt alone (Opus, high) to start leg 3, THE JOURNEY.
-2. DONE BY CLIVE, 15:41: the four locked entries (the folder is `./`), the FTP lock set to stay open, the padlock on. Added at the stop from the planning chat: `docs/GOTCHAS.md`, `docs/EXHIBITS.md`, six pictures in `content/exhibits/`, journal 009.
-
-4. ADDED AT THE STOP, 16:50: THE ETHOS (`docs/PLAN.md`, section 1a): the method is free on one condition. Leg 3 now builds THE UNDERTAKING first, then the Journey.
+1. Leg 4: the eight procedures, each ending in a Watch for card from `docs/GOTCHAS.md`, with Clive's pictures from `docs/EXHIBITS.md`.
+2. Then legs 5 to 8 by the relay; the walk and the stop at leg 8.
 
 ## Waiting for Clive (none of it holds the relay back)
 
-- The link for voluntary contributions.
+- A sentence or two in his own words for each of the three eras: each era's card "In his own words" reads "Statement pending" until then.
+- Check the eras' facts: the pasting era's start is given as his "a year ago", with the oldest dated notes (February 2026) beside it.
 - Consent for the eye-communication video, then its link.
-- A sentence or two in his own words for each of the three eras.
+- The link for voluntary contributions.
 - More screenshots (the list is at the foot of `docs/EXHIBITS.md`).
 
 ## Checklist
 
 - [x] Leg 1, the foundation
-- [x] Leg 2, the thread
-- [ ] The one stop: Clive travels the thread (first change done: stations you flick through)
-- [ ] Legs 3 to 8
+- [x] Leg 2, the thread, and the one stop (stations you flick through)
+- [x] Leg 3, the Undertaking and the Journey
+- [ ] Try it: on the thread, press "I undertake this"; you should see the stamp with today's date and the thread beyond brighten. Press "Forget it on this device"; the key comes back and the stations beyond dim with one line.
+- [ ] Legs 4 to 8
 
 ## Known issues
 
