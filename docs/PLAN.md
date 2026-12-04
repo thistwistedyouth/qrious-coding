@@ -49,7 +49,7 @@ THE WHOLE SITE IS ONE THREAD. It runs from the top of the page to the bottom, an
 
 1. THE NOTICE. The first screen. A Department notice, a few lines: what has been observed (people carrying lines of code by hand), that a procedure exists, that the forms are free. One clear way on: Follow the thread.
 1a. THE UNDERTAKING. The second station, straight after the Notice, and the one condition of use (section 1a). A single sheet, a form of the Department, in plain words:
-   - THE WORDS (a draft; Clive's own wording wins): "1. I will use this to make things that help: a person, a place or the planet. 2. I will plan before I build, because every session spends power and water somewhere. 3. I will not make things just because I can. 4. I will leave this place nicer than I found it." Under it: "Let's make this place nicer."
+   - THE WORDS (approved by Clive, 4 Dec, 16:53: "ok lets go with this"): "1. I will use this to make things that help: a person, a place or the planet. 2. I will plan before I build, because every session spends power and water somewhere. 3. I will not make things just because I can. 4. I will leave this place nicer than I found it." Under it: "Let's make this place nicer."
    - ONE KEY: "I undertake this". Pressed, the sheet is stamped with the date, the thread beyond it brightens, and the choice is remembered ON THE VISITOR'S OWN DEVICE and nowhere else (the one thing the site keeps there). Not pressed, the stations beyond stay dim with one line, "The method is free on one condition", and still open: it is an honest undertaking, not a lock, and the site says so.
    - WITH SCRIPTS OFF, for a screen reader and in the Index: the undertaking is shown whole as the condition of use, and everything can be read.
    - THE NOTICE says it too: its stamp reads "Free, on one condition", and its way on leads to the Undertaking.
@@ -136,7 +136,6 @@ Clive, 4 Dec: "I want to set it up as a website on a server so people can see ho
 
 ## 11. Open (Clive's, when it comes up)
 
-- The Undertaking's exact words (the draft is in section 4, 1a).
 - Whether the undertaking should also be terms that bind, which needs his reviewer.
 - The contributions link, and which name stands behind it.
 - Whose name is on the site as its owner, and whether a privacy line is enough or a page is wanted.

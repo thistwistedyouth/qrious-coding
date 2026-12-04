@@ -28,6 +28,7 @@ HOW THEY ARE USED: every procedure ends with a WATCH FOR card drawn from here, i
 
 10. A SESSION ON YOUR OWN COMPUTER STOPS WHEN THE COMPUTER DOES. HAPPENED: 4 Dec, a power cut stopped a leg of Fly By Words half way. Nothing was lost, because nothing unfinished had been saved and the relay picks up from its notes: the same prompt was pasted again. A session in the cloud carries on regardless.
 11. THE MODEL YOU ASKED FOR MAY NOT BE THE ONE THAT RAN. HAPPENED: this build's second leg was named for one model and ran on another. The prompt makes each leg say so in one line, so it is known and not a mystery later.
+11a. TWO SESSIONS SAVING AT ONCE. What you see: a save is refused ("rejected", "fetch first"), or two notes turn up with the same number. Why: another session saved to the same place while this one was working. The fix: bring the other session's work in first, keep both, then save; and look at what numbers are taken right before naming anything. HAPPENED: 4 Dec on this build: a planning session and a session mending the thread saved within two minutes of each other; both were kept, and one journal entry was renumbered from 11 to 12. The relay avoids it by running one leg at a time.
 
 ## Procedure 3, Talk it through before anything is built
 
