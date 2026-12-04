@@ -11,14 +11,19 @@ export const SITE = path.join(ROOT, 'site');
 
 // The parts of the site, in the order of the thread. Each folder in content/
 // that is listed here gives stations; a new file in one adds a station.
+// world: the world a part's stations travel through, unless a file's own
+// "world:" line says otherwise (docs/PLAN.md, section 3 and section 13).
 export const SECTIONS = [
-  { key: 'notice', title: 'The Notice', code: 'NOT' },
-  { key: 'journey', title: 'The Journey', code: 'JNY' },
-  { key: 'procedures', title: 'The Procedures', code: 'PRC' },
-  { key: 'forms', title: 'The Forms', code: 'FRM' },
-  { key: 'evidence', title: 'The Evidence', code: 'EVD' },
-  { key: 'journal', title: 'The Journal', code: 'JNL' },
+  { key: 'notice', title: 'The Notice', code: 'NOT', world: 'pasting' },
+  { key: 'journey', title: 'The Journey', code: 'JNY', world: 'pasting' },
+  { key: 'procedures', title: 'The Procedures', code: 'PRC', world: 'repo' },
+  { key: 'forms', title: 'The Forms', code: 'FRM', world: 'repo' },
+  { key: 'evidence', title: 'The Evidence', code: 'EVD', world: 'relay' },
+  { key: 'journal', title: 'The Journal', code: 'JNL', world: 'relay' },
 ];
+
+// The three worlds, in the order of the journey.
+export const WORLDS = ['pasting', 'repo', 'relay'];
 
 // Reads a content file: labelled lines at the top, a blank line, then the words.
 export function parseFile(text) {
@@ -168,6 +173,7 @@ export function loadContent() {
         url: `/${section.key}/${slug}/`,
         title: meta.title || slug,
         order: orderOf(meta, file),
+        world: WORLDS.includes(meta.world) ? meta.world : section.world,
         meta,
         cards: splitCards(body).map(renderCard),
       };

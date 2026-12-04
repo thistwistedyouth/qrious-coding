@@ -1,5 +1,7 @@
 title: Qrious Coding
 line: Built in plain words
+department: Department of Qrious Threads
+office: Office of Working Methods
 address: https://qriouscoding.com
 description: A free procedure from the Office of Working Methods: from copying code by hand to building real things with a plan, a repo and a relay of AI sessions.
 from: From the Department of Qrious Threads, Office of Working Methods. Free to use.

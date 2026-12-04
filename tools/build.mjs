@@ -50,16 +50,27 @@ function exhibitHtml(meta) {
   return `<figure class="exhibit" data-exhibit="picture"><img src="/exhibits/${escapeHtml(value)}" alt="${alt}" loading="lazy">${caption}</figure>`;
 }
 
-function cardsHtml(station) {
+function cardsHtml(station, level = 2) {
   return station.cards
     .map(
       (card, n) =>
-        `<section class="card sheet" data-card="${n + 1}">${card.heading ? `<h2>${inline(card.heading)}</h2>` : ''}${card.html}</section>`,
+        `<section class="card sheet" data-card="${n + 1}">${card.heading ? `<h${level}>${inline(card.heading)}</h${level}>` : ''}${card.html}</section>`,
     )
     .join('\n');
 }
 
-function page({ title, description, url, bodyClass, main, site, build }) {
+// The world behind the words (docs/PLAN.md, section 3). Drawn by the page
+// itself, hidden from screen readers, still when the device asks for Less motion.
+const FRAGMENTS = ['<div class="hero">', "add_action( 'init',", '});', '.button { color:', '<?php', 'function () {', '// paste below this line', '</section>', 'margin: 0 auto;', '$(document).ready('];
+const TREE = ['your-project/', '  CLAUDE.md', '  STATUS.md', '  DECISIONS.md', '  IDEAS.md', '  docs/', '    PLAN.md', '    steps/', '  content/', '  tools/'];
+
+function worldHtml(world) {
+  const frags = FRAGMENTS.map((f, i) => `<span style="--i:${i}">${escapeHtml(f)}</span>`).join('');
+  const tree = TREE.map((line, i) => `<span style="--i:${i}">${escapeHtml(line)}</span>`).join('\n');
+  return `<div class="world" data-world="${world}" aria-hidden="true"><div class="w-frags">${frags}</div><pre class="w-tree">${tree}</pre><div class="w-relay"><span></span></div></div>`;
+}
+
+function page({ title, description, url, bodyClass, main, site, build, world, after = '', script = false }) {
   const name = site.title || 'Qrious Coding';
   const fullTitle = title === name ? name : `${title} | ${name}`;
   const address = (site.address || 'https://qriouscoding.com').replace(/\/$/, '');
@@ -74,9 +85,11 @@ function page({ title, description, url, bodyClass, main, site, build }) {
 <meta name="build" content="${build}">
 <meta name="theme-color" content="#0e1117">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/atkinson-hyperlegible-400.woff2" as="font" type="font/woff2" crossorigin>${script ? '\n<script src="/assets/site.js" defer></script>' : ''}
 </head>
 <body class="${bodyClass}">
-<a class="skip" href="#main">Skip to the words</a>
+${world ? worldHtml(world) + '\n' : ''}<a class="skip" href="#main">Skip to the words</a>
 <header class="masthead">
 <a class="brand" href="/"><span class="brand-name">${escapeHtml(name)}</span><span class="brand-line">${escapeHtml(site.line || '')}</span></a>
 <a class="index-link" href="/index/" data-index-link>Index</a>
@@ -84,7 +97,7 @@ function page({ title, description, url, bodyClass, main, site, build }) {
 <main id="main">
 ${main}
 </main>
-<footer class="foot">
+${after}<footer class="foot">
 <p>${inline(site.from || '')}</p>
 <p>${inline(site.privacy || '')}</p>
 <p><a href="${REPO}" rel="noopener">How this site is made, every step of it, on GitHub</a></p>
@@ -110,31 +123,77 @@ export function build() {
     pages.push(url);
   };
 
-  const threadList = `<ol class="thread" data-thread>
-${stations
-  .map(
-    (s) =>
-      `<li class="station" data-station="${s.id}" data-section="${s.section}"><a href="${s.url}"><span class="filing">${escapeHtml(s.filing)}</span> <span class="station-title">${inline(s.title)}</span></a></li>`,
-  )
-  .join('\n')}
-<li class="loose-end" data-loose-end><span class="filing">Still being made longer</span> <span>Last made longer on <time datetime="${lastDate}">${longDate(lastDate)}</time>.</span></li>
-</ol>`;
+  // The thread (docs/PLAN.md, section 3): a knot for each station, which opens
+  // in place as cards that swipe sideways. It is a plain details element, so it
+  // opens with scripts off, by keyboard and for a screen reader.
+  const stationHtml = (s) => {
+    const n = s.cards.length + (s.meta.exhibit ? 1 : 0);
+    const exhibit = s.meta.exhibit ? `\n<section class="card sheet sheet-exhibit" data-card="${n}">${exhibitHtml(s.meta)}</section>` : '';
+    const line = s.meta.date ? `<span class="station-line">${longDate(s.meta.date)}</span>` : '';
+    return `<li class="station" id="station-${s.id}" data-station="${s.id}" data-section="${s.section}" data-world="${s.world}">
+<details class="knot">
+<summary><span class="knot-dot" aria-hidden="true"></span><span class="knot-text"><span class="filing">${escapeHtml(s.filing)}</span><span class="station-title">${inline(s.title)}</span>${line}</span></summary>
+<div class="opened">
+<div class="station-cards" data-station-cards="${s.id}" tabindex="0" role="group" aria-label="${escapeHtml(s.title)}: ${n} ${n === 1 ? 'card' : 'cards'}">
+${cardsHtml(s, 3)}${exhibit}
+</div>
+<div class="card-controls">
+<button type="button" class="step" data-step="-1" hidden>Back</button>
+<p class="card-count" aria-live="polite">${n === 1 ? 'One card' : `${n} cards, side by side`}</p>
+<button type="button" class="step" data-step="1" hidden>On</button>
+</div>
+<p class="station-links"><a href="${s.url}">Its own page</a><button type="button" class="close" data-close hidden>Close</button></p>
+</div>
+</details>
+</li>`;
+  };
+  let lastSection = '';
+  const threadItems = [];
+  for (const s of stations) {
+    if (s.section !== lastSection) {
+      threadItems.push(`<li class="part-mark" data-world="${s.world}"><span>${escapeHtml(s.sectionTitle)}</span></li>`);
+      lastSection = s.section;
+    }
+    threadItems.push(stationHtml(s));
+  }
+  const threadList = `<div class="thread-way">
+<ol class="thread" data-thread>
+${threadItems.join('\n')}
+<li class="loose-end" data-loose-end><svg class="loose-thread" viewBox="0 0 40 110" aria-hidden="true" focusable="false"><path d="M20 0 C 20 26, 9 44, 21 66 S 31 94, 15 110"/></svg><span class="filing">Still being made longer</span> <span>Last made longer on <time datetime="${lastDate}">${longDate(lastDate)}</time>.</span></li>
+</ol>
+<span class="relay-light" aria-hidden="true"></span>
+</div>`;
 
-  // Home: the Notice as the first screen, then the thread as a plain list.
+  // The map: the thread in miniature at the edge of the screen.
+  const map = `<nav class="map" data-map aria-label="Map of the thread">
+<ol>
+${stations.map((s) => `<li><a data-map-dot href="#station-${s.id}"><span class="map-label">${inline(s.title)}</span></a></li>`).join('\n')}
+</ol>
+</nav>
+`;
+
+  // Home: the Notice as the first screen, then the thread.
   const notice = stations.find((s) => s.section === 'notice');
-  const firstAfterNotice = stations.find((s) => s.section !== 'notice');
+  const filed = notice && notice.meta.date ? ` <span>Filed ${longDate(notice.meta.date)}</span>` : '';
   const home = `<article class="notice" aria-labelledby="notice-title">
-<p class="filing">${escapeHtml(notice ? notice.filing : '')}</p>
-<h1 id="notice-title">${notice ? inline(notice.title) : 'Notice'}</h1>
-<div class="cards">${notice ? cardsHtml(notice) : ''}</div>
+<div class="notice-sheet">
+<p class="letterhead"><span>${escapeHtml(site.department || 'Department of Qrious Threads')}</span><span>${escapeHtml(site.office || 'Office of Working Methods')}</span></p>
+<p class="filing">${escapeHtml(notice ? notice.filing : '')}${filed}</p>
+<div class="notice-title"><h1 id="notice-title">${notice ? inline(notice.title) : 'Notice'}</h1><p class="stamp notice-stamp" aria-hidden="true">Free</p></div>
+<div class="notice-body">${notice ? cardsHtml(notice) : ''}</div>
+</div>
 <p class="way-on"><a href="#thread">${escapeHtml(site['way-on'] || 'Follow the thread')}</a></p>
 </article>
-<section id="thread" class="thread-plain" aria-labelledby="thread-title">
+<section id="thread" class="thread-section" aria-labelledby="thread-title">
 <h2 id="thread-title">The thread</h2>
 <p class="lede">${inline(site['thread-intro'] || '')}</p>
 ${threadList}
 </section>`;
-  add('index.html', page({ title: site.title || 'Qrious Coding', url: '/', bodyClass: 'home', main: home, site, build }), '/');
+  add(
+    'index.html',
+    page({ title: site.title || 'Qrious Coding', url: '/', bodyClass: 'home', main: home, site, build, world: notice ? notice.world : 'pasting', after: map, script: true }),
+    '/',
+  );
 
   // A plain page for every station.
   stations.forEach((s, n) => {
@@ -156,7 +215,7 @@ ${exhibitHtml(s.meta)}
 ${along}
 </article>`;
     const description = s.meta.summary || (s.cards[0] ? s.cards[0].html.replace(/<[^>]+>/g, '').slice(0, 155) : '');
-    add(`${s.section}/${s.slug}/index.html`, page({ title: s.title, description, url: s.url, bodyClass: `station section-${s.section}`, main, site, build }), s.url);
+    add(`${s.section}/${s.slug}/index.html`, page({ title: s.title, description, url: s.url, bodyClass: `station section-${s.section}`, main, site, build, world: s.world }), s.url);
   });
 
   // A page for each part that has stations.
