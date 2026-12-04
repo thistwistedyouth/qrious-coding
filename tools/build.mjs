@@ -70,6 +70,9 @@ function worldHtml(world) {
   return `<div class="world" data-world="${world}" aria-hidden="true"><div class="w-frags">${frags}</div><pre class="w-tree">${tree}</pre><div class="w-relay"><span></span></div></div>`;
 }
 
+// The styles and the script are linked with the build's number (?v=...), so a
+// browser that kept an old copy fetches the new one after every push
+// (docs/GOTCHAS.md, "New page, old styles").
 function page({ title, description, url, bodyClass, main, site, build, world, after = '', script = false }) {
   const name = site.title || 'Qrious Coding';
   const fullTitle = title === name ? name : `${title} | ${name}`;
@@ -84,9 +87,9 @@ function page({ title, description, url, bodyClass, main, site, build, world, af
 <link rel="canonical" href="${address}${url}">
 <meta name="build" content="${build}">
 <meta name="theme-color" content="#0e1117">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=${String(build).slice(0, 7)}">
 <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/atkinson-hyperlegible-400.woff2" as="font" type="font/woff2" crossorigin>${script ? '\n<script src="/assets/site.js" defer></script>' : ''}
+<link rel="preload" href="/assets/fonts/atkinson-hyperlegible-400.woff2" as="font" type="font/woff2" crossorigin>${script ? `\n<script src="/assets/site.js?v=${String(build).slice(0, 7)}" defer></script>` : ''}
 </head>
 <body class="${bodyClass}">
 ${world ? worldHtml(world) + '\n' : ''}<a class="skip" href="#main">Skip to the words</a>

@@ -14,5 +14,8 @@ Each station is one screen of its own, with its cards already showing. Flick dow
 ## How
 No new tools. The browser already knows how to settle a scroll on chosen points, called scroll snap. The same trick that makes the cards swipe sideways now makes the stations stop one at a time going down. It works with scripts switched off.
 
+## Then, on the live site
+The upload went green and the live page was new, but it looked broken: the browser had kept the old styles from the last visit and laid them over the new page. Now every save gives the styles a new number in their address, so a browser always fetches the new ones. It went into the watch-for list the same minute.
+
 ## What it taught
 Saying what you want in your own words, typos and all, is the whole method. The plan said "cards that swipe sideways". Clive's thumb on a real phone said the rest.
