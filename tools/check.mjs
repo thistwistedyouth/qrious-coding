@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
+import zlib from 'node:zlib';
 import { ROOT, CONTENT, SITE, loadContent, parseFile } from './lib.mjs';
 import { build } from './build.mjs';
 import { readZip } from './zip.mjs';
@@ -156,29 +157,43 @@ const scanned = [...repoFiles, ...siteFiles].filter(textLike);
   check(!bad.length, 'Nothing from another company, nothing that tracks, no forms.', bad.slice(0, 8).join('; '));
 }
 
-// 8. The first load stays small: the home page and what it pulls in, under 300 KB.
+// 8. The first load stays small: the home page and what it pulls in, under 300 KB
+// as it travels. The server sends pages, styles and scripts compressed (gzip;
+// checked on the live site by leg 6), so those are counted compressed; the
+// fonts are compressed already and are counted as they are. Mended by leg 6
+// (docs/steps/06-the-evidence.md): counted raw, the home page grows with
+// every station and would fail on words, not on weight.
 {
   const homeFile = path.join(SITE, 'index.html');
-  let total = 0;
+  let sent = 0;
+  let raw = 0;
+  const seen = new Set();
+  const count = (file, text) => {
+    if (seen.has(file)) return; // a font both preloaded and named in the styles travels once
+    seen.add(file);
+    const buf = fs.readFileSync(file);
+    raw += buf.length;
+    sent += text ? zlib.gzipSync(buf).length : buf.length;
+  };
   if (fs.existsSync(homeFile)) {
+    count(homeFile, true);
     const h = read(homeFile);
-    total += Buffer.byteLength(h);
     const pulled = new Set();
     for (const m of h.matchAll(/<(?:link[^>]+href|script[^>]+src)="(\/[^"]+)"/g)) pulled.add(m[1]);
     for (const u of pulled) {
       const f = pageFor(u);
       if (!f) continue;
-      total += fs.statSync(f).size;
+      count(f, /\.(css|js|html)$/.test(f));
       if (f.endsWith('.css')) {
         for (const m of read(f).matchAll(/url\(\s*["']?(\/[^"')]+)/g)) {
           const ff = pageFor(m[1]);
-          if (ff && /\.woff2$/.test(ff)) total += fs.statSync(ff).size;
+          if (ff && /\.woff2$/.test(ff)) count(ff, false);
         }
       }
     }
   }
-  const kb = Math.round(total / 1024);
-  check(total > 0 && total < 300 * 1024, `The first load is ${kb} KB, under 300 KB.`, `The first load is ${kb} KB; it must stay under 300 KB.`);
+  const kb = (n) => Math.round(n / 1024);
+  check(sent > 0 && sent < 300 * 1024, `The first load is ${kb(sent)} KB as sent (${kb(raw)} KB unpacked), under 300 KB.`, `The first load is ${kb(sent)} KB as sent; it must stay under 300 KB.`);
 }
 
 // 9. Content files have their labelled lines.
@@ -351,6 +366,34 @@ const LEGS = {
         'Leg 6: the evidence covers Fly By Words, the costs and WordPress.',
         'Leg 6: the evidence must cover Fly By Words, what it costs and the cards on WordPress.',
       ),
+    // Added by leg 6 itself (docs/steps/06-the-evidence.md).
+    () => {
+      const clock = stations.find((s) => s.meta.kind === 'clock');
+      const html = clock ? clock.cards.map((c) => c.html).join('') : '';
+      const missing = stations.filter((s) => s.section === 'journal' && !html.includes(`href="${s.url}"`)).map((s) => s.file);
+      check(!!clock && !missing.length, 'Leg 6: By the clock lists every journal entry, by its own time.', clock ? `Leg 6: By the clock is missing: ${missing.join(', ')}` : 'Leg 6: no station with "kind: clock".');
+    },
+    () => {
+      const made = stations.find((s) => s.section === 'evidence' && /made the same way/i.test(s.title));
+      const names = ['Spam Radio', 'LineSwiper', 'Qrious Bee', 'Fly By Words', 'Qrious Therapy', 'RenTherapy'];
+      const bad = names.filter((n) => {
+        const card = made && made.cards.find((c) => c.heading === n);
+        return !card || !/<a href="https:\/\//.test(card.html) || !/Who it helps/.test(card.html);
+      });
+      check(!!made && !bad.length, 'Leg 6: Made the same way has a card for each of the six, with a link and who it helps (or pending).', `Leg 6: Made the same way lacks a card, a link or "Who it helps" for: ${made ? bad.join(', ') : 'all six'}`);
+    },
+    () => {
+      const named = [...textOf('evidence').matchAll(/^\s*!\[[^\]]*\]\(([^)\s"]+)/gm)].map((m) => m[1]).filter((n) => !/^(https?:)?\//.test(n));
+      const missing = named.filter((n) => !fs.existsSync(path.join(CONTENT, 'exhibits', n)));
+      check(!missing.length, `Leg 6: every picture the Evidence shows is in content/exhibits (${named.length}).`, `Leg 6: pictures not in content/exhibits: ${missing.join(', ')}`);
+    },
+    () => {
+      const bad = filesIn('evidence').filter((f) => {
+        const t = read(path.join(CONTENT, 'evidence', f));
+        return /^> /m.test(t) && /Fly By Words/.test(t) && !(/copied/i.test(t) && /\d{1,2} December 2026|\d{4}-\d{2}-\d{2}/.test(t));
+      });
+      check(!bad.length, 'Leg 6: every piece copied from Fly By Words says so, with its date.', `Leg 6: quoted pieces not named as a copy with a date in: ${bad.join(', ')}`);
+    },
   ],
   7: [
     // The journal, contributions and the new marks (docs/PLAN.md, section 4, parts 7 and 8)

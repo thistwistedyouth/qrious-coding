@@ -200,7 +200,27 @@ export function loadContent() {
     });
     stations.push(...items);
   }
+  // By the clock (leg 6, docs/steps/06-the-evidence.md): a station with
+  // "kind: clock" gets, after its own cards, the journal's entries in time order.
+  const journal = stations.filter((s) => s.section === 'journal');
+  for (const s of stations.filter((x) => x.meta.kind === 'clock')) s.cards.push(...clockCards(journal));
   return { site: site.meta, siteBody: site.body, stations };
+}
+
+// One card per hour on the journal's first day, then one card per day.
+const KINDS = { idea: 'an idea', decision: 'a decision', leg: 'a leg of the relay', snag: 'a snag', change: 'a change', aside: 'an aside' };
+export function clockCards(journal) {
+  const firstDay = journal.map((s) => s.meta.date).filter(Boolean)[0];
+  const groups = new Map();
+  for (const s of journal) {
+    const date = s.meta.date || '';
+    const hour = (s.meta.time || '').slice(0, 2);
+    const key = date === firstDay && hour ? `${longDate(date)}, from ${hour}:00` : longDate(date) || 'Undated';
+    if (!groups.has(key)) groups.set(key, []);
+    const kind = KINDS[s.meta.kind] ? `, ${KINDS[s.meta.kind]}` : '';
+    groups.get(key).push(`- ${s.meta.time ? `**${s.meta.time}** ` : ''}[${s.title}](${s.url})${kind}`);
+  }
+  return [...groups].map(([heading, lines]) => renderCard([`## ${heading}`, ...lines]));
 }
 
 // "2026-12-04" as "4 December 2026".
