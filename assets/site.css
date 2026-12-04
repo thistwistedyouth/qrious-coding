@@ -766,6 +766,65 @@ body[data-undertaking="not-yet"] .station[data-beyond] .knot-dot { opacity: 0.55
 body[data-undertaking="not-yet"] .map a[data-beyond]::before { opacity: 0.45; }
 body[data-undertaking="made"] .station::before { box-shadow: 0 0 18px rgba(240, 180, 76, 0.7); }
 
+/* NEW SINCE YOUR LAST VISIT (leg 7, docs/steps/07-*.md). The script marks a
+   station this device has not shown before, on the thread and on the map. */
+[data-new-mark][hidden], [data-new-since][hidden], .kept[hidden] { display: none; }
+.new-mark {
+  color: var(--ink);
+  background: var(--moon);
+  border-radius: 999px;
+  padding: 0 0.55rem;
+}
+.new-since { margin: 0.9rem 0 0; font-family: var(--type); font-size: 0.78rem; letter-spacing: 0.04em; color: var(--moon); }
+.new-since a { color: var(--moon); display: inline-block; padding: 0.3rem 0; }
+.new-since::before { content: ""; display: inline-block; width: 0.55rem; height: 0.55rem; margin-right: 0.5rem; border-radius: 50%; background: var(--moon); vertical-align: 0.05rem; }
+.map a.is-new::after {
+  content: "";
+  position: absolute;
+  left: calc(50% + 6px);
+  top: calc(50% - 8px);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--moon);
+}
+
+/* CONTRIBUTIONS (leg 7, docs/PLAN.md, section 4, part 8): one quiet line and
+   one button, never a wall. Until the link is given the button is a paper
+   stamp that says so. Not in the thread's colour: that is for the way on. */
+.contributions {
+  margin: 1.75rem 0 0;
+  padding: 1.1rem 0 0;
+  border-top: 1px dashed var(--ink-line);
+  max-width: var(--measure);
+}
+.contributions-line { margin: 0 0 0.85rem; color: var(--moon); }
+.contribute-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+a.contribute {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 1.3rem;
+  border: 1px solid var(--moon-dim);
+  border-radius: 999px;
+  color: var(--moon);
+  font-family: var(--title);
+  font-weight: 600;
+  text-decoration: none;
+}
+a.contribute:hover { border-color: var(--moon); }
+.contribute-pending {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  background: var(--paper);
+  color: var(--stamp);
+  opacity: 1;
+  padding: 0.4rem 0.8rem;
+}
+.made-pointer { display: inline-flex; align-items: center; min-height: 44px; color: var(--moon); }
+.kept { margin: 1.25rem 0 0; font-size: 0.85rem; color: var(--moon-dim); max-width: var(--measure); }
+.station-page .contributions { margin-top: 2rem; }
+
 /* Less motion: a still thread, with everything else there. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

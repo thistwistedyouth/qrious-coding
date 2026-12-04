@@ -19,3 +19,6 @@ The upload went green and the live page was new, but it looked broken: the brows
 
 ## What it taught
 Saying what you want in your own words, typos and all, is the whole method. The plan said "cards that swipe sideways". Clive's thumb on a real phone said the rest.
+
+## The change on GitHub
+[Stations you flick through, on GitHub](https://github.com/thistwistedyouth/qrious-coding/commit/703e58d4a7cba51bc74003685864a4de7e0de5b1)

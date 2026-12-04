@@ -63,6 +63,41 @@ function undertakingKeyHtml() {
 </div>`;
 }
 
+// The line a search engine or a pasted link shows: plain words, cut at a word.
+function plainLine(html, max = 155) {
+  const text = String(html)
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (text.length <= max) return text;
+  return text.slice(0, max).replace(/\s+\S*$/, '') + '...';
+}
+
+// A date, with its time when the file gives one: "4 December 2026, 14:14".
+function whenOf(meta) {
+  return meta.date ? `${longDate(meta.date)}${meta.time ? `, ${escapeHtml(meta.time)}` : ''}` : '';
+}
+
+// CONTRIBUTIONS (leg 7, docs/PLAN.md, section 4, part 8): one quiet line and one
+// button. Until content/site.md gives an address, the button is a stamp that
+// says the link is pending, and nothing links anywhere. Beside it, a pointer to
+// Made the same way.
+function contributionsHtml(site, made) {
+  const link = /^https:\/\//.test(site.contributions || '') ? site.contributions : '';
+  const button = link
+    ? `<a class="contribute" href="${escapeHtml(link)}" rel="noopener">Contribute</a>`
+    : '<span class="stamp contribute-pending">Contributions: link pending</span>';
+  const pointer = made ? `<a class="made-pointer" href="${made.url}">See what else was made the same way</a>` : '';
+  return `<aside class="contributions" data-contributions aria-label="Contributions">
+<p class="contributions-line">${inline(site['contributions-line'] || 'The method is free. Contributions are voluntary.')}</p>
+<div class="contribute-row">${button}${pointer}</div>
+</aside>`;
+}
+
 function cardsHtml(station, level = 2) {
   return station.cards
     .map(
@@ -90,14 +125,22 @@ function page({ title, description, url, bodyClass, main, site, build, world, af
   const name = site.title || 'Qrious Coding';
   const fullTitle = title === name ? name : `${title} | ${name}`;
   const address = (site.address || 'https://qriouscoding.com').replace(/\/$/, '');
+  const line = description || site.description || '';
   return `<!doctype html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(fullTitle)}</title>
-<meta name="description" content="${escapeHtml(description || site.description || '')}">
+<meta name="description" content="${escapeHtml(line)}">
 <link rel="canonical" href="${address}${url}">
+<meta property="og:site_name" content="${escapeHtml(name)}">
+<meta property="og:title" content="${escapeHtml(title === name ? `${name}: ${site.line || ''}`.replace(/: $/, '') : title)}">
+<meta property="og:description" content="${escapeHtml(line)}">
+<meta property="og:url" content="${address}${url}">
+<meta property="og:type" content="${url === '/' ? 'website' : 'article'}">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
 <meta name="build" content="${build}">
 <meta name="theme-color" content="#0e1117">
 <link rel="stylesheet" href="/assets/site.css?v=${String(build).slice(0, 7)}">
@@ -157,6 +200,7 @@ export function build() {
   // The stations beyond the Undertaking show one line while it is not made
   // (the script shows it; with scripts off nothing is dimmed).
   const undertaking = stations.find((s) => s.section === 'undertaking');
+  const made = stations.find((s) => s.section === 'evidence' && /made-the-same-way/.test(s.slug));
   const undertakingAt = undertaking ? stations.indexOf(undertaking) : -1;
   const stationHtml = (s, i) => {
     const beyond = undertakingAt >= 0 && i > undertakingAt;
@@ -166,7 +210,7 @@ export function build() {
     const key = s.section === 'undertaking' ? `\n${undertakingKeyHtml()}` : '';
     const n = s.cards.length + (s.meta.exhibit ? 1 : 0);
     const exhibit = s.meta.exhibit ? `\n<section class="card sheet sheet-exhibit" data-card="${n}">${exhibitHtml(s.meta)}</section>` : '';
-    const line = s.meta.date ? `<p class="station-line">${longDate(s.meta.date)}</p>` : '';
+    const line = s.meta.date ? `<p class="station-line">${whenOf(s.meta)}</p>` : '';
     const next = stations[i + 1];
     const wayOn = next
       ? `<a class="next-cue" href="#station-${next.id}"><span class="filing">Next</span> <span class="next-title">${inline(next.title)}</span></a>`
@@ -175,7 +219,7 @@ export function build() {
     const aside = s.meta.kind === 'aside';
     return `<li class="station${aside ? ' is-aside' : ''}" id="station-${s.id}" data-station="${s.id}" data-section="${s.section}" data-world="${s.world}"${beyond ? ' data-beyond' : ''}>
 <section class="knot" aria-labelledby="title-${s.id}">
-<header class="knot-head"><span class="knot-dot" aria-hidden="true"></span><p class="filing"><span class="part-name">${escapeHtml(s.sectionTitle)}</span> <span>${escapeHtml(s.filing)}</span>${aside ? '<span class="aside-mark">An aside</span>' : ''}</p><h3 class="station-title" id="title-${s.id}">${inline(s.title)}</h3>${line}${condition}</header>
+<header class="knot-head"><span class="knot-dot" aria-hidden="true"></span><p class="filing"><span class="part-name">${escapeHtml(s.sectionTitle)}</span> <span>${escapeHtml(s.filing)}</span>${aside ? '<span class="aside-mark">An aside</span>' : ''}<span class="new-mark" data-new-mark hidden>New since your last visit</span></p><h3 class="station-title" id="title-${s.id}">${inline(s.title)}</h3>${line}${condition}</header>
 <div class="station-cards" data-station-cards="${s.id}" tabindex="0" role="group" aria-label="${escapeHtml(s.title)}: ${n} ${n === 1 ? 'card' : 'cards'}${n > 1 ? ', swipe sideways' : ''}">
 ${cardsHtml(s, 4)}${exhibit}
 </div>
@@ -192,7 +236,9 @@ ${cardsHtml(s, 4)}${exhibit}
   const threadList = `<div class="thread-way">
 <ol class="thread" data-thread>
 ${threadItems.join('\n')}
-<li class="loose-end" id="loose-end" data-loose-end><svg class="loose-thread" viewBox="0 0 40 110" aria-hidden="true" focusable="false"><path d="M20 0 C 20 26, 9 44, 21 66 S 31 94, 15 110"/></svg><span class="filing">Still being made longer</span> <span>Last made longer on <time datetime="${lastDate}">${longDate(lastDate)}</time>.</span></li>
+<li class="loose-end" id="loose-end" data-loose-end><svg class="loose-thread" viewBox="0 0 40 110" aria-hidden="true" focusable="false"><path d="M20 0 C 20 26, 9 44, 21 66 S 31 94, 15 110"/></svg><span class="filing">Still being made longer</span> <span>Last made longer on <time datetime="${lastDate}">${longDate(lastDate)}</time>.</span>
+${contributionsHtml(site, made)}
+<p class="kept" data-kept hidden><span data-kept-words>This device remembers which stations it has shown you, so it can mark what is new next time. Nothing is sent anywhere.</span> <button type="button" class="forget" data-forget-seen>Forget it on this device</button></p></li>
 </ol>
 <span class="relay-light" aria-hidden="true"></span>
 </div>`;
@@ -222,6 +268,7 @@ ${stations.map((s, i) => `<li><a data-map-dot href="#station-${s.id}"${undertaki
 <h2 id="thread-title">The thread</h2>
 <p class="lede">${inline(site['thread-intro'] || '')}</p>
 <p class="flick-hint" aria-hidden="true">Flick down for each station. Swipe sideways through its cards.</p>
+<p class="new-since" data-new-since hidden></p>
 </div>
 ${threadList}
 </section>`;
@@ -239,7 +286,7 @@ ${threadList}
 ${prev ? `<a rel="prev" href="${prev.url}"><span class="filing">Back</span> ${inline(prev.title)}</a>` : '<a rel="prev" href="/"><span class="filing">Back</span> The start of the thread</a>'}
 ${next ? `<a rel="next" href="${next.url}"><span class="filing">On</span> ${inline(next.title)}</a>` : `<a rel="next" href="/#thread"><span class="filing">On</span> The loose end</a>`}
 </nav>`;
-    const details = [s.meta.date ? `<time datetime="${s.meta.date}">${longDate(s.meta.date)}</time>` : '', s.meta.kind ? escapeHtml(s.meta.kind) : '']
+    const details = [s.meta.date ? `<time datetime="${s.meta.date}${s.meta.time ? `T${escapeHtml(s.meta.time)}` : ''}">${whenOf(s.meta)}</time>` : '', s.meta.kind ? escapeHtml(s.meta.kind) : '']
       .filter(Boolean)
       .join(' <span aria-hidden="true">/</span> ');
     const main = `<article class="station-page" data-station-page="${s.id}">
@@ -248,9 +295,9 @@ ${next ? `<a rel="next" href="${next.url}"><span class="filing">On</span> ${inli
 ${details ? `<p class="details">${details}</p>` : ''}
 <div class="cards">${cardsHtml(s)}</div>
 ${s.section === 'undertaking' ? `${undertakingKeyHtml()}\n` : ''}${exhibitHtml(s.meta)}
-${along}
+${s.section === 'procedures' ? `${contributionsHtml(site, made)}\n` : ''}${along}
 </article>`;
-    const description = s.meta.summary || (s.cards[0] ? s.cards[0].html.replace(/<[^>]+>/g, '').slice(0, 155) : '');
+    const description = s.meta.summary || (s.cards[0] ? plainLine(s.cards[0].html) : '');
     add(`${s.section}/${s.slug}/index.html`, page({ title: s.title, description, url: s.url, bodyClass: `station section-${s.section}`, main, site, build, world: s.world, script: s.section === 'undertaking' }), s.url);
   });
 
@@ -262,7 +309,7 @@ ${along}
 <h1>${escapeHtml(section.title)}</h1>
 <ol class="thread">${items.map((s) => `<li class="station"><a href="${s.url}"><span class="filing">${escapeHtml(s.filing)}</span> <span class="station-title">${inline(s.title)}</span></a></li>`).join('\n')}</ol>
 </article>`;
-    add(`${section.key}/index.html`, page({ title: section.title, url: `/${section.key}/`, bodyClass: `section section-${section.key}`, main, site, build }), `/${section.key}/`);
+    add(`${section.key}/index.html`, page({ title: section.title, description: plainLine(`${section.title}: ${items.map((s) => s.title).join(', ')}.`, 200), url: `/${section.key}/`, bodyClass: `section section-${section.key}`, main, site, build }), `/${section.key}/`);
   }
 
   // The plain Index: everything, as an ordinary list.

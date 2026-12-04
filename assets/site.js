@@ -93,6 +93,77 @@
   show();
 })();
 
+// NEW SINCE YOUR LAST VISIT (leg 7, docs/steps/07-*.md). This device keeps the
+// list of stations the thread has shown it, under one name, and nothing else;
+// it is sent nowhere. On a later visit a station not on the list is marked.
+// A first visit marks nothing. "Forget it on this device" removes the list.
+(function () {
+  'use strict';
+  var thread = document.querySelector('[data-thread]');
+  if (!thread) return;
+  var KEY = 'qc-seen';
+  var store = null;
+  try {
+    store = window.localStorage;
+    store.getItem(KEY);
+  } catch (e) {
+    store = null;
+  }
+  if (!store) return;
+  var stations = Array.prototype.slice.call(thread.querySelectorAll('[data-station]'));
+  var ids = stations.map(function (li) { return li.getAttribute('data-station'); });
+  var before = null;
+  try {
+    before = JSON.parse(store.getItem(KEY) || 'null');
+  } catch (e) {
+    before = null;
+  }
+  var fresh = [];
+  if (Array.isArray(before)) {
+    var known = {};
+    before.forEach(function (id) { known[id] = true; });
+    fresh = stations.filter(function (li) { return !known[li.getAttribute('data-station')]; });
+  }
+  fresh.forEach(function (li) {
+    li.classList.add('is-new');
+    var mark = li.querySelector('[data-new-mark]');
+    if (mark) mark.hidden = false;
+    var dot = document.querySelector('[data-map-dot][href="#' + li.id + '"]');
+    if (dot) {
+      dot.classList.add('is-new');
+      var label = dot.querySelector('.map-label');
+      if (label) label.appendChild(document.createTextNode(' (new)'));
+    }
+  });
+  var line = document.querySelector('[data-new-since]');
+  if (line && fresh.length) {
+    var a = document.createElement('a');
+    a.href = '#' + fresh[0].id;
+    a.textContent = 'Go to the first';
+    line.textContent = (fresh.length === 1 ? 'One station is new' : fresh.length + ' stations are new') + ' since your last visit. ';
+    line.appendChild(a);
+    line.hidden = false;
+  }
+  try {
+    store.setItem(KEY, JSON.stringify(ids));
+  } catch (e) {
+    return;
+  }
+  var kept = document.querySelector('[data-kept]');
+  if (!kept) return;
+  kept.hidden = false;
+  var forget = kept.querySelector('[data-forget-seen]');
+  var words = kept.querySelector('[data-kept-words]');
+  if (forget) forget.addEventListener('click', function () {
+    try { store.removeItem(KEY); } catch (e) { return; }
+    forget.hidden = true;
+    if (words) {
+      words.textContent = 'Forgotten. This device keeps no list of what it has shown you now. Your next visit here starts a new one.';
+      words.setAttribute('role', 'status');
+    }
+  });
+})();
+
 (function () {
   'use strict';
   var thread = document.querySelector('[data-thread]');

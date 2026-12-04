@@ -13,3 +13,6 @@ This site is being built by a relay of sessions while Clive works on something e
 
 ## Asides belong here
 He also asked that thoughts like this one go into the site as the journal grows. So from now on they do, each as a short entry of its own, marked as an aside, in his own words.
+
+## The change on GitHub
+[This aside, on GitHub](https://github.com/thistwistedyouth/qrious-coding/commit/4bdc2eda4c6f0ba63fdf07e5d6d759f2fcbde707)

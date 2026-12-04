@@ -421,6 +421,19 @@ const LEGS = {
         'Leg 7: the site says the one thing it keeps is on the visitor\'s own device.',
         'Leg 7: the home page must say what is kept on this device.',
       ),
+    // Added by leg 7 (docs/steps/07-*.md): while the link is pending nothing
+    // links to a contributions address, and the line points to Made the same way.
+    () => {
+      const site = parseFile(read(path.join(CONTENT, 'site.md'))).meta;
+      const pending = !/^https:\/\//.test(site.contributions || '');
+      const blocks = htmlFiles.flatMap((f) => [...read(f).matchAll(/<aside class="contributions"[\s\S]*?<\/aside>/g)].map((m) => m[0]));
+      const bad = blocks.filter((b) => !/href="\/evidence\/[^"]*made-the-same-way\/"/.test(b) || (pending ? /class="contribute"/.test(b) || !/link pending/.test(b) : !b.includes(`href="${site.contributions}"`)));
+      check(
+        blocks.length > 0 && !bad.length,
+        `Leg 7: the contributions line ${pending ? 'reads as pending, with no link,' : 'links to the address in content/site.md'} and points to Made the same way (${blocks.length} places).`,
+        `Leg 7: a contributions line ${pending ? 'links somewhere while pending' : 'has the wrong address'}, or does not point to Made the same way (${bad.length} of ${blocks.length}).`,
+      );
+    },
   ],
 };
 

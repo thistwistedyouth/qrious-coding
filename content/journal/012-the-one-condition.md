@@ -15,3 +15,6 @@ The blank rules file and every brief now begin with the same question: who does 
 
 ## Honest about itself
 This site was made by a machine that spends power and water somewhere. So the plan now says it must show what its own making cost, counted in sessions, and give no figure it cannot name a source for.
+
+## The change on GitHub
+[The one condition written into the plan, on GitHub](https://github.com/thistwistedyouth/qrious-coding/commit/20243f051fdef4561b45217a369746e54a88710b)

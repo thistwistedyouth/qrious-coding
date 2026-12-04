@@ -5,9 +5,10 @@ office: Office of Working Methods
 address: https://qriouscoding.com
 description: A free procedure from the Office of Working Methods: from copying code by hand to building real things with a plan, a repo and a relay of AI sessions.
 from: From the Department of Qrious Threads, Office of Working Methods. Free to use.
-privacy: No cookies, no analytics, no forms. Nothing about your visit is sent anywhere. The one thing kept is on this device, and only if you press I undertake this: the date you pressed it.
+privacy: No cookies, no analytics, no forms. Nothing about your visit is sent anywhere. What is kept stays on this device: the date you pressed I undertake this, if you did, and which stations of the thread it has shown you, so it can mark what is new.
 way-on: Follow the thread
 thread-intro: Every station, in the order of the journey, one screen each. The thread ends in a loose end, because the site is still being made longer.
 contributions: pending
+contributions-line: The method is free, and stays free. If it helped you and you would like to give something back, contributions are voluntary.
 
-The words every page shares. Each labelled line above is used by the build; change the words after the colon and push.
+The words every page shares. Each labelled line above is used by the build; change the words after the colon and push. For contributions, put the address of the contributions page in place of pending, and the button becomes a link.

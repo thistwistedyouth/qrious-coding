@@ -15,4 +15,4 @@ Every procedure ends with Watch for cards, marked with a red rule. Each one happ
 Clive's screenshots now sit inside the cards they explain: the folder inside a folder beside its Watch for card, the three names beside "typed is not saved". A tap opens each full size.
 
 ## The change on GitHub
-https://github.com/thistwistedyouth/qrious-coding/commit/7efbd929f6e6dfb758f66d5537f8cf7a129e138b
+[The leg 4 change on GitHub](https://github.com/thistwistedyouth/qrious-coding/commit/7efbd929f6e6dfb758f66d5537f8cf7a129e138b)

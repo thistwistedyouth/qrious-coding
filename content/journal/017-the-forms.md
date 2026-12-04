@@ -15,4 +15,4 @@ The blank rules file and the blank brief both begin with the same line: WHO DOES
 The steps are three: download, upload on GitHub's own buttons, and ask a session to put each form in its place and ask you, one question at a time, what goes in the blanks. The machine moves the files; the person gives the words.
 
 ## The change on GitHub
-https://github.com/thistwistedyouth/qrious-coding/commit/89eac195cef236ffe60189379c4541524b0a524b
+[The leg 5 change on GitHub](https://github.com/thistwistedyouth/qrious-coding/commit/89eac195cef236ffe60189379c4541524b0a524b)

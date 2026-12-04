@@ -20,3 +20,6 @@ A session spent on nothing is that tree. So the method starts with thinking, and
 
 ## What it changed
 Two new parts for the legs still to come: By the clock, the whole making of this site in hours, and Made the same way, his other work, each with who it helps.
+
+## The change on GitHub
+[This aside, on GitHub](https://github.com/thistwistedyouth/qrious-coding/commit/f264e48375325c1b80ddefbb1cf1791740bfcf0b)

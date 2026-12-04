@@ -18,4 +18,4 @@ Three eras, each a project of Clive's, written from the dates and counts in its 
 Pages a person can use with their eyes alone, first built in one evening, and in use now. The film of them stays pending until the person in it says yes.
 
 ## The change on GitHub
-https://github.com/thistwistedyouth/qrious-coding/commit/ed2f6c6c917d50f23903242938c8603d29d79694
+[The leg 3 change on GitHub](https://github.com/thistwistedyouth/qrious-coding/commit/ed2f6c6c917d50f23903242938c8603d29d79694)

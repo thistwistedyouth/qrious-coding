@@ -19,3 +19,6 @@ The entry that tells the upload "right here" had been typed into the form. It ha
 
 ## What it taught
 Seeing a snag coming is not the same as stopping it. Check the list, not your memory of the form. And when the upload goes green, open the site and look.
+
+## The change on GitHub
+[This entry and four more pictures, on GitHub](https://github.com/thistwistedyouth/qrious-coding/commit/d441be4f36ea74d7fa459fbbcb209d9c36baab6b)

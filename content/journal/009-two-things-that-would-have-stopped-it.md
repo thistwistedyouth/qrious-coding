@@ -16,3 +16,6 @@ Beside the login, in small grey letters: "FTP Lock expires in 37 minutes." The f
 
 ## What it became
 Clive: "flag these as gotchas.. or to watch fors". So every procedure on this site ends with a card called Watch for, and only things that really happened go on it.
+
+## The change on GitHub
+[The watch-for list and the first pictures, on GitHub](https://github.com/thistwistedyouth/qrious-coding/commit/caede5d3b1355c09034541bd55efc685c9869803)

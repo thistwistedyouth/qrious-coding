@@ -13,3 +13,6 @@ Asked who RenTherapy is for, Clive answered, and then gave some credit where he 
 
 ## What it shows
 A small site can do one thing a big platform will not: keep the adverts away. That was reason enough to build it, and the method made it quick.
+
+## The change on GitHub
+[This aside, with his words of 17:43, on GitHub](https://github.com/thistwistedyouth/qrious-coding/commit/e9730943f08aaddefd01b076ab14a07b24043004)

@@ -18,4 +18,4 @@ The whole making of this site, hour by hour, made by the build from the journal'
 His six products, in his order: what each is, who it helps in his words, and a link. Four still read "pending" until his words are in; none was guessed.
 
 ## The change on GitHub
-https://github.com/thistwistedyouth/qrious-coding/commit/4145c1652feeb1d47b567ac89eb3bffc1d59898e
+[The leg 6 change on GitHub](https://github.com/thistwistedyouth/qrious-coding/commit/4145c1652feeb1d47b567ac89eb3bffc1d59898e)
