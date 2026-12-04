@@ -2,11 +2,11 @@
 
 ## Now (2026-12-04)
 
-Leg 2 of 8 is DONE: the home page is the thread. Stations open in place as cards that swipe sideways, the map sits at the edge, the world behind the words changes as you travel, the loose end sways. The site's own fonts and the whole look are in. THE RELAY IS AT ITS ONE STOP: it waits for Clive.
+Leg 2 of 8 is DONE, and Clive's first change at the stop is in (16:49): each station is now one screen with its cards showing; flick down and the next lands whole; swipe sideways through the cards (`docs/steps/02b-stations-you-flick.md`, journal 011). THE RELAY IS STILL AT ITS ONE STOP: it waits for Clive.
 
 ## Next
 
-1. CLIVE: travel the thread and read the Notice (on this computer: `node tools/build.mjs`, then `node tools/serve.mjs`, then open http://localhost:4321; or on qriouscoding.com once the login is in). Say what to change, or paste the prompt again (Opus, high) to start leg 3, THE JOURNEY.
+1. CLIVE: flick through the thread again (on this computer: `node tools/build.mjs`, then `node tools/serve.mjs`, then open http://localhost:4321; or on https://qriouscoding.com). Say what to change, or paste the relay prompt alone (Opus, high) to start leg 3, THE JOURNEY.
 2. DONE BY CLIVE, 15:41: the four locked entries (the folder is `./`), the FTP lock set to stay open, the padlock on. Added at the stop from the planning chat: `docs/GOTCHAS.md`, `docs/EXHIBITS.md`, six pictures in `content/exhibits/`, journal 009.
 
 ## Waiting for Clive (none of it holds the relay back)
@@ -20,7 +20,7 @@ Leg 2 of 8 is DONE: the home page is the thread. Stations open in place as cards
 
 - [x] Leg 1, the foundation
 - [x] Leg 2, the thread
-- [ ] The one stop: Clive travels the thread
+- [ ] The one stop: Clive travels the thread (first change done: stations you flick through)
 - [ ] Legs 3 to 8
 
 ## Known issues

@@ -1,7 +1,7 @@
 // Qrious Coding: the thread (leg 2, docs/PLAN.md, section 3).
-// Everything here is an extra. With scripts off every station still opens
-// (each is a details element), the map still works and every station has its
-// own page. Nothing is stored and nothing is sent anywhere.
+// Everything here is an extra. With scripts off every station still shows its
+// cards and they still swipe (the browser's own scroll snap), the map still
+// works and every station has its own page. Nothing is stored or sent anywhere.
 
 (function () {
   'use strict';
@@ -88,8 +88,9 @@
   restLight();
   window.setInterval(runLight, 2600);
 
-  // A station opens in place; closing it puts you back where you were.
-  function cardsOf(details) { return details.querySelector('[data-station-cards]'); }
+  // Each station is one screen with its cards showing (docs/steps/02b).
+  // Here: the dots under the cards, the Back and On buttons, and the keys.
+  function cardsOf(li) { return li.querySelector('[data-station-cards]'); }
   function cardIndex(row) {
     var cards = row.children;
     if (!cards.length) return 0;
@@ -102,105 +103,86 @@
     }
     return best;
   }
-  function update(details) {
-    var row = cardsOf(details);
+  function update(li) {
+    var row = cardsOf(li);
     if (!row) return;
     var n = row.children.length;
     var i = cardIndex(row);
-    var count = details.querySelector('.card-count');
-    if (count) count.textContent = n === 1 ? 'One card' : 'Card ' + (i + 1) + ' of ' + n;
-    var back = details.querySelector('[data-step="-1"]');
-    var on = details.querySelector('[data-step="1"]');
+    for (var c = 0; c < n; c++) {
+      var card = row.children[c];
+      card.classList.toggle('is-shown', c === i);
+      card.classList.toggle('has-more', card.scrollHeight - card.scrollTop - card.clientHeight > 4);
+    }
+    var pips = li.querySelectorAll('.pips span');
+    for (var p = 0; p < pips.length; p++) pips[p].classList.toggle('on', p === i);
+    var count = li.querySelector('.card-count');
+    var text = n === 1 ? 'One card' : 'Card ' + (i + 1) + ' of ' + n;
+    if (count && count.textContent !== text) count.textContent = text;
+    var back = li.querySelector('[data-step="-1"]');
+    var on = li.querySelector('[data-step="1"]');
     if (back) back.disabled = i === 0;
     if (on) on.disabled = i >= n - 1;
   }
-  function goTo(details, i) {
-    var row = cardsOf(details);
+  function goTo(li, i) {
+    var row = cardsOf(li);
     if (!row) return;
     var cards = row.children;
     i = Math.max(0, Math.min(cards.length - 1, i));
-    var target = cards[i];
-    row.scrollTo({ left: target.offsetLeft - row.firstElementChild.offsetLeft, behavior: behaviour() });
-  }
-  function close(details) {
-    var y = details._openedAt;
-    details.open = false;
-    if (typeof y === 'number') window.scrollTo({ top: y, behavior: 'auto' });
-    var summary = details.querySelector('summary');
-    if (summary) summary.focus({ preventScroll: true });
+    row.scrollTo({ left: cards[i].offsetLeft - row.firstElementChild.offsetLeft, behavior: behaviour() });
   }
 
   stations.forEach(function (li) {
-    var details = li.querySelector('details');
-    if (!details) return;
-    var row = cardsOf(details);
-    var many = row && row.children.length > 1;
-    Array.prototype.forEach.call(details.querySelectorAll('[data-step]'), function (b) {
+    var row = cardsOf(li);
+    if (!row) return;
+    var many = row.children.length > 1;
+    Array.prototype.forEach.call(li.querySelectorAll('[data-step]'), function (b) {
       if (many) b.hidden = false;
       b.addEventListener('click', function () {
-        goTo(details, cardIndex(row) + Number(b.getAttribute('data-step')));
+        goTo(li, cardIndex(row) + Number(b.getAttribute('data-step')));
       });
     });
-    var closer = details.querySelector('[data-close]');
-    if (closer) {
-      closer.hidden = false;
-      closer.addEventListener('click', function () { close(details); });
-    }
-    details.querySelector('summary').addEventListener('click', function (e) {
-      if (details.open) {
-        e.preventDefault();
-        close(details);
-      }
+    var waiting = null;
+    var later = function () {
+      if (waiting) return;
+      waiting = window.requestAnimationFrame(function () {
+        waiting = null;
+        update(li);
+      });
+    };
+    row.addEventListener('scroll', later, { passive: true });
+    Array.prototype.forEach.call(row.children, function (card) {
+      card.addEventListener('scroll', later, { passive: true });
     });
-    details.addEventListener('toggle', function () {
-      if (details.open) {
-        details._openedAt = window.scrollY;
-        update(details);
-      }
-      onScroll();
-      if (still.matches) restLight();
-    });
-    if (row) {
-      var waiting = null;
-      row.addEventListener('scroll', function () {
-        if (waiting) return;
-        waiting = window.requestAnimationFrame(function () {
-          waiting = null;
-          update(details);
-        });
-      }, { passive: true });
-    }
+    window.addEventListener('resize', later);
+    update(li);
   });
+  thread.setAttribute('data-ready', '');
 
-  // Travel by the arrow keys: Up and Down go station to station from a knot;
-  // Left and Right go card to card in an open station; Escape closes it.
-  function summaries() {
-    return stations.map(function (s) { return s.querySelector('summary'); });
+  // Travel by the arrow keys, from inside a station: Left and Right go card
+  // to card; Up and Down go station to station.
+  function goStation(from, step) {
+    var i = stations.indexOf(from) + step;
+    if (i < 0 || i >= stations.length) return false;
+    var row = cardsOf(stations[i]);
+    if (row) row.focus({ preventScroll: true });
+    stations[i].scrollIntoView({ block: 'start', behavior: behaviour() });
+    return true;
   }
   document.addEventListener('keydown', function (e) {
-    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     var el = document.activeElement;
     if (!el || !thread.contains(el)) return;
-    var details = el.closest('details');
-    if (e.key === 'Escape' && details && details.open) {
-      e.preventDefault();
-      close(details);
+    var li = el.closest('[data-station]');
+    if (!li) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      if (goStation(li, e.key === 'ArrowDown' ? 1 : -1)) e.preventDefault();
       return;
     }
-    if (el.tagName === 'SUMMARY' && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
-      var list = summaries();
-      var i = list.indexOf(el) + (e.key === 'ArrowDown' ? 1 : -1);
-      if (i < 0 || i >= list.length) return;
-      e.preventDefault();
-      list[i].focus({ preventScroll: true });
-      list[i].scrollIntoView({ block: 'center', behavior: behaviour() });
-      return;
-    }
-    if (details && details.open && el.tagName !== 'SUMMARY' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
-      var row = cardsOf(details);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      var row = cardsOf(li);
       if (!row || row.children.length < 2) return;
       e.preventDefault();
-      goTo(details, cardIndex(row) + (e.key === 'ArrowRight' ? 1 : -1));
+      goTo(li, cardIndex(row) + (e.key === 'ArrowRight' ? 1 : -1));
     }
   });
 })();

@@ -123,43 +123,39 @@ export function build() {
     pages.push(url);
   };
 
-  // The thread (docs/PLAN.md, section 3): a knot for each station, which opens
-  // in place as cards that swipe sideways. It is a plain details element, so it
-  // opens with scripts off, by keyboard and for a screen reader.
-  const stationHtml = (s) => {
+  // The thread (docs/PLAN.md, section 3; docs/steps/02b-stations-you-flick.md):
+  // each station fills the screen with its cards already showing. Flick down and
+  // the page snaps to the next station whole; swipe sideways through its cards.
+  // All of it is the browser's own scroll snap, so it works with scripts off.
+  const stationHtml = (s, i) => {
     const n = s.cards.length + (s.meta.exhibit ? 1 : 0);
     const exhibit = s.meta.exhibit ? `\n<section class="card sheet sheet-exhibit" data-card="${n}">${exhibitHtml(s.meta)}</section>` : '';
-    const line = s.meta.date ? `<span class="station-line">${longDate(s.meta.date)}</span>` : '';
+    const line = s.meta.date ? `<p class="station-line">${longDate(s.meta.date)}</p>` : '';
+    const next = stations[i + 1];
+    const wayOn = next
+      ? `<a class="next-cue" href="#station-${next.id}"><span class="filing">Next</span> <span class="next-title">${inline(next.title)}</span></a>`
+      : `<a class="next-cue" href="#loose-end"><span class="filing">Next</span> <span class="next-title">The loose end</span></a>`;
+    const pips = n > 1 ? `<span class="pips" aria-hidden="true">${'<span></span>'.repeat(n)}</span>` : '';
     return `<li class="station" id="station-${s.id}" data-station="${s.id}" data-section="${s.section}" data-world="${s.world}">
-<details class="knot">
-<summary><span class="knot-dot" aria-hidden="true"></span><span class="knot-text"><span class="filing">${escapeHtml(s.filing)}</span><span class="station-title">${inline(s.title)}</span>${line}</span></summary>
-<div class="opened">
-<div class="station-cards" data-station-cards="${s.id}" tabindex="0" role="group" aria-label="${escapeHtml(s.title)}: ${n} ${n === 1 ? 'card' : 'cards'}">
-${cardsHtml(s, 3)}${exhibit}
+<section class="knot" aria-labelledby="title-${s.id}">
+<header class="knot-head"><span class="knot-dot" aria-hidden="true"></span><p class="filing"><span class="part-name">${escapeHtml(s.sectionTitle)}</span> <span>${escapeHtml(s.filing)}</span></p><h3 class="station-title" id="title-${s.id}">${inline(s.title)}</h3>${line}</header>
+<div class="station-cards" data-station-cards="${s.id}" tabindex="0" role="group" aria-label="${escapeHtml(s.title)}: ${n} ${n === 1 ? 'card' : 'cards'}${n > 1 ? ', swipe sideways' : ''}">
+${cardsHtml(s, 4)}${exhibit}
 </div>
 <div class="card-controls">
 <button type="button" class="step" data-step="-1" hidden>Back</button>
-<p class="card-count" aria-live="polite">${n === 1 ? 'One card' : `${n} cards, side by side`}</p>
+<div class="card-meter">${pips}<p class="card-count" aria-live="polite">${n === 1 ? 'One card' : `${n} cards, swipe sideways`}</p></div>
 <button type="button" class="step" data-step="1" hidden>On</button>
 </div>
-<p class="station-links"><a href="${s.url}">Its own page</a><button type="button" class="close" data-close hidden>Close</button></p>
-</div>
-</details>
+<p class="station-links">${wayOn}<a class="own-page" href="${s.url}">Its own page</a></p>
+</section>
 </li>`;
   };
-  let lastSection = '';
-  const threadItems = [];
-  for (const s of stations) {
-    if (s.section !== lastSection) {
-      threadItems.push(`<li class="part-mark" data-world="${s.world}"><span>${escapeHtml(s.sectionTitle)}</span></li>`);
-      lastSection = s.section;
-    }
-    threadItems.push(stationHtml(s));
-  }
+  const threadItems = stations.map(stationHtml);
   const threadList = `<div class="thread-way">
 <ol class="thread" data-thread>
 ${threadItems.join('\n')}
-<li class="loose-end" data-loose-end><svg class="loose-thread" viewBox="0 0 40 110" aria-hidden="true" focusable="false"><path d="M20 0 C 20 26, 9 44, 21 66 S 31 94, 15 110"/></svg><span class="filing">Still being made longer</span> <span>Last made longer on <time datetime="${lastDate}">${longDate(lastDate)}</time>.</span></li>
+<li class="loose-end" id="loose-end" data-loose-end><svg class="loose-thread" viewBox="0 0 40 110" aria-hidden="true" focusable="false"><path d="M20 0 C 20 26, 9 44, 21 66 S 31 94, 15 110"/></svg><span class="filing">Still being made longer</span> <span>Last made longer on <time datetime="${lastDate}">${longDate(lastDate)}</time>.</span></li>
 </ol>
 <span class="relay-light" aria-hidden="true"></span>
 </div>`;
@@ -185,8 +181,11 @@ ${stations.map((s) => `<li><a data-map-dot href="#station-${s.id}"><span class="
 <p class="way-on"><a href="#thread">${escapeHtml(site['way-on'] || 'Follow the thread')}</a></p>
 </article>
 <section id="thread" class="thread-section" aria-labelledby="thread-title">
+<div class="thread-intro">
 <h2 id="thread-title">The thread</h2>
 <p class="lede">${inline(site['thread-intro'] || '')}</p>
+<p class="flick-hint" aria-hidden="true">Flick down for each station. Swipe sideways through its cards.</p>
+</div>
 ${threadList}
 </section>`;
   add(

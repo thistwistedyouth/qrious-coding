@@ -248,116 +248,171 @@ code, pre { font-family: var(--type); font-size: 0.88em; }
 }
 .way-on a::after { content: "\2193"; }
 
-/* THE THREAD: one line of light, a knot for each station. */
-.thread-section { margin-top: 4rem; }
-.thread-way { position: relative; margin-top: 1.75rem; }
-.thread { list-style: none; margin: 0; padding: 0 0 0 2rem; position: relative; }
-.thread::before {
-  content: "";
-  position: absolute;
-  left: 0.55rem;
-  top: 0;
-  bottom: 6.5rem;
-  width: 2px;
-  background: linear-gradient(180deg, rgba(240, 180, 76, 0.15), var(--thread) 3rem, var(--thread) 85%, rgba(240, 180, 76, 0.6));
-  box-shadow: 0 0 12px rgba(240, 180, 76, 0.45);
+/* THE THREAD: one line of light, a station on each screen
+   (docs/steps/02b-stations-you-flick.md). The home page snaps from stop to
+   stop, so a flick down always lands the next station whole. */
+html:has(body.home) { scroll-snap-type: y mandatory; scroll-padding-top: var(--mast); }
+/* With a mouse wheel, firm snapping can feel stuck: there it only settles
+   on a station when one is near. Fingers get the firm flick. */
+@media (pointer: fine) {
+  html:has(body.home) { scroll-snap-type: y proximity; }
 }
-.thread > li { position: relative; }
+.home .notice { scroll-snap-align: start; scroll-margin-top: 2rem; }
+.home .foot { scroll-snap-align: end; }
 
-.part-mark {
-  margin: 1.75rem 0 0.4rem;
+.thread-section { margin-top: 3rem; }
+.thread-intro { scroll-snap-align: start; padding: 2.5rem 0 1rem; }
+.thread-intro h2 { font-size: clamp(1.9rem, 8vw, 2.6rem); margin-bottom: 0.75rem; }
+.thread-intro .lede { margin: 0 0 1rem; }
+.flick-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
   font-family: var(--type);
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--moon-dim);
 }
-.part-mark:first-child { margin-top: 0; }
-.part-mark::before {
+.flick-hint::before { content: "\2195"; font-size: 1.1rem; color: var(--moon); }
+
+.thread-way { position: relative; }
+.thread { list-style: none; margin: 0; padding: 0 0 0 2rem; position: relative; }
+.thread > li { position: relative; }
+
+/* Each station is one screen: the line of light runs down its left side. */
+.station {
+  min-height: calc(100svh - var(--mast));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.5rem 0 1.75rem;
+  scroll-snap-align: start;
+}
+.station::before {
   content: "";
   position: absolute;
-  left: -1.85rem;
-  top: 0.55em;
-  width: 1.2rem;
-  height: 1px;
-  background: var(--moon-dim);
+  left: -1.45rem;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--thread);
+  box-shadow: 0 0 12px rgba(240, 180, 76, 0.45);
 }
-
-.station { margin: 0 0 0.35rem; scroll-margin-top: calc(var(--mast) + 1.5rem); }
-.knot > summary {
-  list-style: none;
-  display: flex;
-  align-items: flex-start;
-  gap: 0.8rem;
-  min-height: 48px;
-  padding: 0.55rem 0.7rem 0.55rem 0;
-  cursor: pointer;
-  border-radius: 6px;
-}
-.knot > summary::-webkit-details-marker { display: none; }
-.knot > summary:hover .station-title { text-decoration: underline; text-decoration-color: var(--thread-soft); text-underline-offset: 0.2em; }
+.station:first-child::before { background: linear-gradient(180deg, rgba(240, 180, 76, 0.1), var(--thread) 40%); }
+.knot { position: relative; }
+.knot-head { position: relative; margin: 0 0 1.1rem; }
 .knot-dot {
   position: absolute;
-  left: -1.95rem;
-  top: 0.95rem;
-  width: 1.15rem;
-  height: 1.15rem;
+  left: -2.03rem;
+  top: 0.05rem;
+  width: 1.2rem;
+  height: 1.2rem;
   border-radius: 50%;
   background: var(--ink);
   border: 2px solid var(--thread);
   box-shadow: 0 0 0 4px var(--ink), 0 0 14px rgba(240, 180, 76, 0.4);
   transition: background var(--slow) ease, box-shadow var(--slow) ease;
 }
-.station.is-here .knot-dot { box-shadow: 0 0 0 4px var(--ink), 0 0 22px rgba(240, 180, 76, 0.85); }
-.knot[open] .knot-dot { background: var(--thread); }
-.knot-text { display: flex; flex-direction: column; gap: 0.05rem; min-width: 0; }
-.knot-text .filing { font-size: 0.68rem; }
-.station-title { font-family: var(--title); font-weight: 600; font-size: 1.2rem; line-height: 1.25; }
-.station-line { font-size: 0.9rem; color: var(--moon-dim); }
-.knot-text::after {
-  content: "Open";
-  align-self: flex-start;
-  margin-top: 0.3rem;
-  font-family: var(--type);
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--moon-dim);
-  border: 1px solid var(--ink-line);
-  border-radius: 999px;
-  padding: 0.1rem 0.55rem;
-}
-.knot[open] .knot-text::after { content: "Open now"; border-color: transparent; padding-left: 0; }
+.station.is-here .knot-dot { background: var(--thread); box-shadow: 0 0 0 4px var(--ink), 0 0 24px rgba(240, 180, 76, 0.9); }
+.knot-head .filing { display: flex; flex-wrap: wrap; gap: 0.1rem 0.9rem; margin: 0; font-size: 0.7rem; line-height: 1.5; }
+.part-name { color: var(--moon); }
+.station-title { font-size: clamp(1.65rem, 7.4vw, 2.5rem); margin: 0.35rem 0 0.25rem; }
+.station-line { margin: 0; font-family: var(--type); font-size: 0.8rem; color: var(--moon-dim); }
 
-/* A station opened in place: its cards swipe sideways. */
-.opened { padding: 0.35rem 0 1.25rem; }
+/* Its cards swipe sideways, the edge of the next sheet showing. */
 .station-cards {
   display: flex;
-  align-items: flex-start;
-  gap: 0.9rem;
+  align-items: stretch;
+  gap: 0.85rem;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
-  padding: 0.5rem 0.25rem 1.6rem;
+  padding: 0.25rem 0.25rem 1rem;
   margin: 0 -0.25rem;
-  scrollbar-width: thin;
-  scrollbar-color: var(--ink-line) transparent;
+  scrollbar-width: none;
+  counter-reset: card;
 }
+.station-cards::-webkit-scrollbar { display: none; }
 .station-cards > .sheet {
-  flex: 0 0 88%;
-  max-width: 30rem;
+  flex: 0 0 87%;
+  max-width: 32rem;
+  min-height: min(16rem, 36svh);
+  padding-top: 2.3rem;
   scroll-snap-align: start;
   scroll-snap-stop: always;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.station-cards > .sheet::before {
+  counter-increment: card;
+  content: counter(card, decimal-leading-zero);
+  position: absolute;
+  top: 0.8rem;
+  right: 1rem;
+  font-family: var(--type);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--paper-dim);
+}
+.station-cards > .sheet::after {
+  content: "";
+  position: absolute;
+  top: 1.05rem;
+  left: 1.25rem;
+  width: 2rem;
+  height: 2px;
+  background: var(--paper-edge);
 }
 .station-cards > .sheet:only-child { flex-basis: 100%; }
+.station-cards > .sheet h4 {
+  font-family: var(--title);
+  font-size: 1.2rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.7rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--paper-edge);
+}
+/* On any screen tall enough, a station is exactly one screen, so it is always
+   seen whole: a long card scrolls inside itself, with a shade at its foot. */
+@media (min-height: 540px) {
+  .station { height: calc(100svh - var(--mast)); }
+  .knot { display: flex; flex-direction: column; min-height: 0; }
+  .knot-head, .card-controls, .station-links { flex: none; }
+  .station-cards { flex: 0 1 auto; min-height: 0; }
+  .station-cards > .sheet { overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--paper-edge) transparent; }
+  .station-cards > .sheet.has-more { box-shadow: 0 1px 0 var(--paper-edge), 0 14px 34px rgba(0, 0, 0, 0.4), inset 0 -2.6rem 1.6rem -1.6rem rgba(29, 27, 23, 0.22); }
+}
+[data-ready] .station-cards > .sheet:not(.is-shown) { opacity: 0.62; transform: scale(0.97); }
 .sheet-exhibit .exhibit { margin: 0; }
 .sheet-exhibit .exhibit-pending { border-color: var(--paper-dim); }
 .sheet-exhibit figcaption { color: var(--paper-dim); }
-.card-controls { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
-.card-count { margin: 0; font-family: var(--type); font-size: 0.76rem; letter-spacing: 0.06em; color: var(--moon-dim); }
-.station-links { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0.6rem 0 0; font-size: 0.95rem; }
-.station-links a { min-height: 44px; display: inline-flex; align-items: center; }
-button.step, button.close {
+
+.card-controls { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 44px; }
+.card-meter { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.35rem; }
+.card-count { margin: 0; font-family: var(--type); font-size: 0.72rem; letter-spacing: 0.06em; color: var(--moon-dim); text-align: center; }
+.pips { display: none; gap: 0.4rem; }
+[data-ready] .pips { display: flex; }
+.pips span { width: 6px; height: 6px; border-radius: 3px; background: var(--ink-line); transition: width 0.5s ease, background 0.5s ease; }
+.pips span.on { width: 20px; background: var(--moon); }
+.station-links { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 0.9rem 0 0; }
+.next-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  color: var(--thread);
+  text-decoration: none;
+  font-family: var(--title);
+  font-weight: 600;
+  font-size: 1rem;
+}
+.next-cue .filing { color: var(--thread); font-size: 0.68rem; }
+.next-cue::after { content: "\2193"; font-size: 1.1rem; }
+.next-cue:hover .next-title { text-decoration: underline; text-underline-offset: 0.2em; }
+.own-page { min-height: 44px; display: inline-flex; align-items: center; font-size: 0.9rem; color: var(--moon-dim); }
+button.step {
   font: inherit;
   font-family: var(--type);
   font-size: 0.78rem;
@@ -372,14 +427,13 @@ button.step, button.close {
   padding: 0.35rem 0.9rem;
   cursor: pointer;
 }
-button.step:hover:not(:disabled), button.close:hover { border-color: var(--moon-dim); }
-button.step:disabled { opacity: 0.35; cursor: default; }
+button.step:hover:not(:disabled) { border-color: var(--moon-dim); }
+button.step:disabled { opacity: 0.3; cursor: default; }
 button.step[data-step="-1"]::before { content: "\2190  "; }
 button.step[data-step="1"]::after { content: "  \2192"; }
-.card-controls .step[hidden] + .card-count { margin-left: 0; }
 
 /* THE LOOSE END: still moving, with the date it was last made longer. */
-.loose-end { padding: 0 0 0 0; color: var(--moon-dim); font-size: 0.95rem; min-height: 7rem; }
+.loose-end { padding: 0 0 2rem; color: var(--moon-dim); font-size: 0.95rem; min-height: 45svh; scroll-snap-align: start; }
 .loose-thread {
   position: absolute;
   left: -2.2rem;
@@ -623,5 +677,6 @@ button.step[data-step="1"]::after { content: "  \2192"; }
 
 @media print {
   .world, .map, .masthead .index-link, .way-on { display: none; }
-  .knot .opened { display: block; }
+  html:has(body.home) { scroll-snap-type: none; }
+  .station { min-height: 0; break-inside: avoid; }
 }
