@@ -7,16 +7,14 @@ Leg 2 of 8 is DONE: the home page is the thread. Stations open in place as cards
 ## Next
 
 1. CLIVE: travel the thread and read the Notice (on this computer: `node tools/build.mjs`, then `node tools/serve.mjs`, then open http://localhost:4321; or on qriouscoding.com once the login is in). Say what to change, or paste the prompt again (Opus, high) to start leg 3, THE JOURNEY.
-2. Clive, when he can: the four locked settings and the padlock (below).
+2. DONE BY CLIVE, 15:41: the four locked entries (the folder is `./`), the FTP lock set to stay open, the padlock on. Added at the stop from the planning chat: `docs/GOTCHAS.md`, `docs/EXHIBITS.md`, six pictures in `content/exhibits/`, journal 009.
 
 ## Waiting for Clive (none of it holds the relay back)
 
-- THE SERVER LOGIN, in GitHub: the repo, Settings, Secrets and variables, Actions, New repository secret. Four entries: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, and `FTP_FOLDER` (`public_html/` unless the FTP login opens inside that folder already, then `./`). Never in a chat.
-- THE PADLOCK at 20i: the free certificate for qriouscoding.com.
 - The link for voluntary contributions.
 - Consent for the eye-communication video, then its link.
 - A sentence or two in his own words for each of the three eras.
-- Screenshots for the "Exhibit pending" slots.
+- More screenshots (the list is at the foot of `docs/EXHIBITS.md`).
 
 ## Checklist
 

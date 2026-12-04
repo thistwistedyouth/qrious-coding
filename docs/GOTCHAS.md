@@ -1,0 +1,35 @@
+# Watch for: the things that really tripped this build
+
+Purpose: every snag that happened while this site was made, so the site can warn the next person | Read when: writing or changing a procedure, the Evidence or the Forms; and ADD A LINE whenever something trips a leg or Clive | Reviewed: 2026-12-04
+
+Clive, 4 Dec: "flag these as gotchas.. or to watch fors".
+
+HOW THEY ARE USED: every procedure ends with a WATCH FOR card drawn from here, in plain words: what you will see, why, and the fix. Only real ones go in: it happened on this build or on one of Clive's projects, and the line says which. The pictures named are in `content/exhibits/` (`docs/EXHIBITS.md`).
+
+## Procedure 5, The keys stay with you (the upload)
+
+1. THE FOLDER INSIDE A FOLDER. What you see: the upload goes green, and the site does not change. Why: the upload login already opens inside the web folder (`public_html`), and the upload was told to go to `public_html/` again, so it made a second one inside the first. The fix: set the folder entry to `./` (a full stop and a forward slash), which means "right here". How to tell beforehand: at the host, the login's own line shows the folder it opens in. HAPPENED: caught on this build from Clive's screenshot before the first upload; on Fly By Words the first two uploads went to a stray folder. Picture: `20i-ftp-accounts.png`.
+2. THE LOCK THAT COMES BACK. What you see: uploads work today and fail tomorrow with a login or connection error, and nothing was changed. Why: some hosts lock FTP again after an hour or a day (20i showed "FTP Lock expires in 37 minutes"). The fix: set that login to stay unlocked, and because it now stays open, give it a strong password and let it reach only this site's folder. HAPPENED: caught on this build from the same screenshot. Picture: `20i-ftp-accounts.png`.
+3. THE WHOLE USERNAME. An extra upload login is often written like an email address, with an @ and the site's name after it. Paste all of it. HAPPENED: this build.
+4. THE ADDRESS, BARE. The server's address goes in with no `ftp://` in front and no slashes. HAPPENED: this build's instructions had to say so.
+5. THE NAMES, EXACTLY. The locked entries are found by their names: capitals, an underscore, no spaces. A name typed differently is an entry nobody reads. Picture: `github-new-secret-server.png`, `github-new-secret-folder.png`.
+6. YOU CANNOT READ THEM BACK, AND THAT IS THE POINT. Once saved, GitHub shows a locked entry's name and never its value. If you are unsure what you pasted, replace it. No session can read it either.
+7. A GREEN TICK IS NOT PROOF. Open the site and look. The upload can succeed into the wrong place. HAPPENED: Fly By Words, and why every leg here opens the live address once.
+8. NEVER IN A CHAT. A password typed into a chat is a password that has left your hands. The session tells you where to type it; you type it there.
+
+## Procedure 1, Stop carrying code by hand (the repo)
+
+9. PUBLIC MEANS EVERY WORD. In a public repo anyone can read every file, every picture and every note written when saving. HAPPENED: Clive's first screenshot for this site showed his email address and the names of his private repos; it was cropped to one row before it was used. Picture: `the-repo-on-github.png`.
+
+## Procedure 8, The relay
+
+10. A SESSION ON YOUR OWN COMPUTER STOPS WHEN THE COMPUTER DOES. HAPPENED: 4 Dec, a power cut stopped a leg of Fly By Words half way. Nothing was lost, because nothing unfinished had been saved and the relay picks up from its notes: the same prompt was pasted again. A session in the cloud carries on regardless.
+11. THE MODEL YOU ASKED FOR MAY NOT BE THE ONE THAT RAN. HAPPENED: this build's second leg was named for one model and ran on another. The prompt makes each leg say so in one line, so it is known and not a mystery later.
+
+## Procedure 3, Talk it through before anything is built
+
+12. THE CHEAPEST TIME TO CHANGE YOUR MIND IS BEFORE THE BUILD. HAPPENED: this site's hosting changed from GitHub's free pages to a real server, and seven procedures became eight, in a few minutes of notes, because nothing had been built yet (`content/journal/006-a-real-server.md`).
+
+## And one that is not a snag
+
+13. THE NAME YOU WANT MAY BE GONE. qriouscode.com was taken, and unused. Have a second name ready.

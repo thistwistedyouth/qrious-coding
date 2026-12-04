@@ -1,5 +1,7 @@
 # Decisions (one line each, newest first; Clive's own words in quotes)
 
+- 2026-12-04, 15:41: THE SNAGS ARE PART OF THE TEACHING: "flag these as gotchas.. or to watch fors" (`docs/GOTCHAS.md`; a Watch for card ends every procedure). The four locked entries are in and the FTP lock is set to stay open.
+- 2026-12-04, 15:16: HIS OWN PICTURES AS WE GO: "Ask for screen shots you can use as we go" (`docs/EXHIBITS.md`).
 - 2026-12-04, 14:53: PLAIN FILES, NO WORDPRESS, his lean and the session's view: "lots of people know wordpress so it is familiar but we are stepping into a new age so should we just break free?" The hosting package is made.
 - 2026-12-04, 14:50: ON A REAL SERVER: "I want to set it up as a website on a server so people can see how they would build for a client."
 - 2026-12-04, 14:45: THE LOOK STARTS FRESH ("Start fresh"), and "this is not a normal website, it is an immersive and intuitive easy to navigate experience that evolves".

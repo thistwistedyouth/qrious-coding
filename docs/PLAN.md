@@ -41,7 +41,7 @@ THE WHOLE SITE IS ONE THREAD. It runs from the top of the page to the bottom, an
    - THE REPO ERA: Qrious Bee. The project lives on GitHub; sessions build in it; a planning chat thinks while Claude Code builds.
    - THE RELAY ERA: Fly By Words. A rules file, written plans, switches, one prompt that runs many pieces of work in a row.
 3. WHY IT MATTERS. What the method makes possible: pages a person can use with their eyes alone, built in a day and now in use. The video is an exhibit, PENDING until consent is in. It says plainly that the day stood on a year of method.
-4. THE EIGHT PROCEDURES. Each: a Department title and opening line, then plain steps, one thing to do, and what you should see.
+4. THE EIGHT PROCEDURES. Each: a Department title and opening line, then plain steps, one thing to do, what you should see, and a last card, WATCH FOR, drawn from `docs/GOTCHAS.md` (only what really happened), with Clive's own pictures where `docs/EXHIBITS.md` has them.
    1. Stop carrying code by hand: put the project in a repo and let the AI work there.
    2. Write the rules once, so every session starts knowing them.
    3. Talk it through before anything is built.

@@ -28,6 +28,7 @@ Clive is not a coder. Plain words, exact steps, and explain any jargon the first
 - **Nothing is stored about a visitor.** No cookies, no analytics, no forms. The one thing kept is on the visitor's own device (which stations they have seen), and the site says so.
 - **The content is plain text files in `content/`.** Adding a file adds a page with the design applied. A session never makes Clive touch the layout to add words.
 - **The journal is part of the work.** Every leg adds one entry to `content/journal/`: the date, what Clive asked in his own words, what was built, and the address of the change on GitHub.
+- **Watch for.** Every procedure ends with a WATCH FOR card drawn from `docs/GOTCHAS.md`. Only real snags go in. When something trips a leg or Clive, add it there the same day.
 - Retire, do not delete: content that is replaced moves to `content/retired/` with a line saying why.
 - Nothing is built that is not in `docs/PLAN.md` or a brief in `docs/steps/`. A quick idea costs one line in `IDEAS.md` first.
 
@@ -65,4 +66,6 @@ Every session ends with this shape, in plain words, under 25 lines.
 | `docs/PLAN.md` | THE PLAN: what the site is, the experience, the parts, the look, how it grows, the legs | Every leg |
 | `docs/RELAY.md` | How a leg runs, the order, the one prompt | You were started as a leg |
 | `docs/JOURNEY-NOTES.md` | What is known of the three eras and where to read the rest; the rules for the eye-communication story | Leg 3, or touching The Journey |
+| `docs/GOTCHAS.md` | Watch for: every snag that really tripped this build or Clive's other projects, by procedure | Writing a procedure, the Evidence or the Forms; ADD A LINE whenever something trips a leg or Clive |
+| `docs/EXHIBITS.md` | One line for each of Clive's pictures in `content/exhibits/`, and where it belongs | Writing a station that could show one; ADD A LINE when a picture is added |
 | `content/journal/` | The journal: how this site was made, one entry at a time | Every leg adds one |
