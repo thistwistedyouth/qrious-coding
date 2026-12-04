@@ -351,7 +351,34 @@ ${SECTIONS.filter((sec) => stations.some((s) => s.section === sec.key))
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `<url><loc>${address}${p}</loc></url>`).join('\n')}\n</urlset>\n`,
   );
   // The kit's forms open to read in the browser, as plain text (leg 5).
-  write('.htaccess', 'DirectoryIndex index.html\nErrorDocument 404 /404.html\nOptions -Indexes\nAddType text/plain .md\nAddCharset UTF-8 .md\n');
+  // How long a browser may keep each file (leg 8, the walk): pages are asked
+  // for fresh every time, so a push shows at once; the styles and the script
+  // carry the build's number in their address (?v=), and the fonts and
+  // pictures never change under the same name, so those are kept. Each line
+  // works only if the server has that part switched on, so it cannot break it.
+  write(
+    '.htaccess',
+    [
+      'DirectoryIndex index.html',
+      'ErrorDocument 404 /404.html',
+      'Options -Indexes',
+      'AddType text/plain .md',
+      'AddCharset UTF-8 .md',
+      '<IfModule mod_expires.c>',
+      'ExpiresActive On',
+      'ExpiresDefault "access plus 0 seconds"',
+      'ExpiresByType text/html "access plus 0 seconds"',
+      'ExpiresByType application/json "access plus 0 seconds"',
+      'ExpiresByType text/css "access plus 1 year"',
+      'ExpiresByType text/javascript "access plus 1 year"',
+      'ExpiresByType application/javascript "access plus 1 year"',
+      'ExpiresByType font/woff2 "access plus 1 year"',
+      'ExpiresByType image/png "access plus 1 month"',
+      'ExpiresByType image/webp "access plus 1 month"',
+      '</IfModule>',
+      '',
+    ].join('\n'),
+  );
   write('build.json', JSON.stringify({ build, lastMadeLonger: lastDate, pages }, null, 2) + '\n');
 
   return { stations, pages, build };

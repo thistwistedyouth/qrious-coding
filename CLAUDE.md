@@ -63,6 +63,7 @@ Every session ends with this shape, in plain words, under 25 lines.
 |---|---|---|
 | `CLAUDE.md` | This file | Every session |
 | `STATUS.md` | Now, next, the checklist, known issues | Every session, and update it at the end |
+| `CHECKLIST.md` | Clive's one list after the relay: the stray folder, what to try, the words still his | When the relay has ended, or picking the site up again |
 | `DECISIONS.md` | One line per decision Clive has made | Before asking Clive anything |
 | `IDEAS.md` | Parked ideas | When planning |
 | `docs/PLAN.md` | THE PLAN: what the site is, the experience, the parts, the look, how it grows, the legs | Every leg |

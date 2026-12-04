@@ -336,7 +336,20 @@
     var li = el.closest('[data-station]');
     if (!li) return;
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-      if (goStation(li, e.key === 'ArrowDown' ? 1 : -1)) e.preventDefault();
+      var down = e.key === 'ArrowDown';
+      // A card longer than the screen reads on first (leg 8, the walk): Down
+      // shows the rest of the card, and only at its end goes to the next station.
+      var cards = cardsOf(li);
+      var card = cards && cards.children[cardIndex(cards)];
+      if (card && card.scrollHeight - card.clientHeight > 4) {
+        var left = down ? card.scrollHeight - card.clientHeight - card.scrollTop : card.scrollTop;
+        if (left > 4) {
+          e.preventDefault();
+          card.scrollBy({ top: (down ? 1 : -1) * Math.min(left, Math.round(card.clientHeight * 0.8)), behavior: behaviour() });
+          return;
+        }
+      }
+      if (goStation(li, down ? 1 : -1)) e.preventDefault();
       return;
     }
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {

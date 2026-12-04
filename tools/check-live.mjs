@@ -69,3 +69,26 @@ if (missing.length) {
   process.exit(1);
 }
 console.log(`LIVE: ${address} has build ${String(local.build).slice(0, 7)}, and all ${local.pages.length} pages open.`);
+
+// The walk's notes (leg 8, docs/steps/08-the-walk-and-the-stop.md). Each says
+// what it found in plain words; none of them fails the run.
+const note = (ok, good, bad) => console.log(`${ok ? 'GOOD' : 'NOTE'}: ${ok ? good : bad}`);
+if (address.startsWith('https://')) {
+  const plain = address.replace('https://', 'http://');
+  let to = '';
+  try {
+    const r = await fetch(plain + '/', { redirect: 'manual' });
+    to = r.headers.get('location') || '';
+  } catch {}
+  note(to.startsWith('https://'), 'the padlock is on, and the plain address sends visitors to the secure one.', `${plain}/ does not send visitors to the secure address (Force HTTPS at the host).`);
+} else {
+  note(false, '', 'no padlock yet: switch on the free certificate at the host (procedure 5, step 5).');
+}
+try {
+  const r = await fetch(address + '/', { headers: { 'Accept-Encoding': 'gzip, br' } });
+  await r.arrayBuffer();
+  note(/gzip|br/.test(r.headers.get('content-encoding') || ''), 'pages travel compressed.', 'pages travel uncompressed, so the first load is about four times heavier.');
+  note(/max-age=0|no-cache/.test(r.headers.get('cache-control') || ''), 'pages are asked for fresh each time, so a push shows at once.', 'the server does not say how long to keep a page (the .htaccess rules for it are not switched on).');
+} catch {}
+const stray = await get(address + '/public_html/build.json');
+note(stray.status !== 200, 'no stray copy of the site in a folder inside the folder.', `a stray copy of the site is still at ${address}/public_html/: delete that inner folder at the host (docs/GOTCHAS.md, number 1).`);

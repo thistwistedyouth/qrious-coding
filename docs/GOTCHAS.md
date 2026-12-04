@@ -47,6 +47,7 @@ HOW THEY ARE USED: every procedure ends with a WATCH FOR card drawn from here, i
 ## Procedure 6, Tests and switches
 
 16. TESTS THAT COST MORE THAN THEY CATCH. What you see: sessions spending most of their time running long tests. The fix: the quick round every time; long tests once at the end of a batch, or when asked (it spends less power too). HAPPENED: Fly By Words, 30 Nov and 1 Dec 2026: the long browser tests were set to wait until Clive asks; and on his Windows computer the antivirus stopped the test server, so some long tests could not run there at all.
+16a. THE PAGE NOBODY LOOKED AT. What you see: the front page right in every picture, and a page one link away opening half way down, its title out of reach. Why: a style for the thread's stations was found by the class `station`, and a station's own page carries that same word on its body, so it took the thread's one-screen height and centred itself out of view. Every leg's pictures were of the front page. The fix: find a style by a mark only that place has (here `[data-station]`), and once, at the end, open every page at every size. HAPPENED: this site, 4 Dec, from the change at the stop (about 17:00) until leg 8's walk. The same walk found the Notice's stamp running off its sheet on a 320-wide phone, and a long card on a phone that the Down arrow skipped past.
 
 ## Procedure 7, Decisions and ideas written down
 

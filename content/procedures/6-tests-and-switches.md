@@ -28,3 +28,6 @@ On this site the checks for each leg of the build were written before that leg b
 
 ## Watch for: tests that cost more than they catch
 What you see: sessions spending most of their time running long tests, and every change slow. HAPPENED on Fly By Words: long tests in a browser ran after every change, until Clive asked for them to wait until he asks; the quick round still guards every upload. And on his Windows computer the antivirus stopped the test server, so some long tests could not run there at all. The fix: the quick round every time; long tests once, at the end of a batch, or when you ask. That spends less power too.
+
+## Watch for: the page nobody looked at
+What you see: the front page looks right in every picture, and a page one link away opens half way down, its title out of reach. Why: a style written for one place matched another that shared its name, and the pictures were only ever taken of the front page. HAPPENED on this site: for about an hour on 4 December every station's own page opened part way down, the one a pasted link leads to, until the last leg walked every page at four sizes. The fix: once, at the end, ask a session to open every page, not only the first, and say what it saw.

@@ -209,7 +209,9 @@ code, pre { font-family: var(--type); font-size: 0.88em; }
 .letterhead span:last-child { color: var(--paper-dim); }
 .notice-sheet .filing { color: var(--paper-dim); margin: 0; display: flex; flex-wrap: wrap; gap: 0 1rem; justify-content: space-between; }
 .notice-sheet h1 { margin: 0.35rem 0 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
-.notice-title { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.notice-title { display: flex; align-items: center; justify-content: space-between; gap: 0.25rem 1rem; }
+/* On the smallest phones the stamp goes under the title, not off the sheet (leg 8). */
+@media (max-width: 359px) { .notice-title { flex-wrap: wrap; } }
 .notice-stamp { font-size: 0.72rem; letter-spacing: 0.05em; transform: rotate(-8deg); flex: none; text-align: center; line-height: 1.35; padding: 0.35rem 0.6rem; }
 .notice-stamp span { display: block; white-space: nowrap; }
 .notice-body .sheet { background: none; box-shadow: none; padding: 0; border-radius: 0; }
@@ -282,8 +284,11 @@ html:has(body.home) { scroll-snap-type: y mandatory; scroll-padding-top: var(--m
 .thread { list-style: none; margin: 0; padding: 0 0 0 2rem; position: relative; }
 .thread > li { position: relative; }
 
-/* Each station is one screen: the line of light runs down its left side. */
-.station {
+/* Each station is one screen: the line of light runs down its left side.
+   Found by [data-station], the thread's own mark, not by the class: a
+   station's own page has "station" on its body and a part's page on its
+   list, and neither is one screen (leg 8, the walk). */
+[data-station] {
   min-height: calc(100svh - var(--mast));
   display: flex;
   flex-direction: column;
@@ -291,7 +296,7 @@ html:has(body.home) { scroll-snap-type: y mandatory; scroll-padding-top: var(--m
   padding: 1.5rem 0 1.75rem;
   scroll-snap-align: start;
 }
-.station::before {
+[data-station]::before {
   content: "";
   position: absolute;
   left: -1.45rem;
@@ -301,7 +306,7 @@ html:has(body.home) { scroll-snap-type: y mandatory; scroll-padding-top: var(--m
   background: var(--thread);
   box-shadow: 0 0 12px rgba(240, 180, 76, 0.45);
 }
-.station:first-child::before { background: linear-gradient(180deg, rgba(240, 180, 76, 0.1), var(--thread) 40%); }
+[data-station]:first-child::before { background: linear-gradient(180deg, rgba(240, 180, 76, 0.1), var(--thread) 40%); }
 .knot { position: relative; }
 .knot-head { position: relative; margin: 0 0 1.1rem; }
 .knot-dot {
@@ -378,7 +383,7 @@ html:has(body.home) { scroll-snap-type: y mandatory; scroll-padding-top: var(--m
 /* On any screen tall enough, a station is exactly one screen, so it is always
    seen whole: a long card scrolls inside itself, with a shade at its foot. */
 @media (min-height: 540px) {
-  .station { height: calc(100svh - var(--mast)); }
+  [data-station] { height: calc(100svh - var(--mast)); }
   .knot { display: flex; flex-direction: column; min-height: 0; }
   .knot-head, .card-controls, .station-links { flex: none; }
   .station-cards { flex: 0 1 auto; min-height: 0; }
@@ -764,7 +769,7 @@ body[data-undertaking="not-yet"] .station[data-beyond]::before { opacity: 0.35; 
 body[data-undertaking="not-yet"] .station[data-beyond] .station-cards { opacity: 0.72; }
 body[data-undertaking="not-yet"] .station[data-beyond] .knot-dot { opacity: 0.55; }
 body[data-undertaking="not-yet"] .map a[data-beyond]::before { opacity: 0.45; }
-body[data-undertaking="made"] .station::before { box-shadow: 0 0 18px rgba(240, 180, 76, 0.7); }
+body[data-undertaking="made"] [data-station]::before { box-shadow: 0 0 18px rgba(240, 180, 76, 0.7); }
 
 /* NEW SINCE YOUR LAST VISIT (leg 7, docs/steps/07-*.md). The script marks a
    station this device has not shown before, on the thread and on the map. */
@@ -842,5 +847,5 @@ a.contribute:hover { border-color: var(--moon); }
 @media print {
   .world, .map, .masthead .index-link, .way-on { display: none; }
   html:has(body.home) { scroll-snap-type: none; }
-  .station { min-height: 0; break-inside: avoid; }
+  [data-station] { min-height: 0; break-inside: avoid; }
 }

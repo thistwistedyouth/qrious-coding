@@ -203,7 +203,7 @@ const scanned = [...repoFiles, ...siteFiles].filter(textLike);
 }
 
 // ---------------------------------------------------------------------------
-// THE CHECKS OF LEGS 2 TO 7, written in leg 1. Each set switches on when that
+// THE CHECKS OF LEGS 2 TO 7, written in leg 1, and leg 8's own. Each set switches on when that
 // leg's brief exists in docs/steps/ (a file starting 02-, 03- and so on).
 // A leg may mend its own checks if the plan is better kept another way, and
 // says so in its brief.
@@ -432,6 +432,53 @@ const LEGS = {
         blocks.length > 0 && !bad.length,
         `Leg 7: the contributions line ${pending ? 'reads as pending, with no link,' : 'links to the address in content/site.md'} and points to Made the same way (${blocks.length} places).`,
         `Leg 7: a contributions line ${pending ? 'links somewhere while pending' : 'has the wrong address'}, or does not point to Made the same way (${bad.length} of ${blocks.length}).`,
+      );
+    },
+  ],
+  8: [
+    // The walk (docs/steps/08-the-walk-and-the-stop.md): what the walk found,
+    // kept from coming back, and the rules every page keeps for everyone.
+    () => {
+      const bare = css().split('\n').filter((l) => /(^|[\s,}])\.station(::?[a-z-]+(\([^)]*\))?)*\s*[,{]/.test(l));
+      check(!bare.length, 'Leg 8: the one-screen style of a station is found by [data-station], so no station page or part page takes it.', `Leg 8: a style is found by the bare class .station, which a station's own page also carries: ${bare.slice(0, 3).join(' / ')}`);
+    },
+    () => {
+      const bad = htmlFiles.filter((f) => !/<a class="skip" href="#main">/.test(read(f)) || !/<main id="main">/.test(read(f))).map(siteUrlOf);
+      check(!bad.length, 'Leg 8: every page has "Skip to the words" for the keyboard.', `Leg 8: no skip link or no main in: ${bad.slice(0, 6).join(', ')}`);
+    },
+    () => {
+      const bad = [];
+      for (const f of htmlFiles) {
+        const h = read(f);
+        for (const m of h.matchAll(/<img\b[^>]*>/g)) if (!/\salt="[^"]+"/.test(m[0])) bad.push(siteUrlOf(f));
+        for (const m of h.matchAll(/<button\b[^>]*>/g)) if (!/type="button"/.test(m[0])) bad.push(siteUrlOf(f) + ' (a button)');
+        if (/<(video|audio)[^>]*autoplay|<marquee|<blink/i.test(h)) bad.push(siteUrlOf(f) + ' (something that plays or flashes by itself)');
+      }
+      check(!bad.length, 'Leg 8: every picture says what it shows, every button is a plain button, nothing plays or flashes by itself.', `Leg 8: ${[...new Set(bad)].slice(0, 6).join(', ')}`);
+    },
+    () => {
+      const styles = css();
+      const still = (styles.match(/@media \(prefers-reduced-motion: reduce\) \{[\s\S]*?\n\}/) || [''])[0];
+      check(
+        /animation: none !important/.test(still) && /transition: none !important/.test(still) && /scroll-behavior: auto/.test(still),
+        'Leg 8: Less motion stops every animation, every glide and every smooth scroll.',
+        'Leg 8: the Less motion block must stop animations, transitions and smooth scrolling.',
+      );
+    },
+    () => {
+      const rows = (home().match(/<div class="station-cards"[^>]*>/g) || []);
+      check(
+        rows.length === stations.length && rows.every((r) => /tabindex="0"/.test(r) && /aria-label="[^"]+"/.test(r)),
+        'Leg 8: every station\'s cards can be reached by Tab and are named for a screen reader.',
+        'Leg 8: a row of cards has no tabindex="0" or no name.',
+      );
+    },
+    () => {
+      const h = fs.existsSync(path.join(SITE, '.htaccess')) ? read(path.join(SITE, '.htaccess')) : '';
+      check(
+        /<IfModule mod_expires\.c>/.test(h) && /ExpiresByType text\/html "access plus 0 seconds"/.test(h) && /\?v=/.test(home()),
+        'Leg 8: pages are asked for fresh after every push; styles, script and fonts are kept.',
+        'Leg 8: .htaccess must keep pages fresh (inside IfModule), and the styles must carry the build\'s number.',
       );
     },
   ],
