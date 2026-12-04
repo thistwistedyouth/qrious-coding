@@ -25,7 +25,5 @@ Leg 2 of 8 is DONE: the home page is the thread. Stations open in place as cards
 
 ## Known issues
 
-- Until the login is entered the live address does not show this site; the upload step on GitHub says it was skipped.
-- Journal entries 1 to 6 have no GitHub address yet (leg 7 adds them).
-- Only the pasting and relay worlds show on the thread so far: the repo world appears when the Procedures and Forms are written (legs 4 and 5).
-- The map gets crowded as the journal grows; leg 7 or 8 may group the journal's dots.
+- THE STRAY FOLDER: the first whole upload went into `public_html/public_html/` on the server. Clive deletes that inner folder in the host's file manager once the front door shows the site.
+- Journal entries 1 to 6, 9 and 10 have no GitHub address yet (leg 7 adds them).

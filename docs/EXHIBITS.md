@@ -12,5 +12,9 @@ Clive, 4 Dec: "Ask for screen shots you can use as we go." He sends them in the 
 | `github-new-secret-folder.png` | The same form for `FTP_FOLDER` with `./` in the box | Procedure 5, the Watch for card on the folder |
 | `20i-ftp-accounts.png` | The host's FTP Accounts page: the login's folder (`public_html`), "FTP Unlocked", "FTP Lock expires in 37 minutes"; the username blurred | Procedure 5, the Watch for cards on the folder and the lock; journal 009 |
 | `20i-padlock.png` | The host's certificate page: the free certificate active and Force HTTPS on | Procedure 5 |
+| `the-site-before-brand-new.png` | qriouscoding.com before the first upload reached it: the host's own page, "This site is brand new" (the bookmarks cropped away) | The journal; Procedure 5; the "before" picture |
+| `the-site-in-the-wrong-folder.png` | The site one folder down, at /public_html/, plain and unstyled, because the upload went into a folder inside the folder | Procedure 5, the Watch for card on the folder; journal 010 |
+| `github-secrets-three-names.png` | GitHub's list of locked entries showing three names: the fourth had been typed and not saved | Procedure 5, Watch for: typed is not saved |
+| `github-secrets-four-names.png` | The same list a minute later with four names; values never shown | Procedure 5 |
 
-STILL ASKED FOR (`STATUS.md`): the site as it first appeared; GitHub's list of locked entries (names only); the Actions page, skipped then green; the list of sessions starting each other; a report's first line; the thread on Clive's phone; LineSwiper's list of snippets; Qrious Bee; Fly By Words' front page and a relay board; anything from a year ago.
+STILL ASKED FOR (`STATUS.md`): the Actions page, skipped then green; the list of sessions starting each other; a report's first line; the thread on Clive's phone; LineSwiper's list of snippets; Qrious Bee; Fly By Words' front page and a relay board; anything from a year ago.
