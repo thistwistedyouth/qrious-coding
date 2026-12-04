@@ -86,7 +86,7 @@ THE WHOLE SITE IS ONE THREAD. It runs from the top of the page to the bottom, an
    - QRIOUS BEE, https://qriousbee.com/ (from the Journey): a site used without touch, by head or eyes. The repo era.
    - FLY BY WORDS, https://flybywords.com/ (from the Journey): a words visualiser for independent artists. The relay era; its first VJ came on board on 4 Dec (journal 015).
    - QRIOUS THERAPY, https://qrioustherapy.com/ (Clive, 17:30): a night sky of videos, podcasts, books and words. Who it helps, in his words, pending.
-   - RENTHERAPY, https://rentherapy.co.uk/ (Clive, 17:30): an unofficial night sky of one musician's songs; the site itself says it is not therapy. One of the sites "made in a very short time" once the pasting stopped. Who it helps, in his words, pending. Name the musician only as the site does.
+   - RENTHERAPY, https://rentherapy.co.uk/ (Clive, 17:30): an unofficial night sky of one musician's songs; the site itself says it is not therapy. One of the sites "made in a very short time" once the pasting stopped. WHO IT HELPS (Clive, 17:43): "the songs of Ren should be heard by people looking for self reflection and to embark on a journey of change"; and why a site: "sharing links on youtube gave adverts but wrapping them in a site did not". Ren may be named, as Clive names him.
    Each card's "who it helps" line is in his words or waits for them; never guessed.
 10. BY THE CLOCK (added 4 Dec, 17:18, section 1a). The whole making of this site on one line of hours, from the journal's own dates and times: the first question, the site live, each leg, each aside. In the Evidence, beside what it cost in sessions.
 

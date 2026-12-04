@@ -11,7 +11,7 @@ A site a person can use without touch: by moving their head, and down to their e
 About eight months before this site was made, in Clive's words, he saw that Claude Code could change the code itself instead of handing it over to be pasted. He asked whether there were better ways of working, and there were: giving it SSH and FTP access to his sites (two ways for a program to reach the files on a web server, with a login that stays his). From then on the code was changed where it lived, not carried by hand.
 
 ## What it made possible
-"Once sorted I was able to make sites like this in a very short time." Two of them: [RenTherapy](https://rentherapy.co.uk/), an unofficial night sky of one musician's songs, and [Qrious Therapy](https://qrioustherapy.com/), a night sky of videos, podcasts, books and words.
+"Once sorted I was able to make sites like this in a very short time." Two of them: [RenTherapy](https://rentherapy.co.uk/), an unofficial night sky of the songs of Ren, and [Qrious Therapy](https://qrioustherapy.com/), a night sky of videos, podcasts, books and words.
 ![RenTherapy: a dark sky full of small coloured stars, each labelled with a song title, a large glowing star in the middle, and a slider at the foot.](rentherapy-the-sky.png "RenTherapy, one of the sites made quickly once the pasting stopped.")
 ![Qrious Therapy: the name in a flowing hand above a dark sky, a few labelled stars for books, a podcast and Spam Radio, and buttons for Videos, Podcasts, Books and Words.](qrious-therapy-the-sky.png "Qrious Therapy, made the same way.")
 

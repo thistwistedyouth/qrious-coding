@@ -11,10 +11,10 @@ Leg 5 of 8 is DONE (`docs/steps/05-the-forms.md`, journal 017): the kit is in `k
 
 ## Waiting for Clive (none of it holds the relay back)
 
-- For Made the same way (leg 6): a line in his words on who Qrious Therapy and RenTherapy help. All six addresses are in (`docs/PLAN.md`, section 4, part 9).
-- A sentence or two in his own words for the relay era (the pasting and repo eras have his, 17:26 and 17:30): each era's card "In his own words" reads "Statement pending" until then.
+- For Made the same way (leg 6): a line in his words on who Qrious Therapy helps (RenTherapy's is in, 17:43).
+- A sentence or two in his own words for the relay era (the pasting and repo eras have his; the 17:43 words were about pasting and went there): each era's card "In his own words" reads "Statement pending" until then.
 - Check the eras' facts: the pasting era's start is given as his "a year ago", with the oldest dated notes (February 2026) beside it.
-- Consent for the eye-communication video, then its link.
+- The eye-communication picture: consent is in (17:43), a still picture not the video; how it is cropped is being agreed with Clive.
 - The link for voluntary contributions.
 - More screenshots (the list is at the foot of `docs/EXHIBITS.md`).
 

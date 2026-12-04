@@ -30,5 +30,7 @@ The biggest pieces grew to about 46,000 characters each. The main one became too
 ## In his own words
 > LineSwiper helps me expand my thoughts. It is my atomic thought engine, and my first serious project after Spam Radio, which tested how much I could get AI to make in PHP snippets. This was a labour of love and took many months and hundreds of hours.
 
+> Pasting was slow and tedious and inefficient, but it was amazing to say "can we make this happen?" and it would tell me what to change and where. It just took ages and was prone to mistakes. To make changes meant I could do lots of things and then decide I did not like them, and whilst I learnt from doing that, it took a long time.
+
 ## What made the next step necessary
 Nobody, person or machine, could see the whole of it at once.

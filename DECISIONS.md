@@ -1,5 +1,8 @@
 # Decisions (one line each, newest first; Clive's own words in quotes)
 
+- 2026-12-04, 17:43: CONSENT IS IN for the eye-communication story: "Consent for the eye-communication video. Given.. will just use image." A still picture, not the video. How the picture goes in (what is cropped or blurred) is being agreed with Clive before any file is added; until then Why it matters stays "Exhibit pending".
+- 2026-12-04, 17:43: RENTHERAPY, WHO IT HELPS: "people looking for self reflection and to embark on a journey of change"; a site because YouTube links "gave adverts" (`docs/PLAN.md`, section 4, part 9; journal 019). The contributions link: "Not yet."
+
 - 2026-12-04, 17:30: THE TURN, IN HIS WORDS: "One day about 8 months ago I saw it could edit its own code and replace it" (now the repo era's "In his own words"); RenTherapy (https://rentherapy.co.uk/) and Qrious Therapy (https://qrioustherapy.com/) added to Made the same way as sites "made in a very short time".
 
 - 2026-12-04, 17:26: HIS PRODUCTS FOR MADE THE SAME WAY: Spam Radio (https://spamradio.co.uk/), LineSwiper (https://lineswiper.com/), Qrious Bee, Fly By Words, Qrious Therapy (`docs/PLAN.md`, section 4, part 9). His words on LineSwiper and Spam Radio are now the pasting era's "In his own words".
