@@ -41,8 +41,37 @@ jobs:
         if: env.HAS_LOGIN != 'true'
         run: echo "::notice title=Upload skipped::The server's login is not entered yet, so nothing was uploaded. The build and the quick round still ran. Enter the four settings (Settings, Secrets and variables, Actions) and run this again."
 
-      - name: Upload the site to the server (FTP with TLS)
+      # The uploader's own list must be on the server before it starts (.github/scripts/ftp-seed-state.sh says why).
+      - name: Make sure the uploader's list is on the server (a first upload)
         if: env.HAS_LOGIN == 'true'
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_FOLDER: ${{ secrets.FTP_FOLDER || 'public_html/' }}
+        run: |
+          folder="${FTP_FOLDER#./}"
+          bash .github/scripts/ftp-seed-state.sh "${folder}.qrious-coding-uploaded.json"
+
+      # Two tries: a host drops the upload's data connection now and then. The first may fail quietly; the second
+      # runs only then, and a second failure fails the run, so a real fault is still seen.
+      - name: Upload the site to the server (FTP with TLS)
+        id: upload1
+        if: env.HAS_LOGIN == 'true'
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: ./site/
+          server-dir: ${{ secrets.FTP_FOLDER || 'public_html/' }}
+          state-name: .qrious-coding-uploaded.json
+
+      - name: Upload again if the connection dropped
+        if: env.HAS_LOGIN == 'true' && steps.upload1.outcome == 'failure'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}

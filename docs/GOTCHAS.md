@@ -16,6 +16,7 @@ HOW THEY ARE USED: every procedure ends with a WATCH FOR card drawn from here, i
 6. YOU CANNOT READ THEM BACK, AND THAT IS THE POINT. Once saved, GitHub shows a locked entry's name and never its value. If you are unsure what you pasted, replace it. No session can read it either.
 7. A GREEN TICK IS NOT PROOF. Open the site and look. The upload can succeed into the wrong place. HAPPENED: Fly By Words, and why every leg here opens the live address once.
 8. NEVER IN A CHAT. A password typed into a chat is a password that has left your hands. The session tells you where to type it; you type it there.
+8a. THE FIRST UPLOAD INTO AN EMPTY FOLDER. What you see: the run logs in, lists every file, then stops at the first folder with "ECONNRESET (data socket)". Why: the uploader looks on the server for its own list of what it sent last time; on a first upload there is none, and the next connection is dropped. The fix: put an empty list there first, and try the upload twice before calling it failed (`.github/scripts/ftp-seed-state.sh`). HAPPENED: this site's very first upload, 4 Dec, after the login and the folder were right; the fix was already written, on Fly By Words, where the same thing had happened months before. THE LESSON INSIDE IT: a snag written down once is mended in minutes the second time.
 
 ## Procedure 1, Stop carrying code by hand (the repo)
 
