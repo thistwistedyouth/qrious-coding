@@ -22,7 +22,7 @@ Purpose: how the site is built by sessions that start each other | Read when: yo
 5. THE FORMS (Opus, high). DONE 2026-12-04: the kit in `kit/`, the undertaking its first page, the rules file and the brief beginning WHO DOES THIS HELP?, one zip at `/downloads/qrious-coding-kit.zip`, and the Forms station with its steps and Watch for cards (`docs/steps/05-the-forms.md`); run on Opus 5.5, as named.
 6. THE EVIDENCE (Opus, high). DONE 2026-12-04: eight stations, a real brief, report, decisions and relay run from Fly By Words named as copies, what it costs and leaves out, no WordPress here, By the clock made by the build from the journal, Made the same way with his six products (`docs/steps/06-the-evidence.md`); run on Opus 5.5, as named.
 7. THE JOURNAL, CONTRIBUTIONS AND THE NEW MARKS (Opus, high). DONE 2026-12-04: every journal entry with its GitHub address and its time, "New since your last visit" kept on the device alone (`qc-seen`), the contributions line reading pending with its pointer to Made the same way, a title and a line for every pasted link (`docs/steps/07-the-journal-contributions-and-the-new-marks.md`); run on Opus 5.5, as named.
-8. THE WALK AND THE STOP (Opus, high). THE END.
+8. THE WALK AND THE STOP (Opus, high). DONE 2026-12-04: every page walked at 320, 390, 768 and 1280 wide, by keyboard, with Less motion and scripts off; station pages that opened half way down, the stamp off a small phone and the Down arrow past a long card mended; pages kept fresh; one checklist for Clive, `CHECKLIST.md` (`docs/steps/08-the-walk-and-the-stop.md`); run on Opus 5.5, as named. THE END.
 
 ## What Clive does
 
