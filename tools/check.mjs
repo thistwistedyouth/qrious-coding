@@ -1,0 +1,321 @@
+// The quick round. Run it with: node tools/check.mjs
+// It builds the site, then checks it. Every line says PASS or FAIL in plain words.
+// The checks of legs 2 to 7 are at the bottom: each switches on by itself
+// when that leg's brief appears in docs/steps/ (docs/PLAN.md, section 13).
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { execSync } from 'node:child_process';
+import { ROOT, CONTENT, SITE, loadContent, parseFile } from './lib.mjs';
+import { build } from './build.mjs';
+
+const results = [];
+const pass = (msg) => results.push({ ok: true, msg });
+const fail = (msg) => results.push({ ok: false, msg });
+const check = (ok, good, bad) => (ok ? pass(good) : fail(bad));
+
+// 1. The site builds.
+let built;
+try {
+  built = build();
+  pass(`The site builds: ${built.stations.length} stations, ${built.pages.length} pages.`);
+} catch (err) {
+  fail(`The site does not build: ${err.message}`);
+  report();
+}
+const { stations } = loadContent();
+
+function walk(dir) {
+  const out = [];
+  if (!fs.existsSync(dir)) return out;
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) out.push(...walk(p));
+    else out.push(p);
+  }
+  return out;
+}
+const rel = (p) => path.relative(ROOT, p).split(path.sep).join('/');
+const siteFiles = walk(SITE);
+const htmlFiles = siteFiles.filter((f) => f.endsWith('.html'));
+const read = (f) => fs.readFileSync(f, 'utf8');
+const pageFor = (url) => {
+  const clean = url.split('#')[0].split('?')[0];
+  const p = path.join(SITE, decodeURIComponent(clean));
+  if (clean.endsWith('/')) return path.join(p, 'index.html');
+  if (fs.existsSync(p) && fs.statSync(p).isFile()) return p;
+  if (fs.existsSync(path.join(p, 'index.html'))) return path.join(p, 'index.html');
+  return null;
+};
+const siteUrlOf = (file) => '/' + rel(file).replace(/^site\//, '');
+
+// 2. Every link inside the site lands, and every #mark it points to exists.
+{
+  const broken = [];
+  for (const f of htmlFiles) {
+    const html = read(f);
+    const from = siteUrlOf(f);
+    for (const m of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
+      const href = m[1];
+      if (/^(https?:|mailto:|tel:)/.test(href)) continue;
+      let target = href.startsWith('#') ? from + href : href.startsWith('/') ? href : new URL(href, 'http://x' + from).pathname;
+      const file = href.startsWith('#') ? f : pageFor(target);
+      if (!file) {
+        broken.push(`${from} -> ${href}`);
+        continue;
+      }
+      const hash = href.split('#')[1];
+      if (hash && !new RegExp(`id="${hash}"`).test(read(file))) broken.push(`${from} -> ${href} (no mark "${hash}")`);
+    }
+  }
+  check(!broken.length, 'Every link inside the site lands.', `Links that land nowhere: ${broken.slice(0, 8).join('; ')}`);
+}
+
+// 3. Every station has its plain page, its place on the thread and its line in the Index.
+{
+  const home = fs.existsSync(path.join(SITE, 'index.html')) ? read(path.join(SITE, 'index.html')) : '';
+  const index = fs.existsSync(path.join(SITE, 'index', 'index.html')) ? read(path.join(SITE, 'index', 'index.html')) : '';
+  const missing = [];
+  for (const s of stations) {
+    if (!pageFor(s.url)) missing.push(`${s.file} has no page at ${s.url}`);
+    if (!home.includes(`data-station="${s.id}"`)) missing.push(`${s.file} is not on the thread`);
+    if (!index.includes(`data-index-entry="${s.id}"`)) missing.push(`${s.file} is not in the Index`);
+  }
+  check(!missing.length, 'Every station has its plain page, its place on the thread and its line in the Index.', missing.join('; '));
+}
+
+// 4. Every page: English, one title, one main heading, the Index one tap away.
+{
+  const bad = [];
+  for (const f of htmlFiles) {
+    const h = read(f);
+    const name = siteUrlOf(f);
+    if (!/<html lang="en/.test(h)) bad.push(`${name}: no language`);
+    if ((h.match(/<h1[\s>]/g) || []).length !== 1) bad.push(`${name}: not exactly one main heading`);
+    if (!/<title>[^<]+<\/title>/.test(h)) bad.push(`${name}: no title`);
+    if (!h.includes('href="/index/"')) bad.push(`${name}: no Index link`);
+    if (!/name="viewport"/.test(h)) bad.push(`${name}: not set up for phones`);
+  }
+  check(!bad.length, 'Every page has a language, a title, one main heading and the Index one tap away.', bad.slice(0, 8).join('; '));
+}
+
+// The files of the repo itself (saved or about to be saved), for the word checks.
+let repoFiles = [];
+try {
+  repoFiles = execSync('git ls-files --cached --others --exclude-standard', { cwd: ROOT })
+    .toString()
+    .split('\n')
+    .filter(Boolean)
+    .map((f) => path.join(ROOT, f))
+    .filter((f) => fs.existsSync(f));
+} catch {
+  repoFiles = walk(ROOT).filter((f) => !rel(f).startsWith('.git/') && !rel(f).startsWith('site/') && !rel(f).includes('node_modules'));
+}
+const textLike = (f) => /\.(md|mjs|js|css|html|json|yml|yaml|txt|xml|svg)$/i.test(f) || /(^|[\\/])\.(htaccess|gitignore)$/.test(f);
+const scanned = [...repoFiles, ...siteFiles].filter(textLike);
+
+// 5. No em dash anywhere.
+{
+  const EM = String.fromCharCode(0x2014);
+  const found = scanned.filter((f) => read(f).includes(EM)).map(rel);
+  check(!found.length, 'No em dash in the repo or the site.', `Em dash found in: ${found.join(', ')}`);
+}
+
+// 6. Nothing that looks like a key, a password or a private address.
+{
+  const patterns = [
+    [/\bgh[pousr]_[A-Za-z0-9]{20,}/, 'a GitHub token'],
+    [/\bsk-[A-Za-z0-9_-]{20,}/, 'an API key'],
+    [/\bAKIA[0-9A-Z]{16}\b/, 'a cloud key'],
+    [/-----BEGIN [A-Z ]*PRIVATE KEY-----/, 'a private key'],
+    [/\b(?:password|passwd|pwd|secret|token|api[_-]?key)\s*[:=]\s*["'][^"'\s]{6,}["']/i, 'a password written into a file'],
+    [/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}\b/, 'an email address'],
+  ];
+  const found = [];
+  for (const f of scanned) {
+    const t = read(f);
+    for (const [re, what] of patterns) if (re.test(t)) found.push(`${rel(f)} (${what})`);
+  }
+  check(!found.length, 'Nothing that looks like a key, a password or an email address.', `Looks private: ${found.join(', ')}`);
+}
+
+// 7. Nothing from another company's server, nothing that tracks, no forms.
+{
+  const bad = [];
+  for (const f of siteFiles.filter((x) => /\.(html|css|js)$/.test(x))) {
+    const t = read(f);
+    const name = siteUrlOf(f);
+    if (/<script[^>]+src="https?:/i.test(t)) bad.push(`${name}: a script from outside`);
+    if (/<link[^>]+rel="stylesheet"[^>]+href="https?:/i.test(t)) bad.push(`${name}: a stylesheet from outside`);
+    if (/url\(\s*["']?https?:/i.test(t) || /@import\s+["']?(url\()?\s*["']?https?:/i.test(t)) bad.push(`${name}: a file pulled from outside`);
+    if (/document\.cookie|googletagmanager|google-analytics|gtag\(|plausible|matomo|hotjar/i.test(t)) bad.push(`${name}: something that tracks`);
+    if (/<form[\s>]/i.test(t)) bad.push(`${name}: a form`);
+    if (/<iframe[\s>]/i.test(t)) bad.push(`${name}: a frame from elsewhere`);
+  }
+  check(!bad.length, 'Nothing from another company, nothing that tracks, no forms.', bad.slice(0, 8).join('; '));
+}
+
+// 8. The first load stays small: the home page and what it pulls in, under 300 KB.
+{
+  const homeFile = path.join(SITE, 'index.html');
+  let total = 0;
+  if (fs.existsSync(homeFile)) {
+    const h = read(homeFile);
+    total += Buffer.byteLength(h);
+    const pulled = new Set();
+    for (const m of h.matchAll(/<(?:link[^>]+href|script[^>]+src)="(\/[^"]+)"/g)) pulled.add(m[1]);
+    for (const u of pulled) {
+      const f = pageFor(u);
+      if (!f) continue;
+      total += fs.statSync(f).size;
+      if (f.endsWith('.css')) {
+        for (const m of read(f).matchAll(/url\(\s*["']?(\/[^"')]+)/g)) {
+          const ff = pageFor(m[1]);
+          if (ff && /\.woff2$/.test(ff)) total += fs.statSync(ff).size;
+        }
+      }
+    }
+  }
+  const kb = Math.round(total / 1024);
+  check(total > 0 && total < 300 * 1024, `The first load is ${kb} KB, under 300 KB.`, `The first load is ${kb} KB; it must stay under 300 KB.`);
+}
+
+// 9. Content files have their labelled lines.
+{
+  const bad = stations.filter((s) => !s.meta.title || !s.cards.length).map((s) => s.file);
+  check(!bad.length, 'Every content file has a title and at least one card.', `Missing a title or words: ${bad.join(', ')}`);
+}
+
+// ---------------------------------------------------------------------------
+// THE CHECKS OF LEGS 2 TO 7, written in leg 1. Each set switches on when that
+// leg's brief exists in docs/steps/ (a file starting 02-, 03- and so on).
+// A leg may mend its own checks if the plan is better kept another way, and
+// says so in its brief.
+
+const stepsDir = path.join(ROOT, 'docs', 'steps');
+const legStarted = (n) =>
+  fs.existsSync(stepsDir) && fs.readdirSync(stepsDir).some((f) => f.startsWith(String(n).padStart(2, '0') + '-'));
+const home = () => (fs.existsSync(path.join(SITE, 'index.html')) ? read(path.join(SITE, 'index.html')) : '');
+const css = () => siteFiles.filter((f) => f.endsWith('.css')).map(read).join('\n');
+const filesIn = (dir) =>
+  fs.existsSync(path.join(CONTENT, dir)) ? fs.readdirSync(path.join(CONTENT, dir)).filter((f) => f.endsWith('.md') && !f.startsWith('_')) : [];
+const textOf = (dir) => filesIn(dir).map((f) => read(path.join(CONTENT, dir, f))).join('\n');
+const count = (s, re) => (s.match(re) || []).length;
+
+const LEGS = {
+  2: [
+    // The thread (docs/PLAN.md, sections 3 and 5)
+    () => check(count(home(), /data-station="/g) === stations.length, 'Leg 2: every station sits on the thread on the home page.', 'Leg 2: the home page thread does not hold every station.'),
+    () => check(/data-loose-end/.test(home()), 'Leg 2: the thread ends in its loose end.', 'Leg 2: the loose end is missing.'),
+    () => check(count(home(), /data-map-dot/g) === stations.length, 'Leg 2: the map has a dot for every station.', 'Leg 2: the map (data-map-dot) does not have one dot per station.'),
+    () =>
+      check(
+        stations.every((s) => home().includes(`data-station-cards="${s.id}"`)),
+        'Leg 2: every station can open in place, with its cards in the page (so it reads with scripts off).',
+        'Leg 2: some stations have no cards in the home page (data-station-cards).',
+      ),
+    () => check(/prefers-reduced-motion/.test(css()), 'Leg 2: Less motion is honoured.', 'Leg 2: nothing for Less motion in the styles.'),
+    () =>
+      check(
+        /@font-face/.test(css()) && siteFiles.some((f) => /assets[\\/]fonts[\\/].+\.woff2$/.test(f)),
+        "Leg 2: the fonts come from the site itself.",
+        "Leg 2: the site's own fonts are missing from /assets/fonts/.",
+      ),
+  ],
+  3: [
+    // The journey (docs/PLAN.md, section 4, part 2 and 3; docs/JOURNEY-NOTES.md)
+    () => check(filesIn('journey').length >= 4, 'Leg 3: three eras and Why it matters are written.', 'Leg 3: content/journey needs the three eras and Why it matters.'),
+    () =>
+      check(
+        ['LineSwiper', 'Qrious Bee', 'Fly By Words'].every((n) => textOf('journey').includes(n)),
+        'Leg 3: each era names its project.',
+        'Leg 3: the journey does not name LineSwiper, Qrious Bee and Fly By Words.',
+      ),
+    () => {
+      const consent = /CONSENT IS IN/i.test(fs.existsSync(path.join(ROOT, 'DECISIONS.md')) ? read(path.join(ROOT, 'DECISIONS.md')) : '');
+      const why = filesIn('journey').map((f) => parseFile(read(path.join(CONTENT, 'journey', f)))).find((x) => x.meta.kind === 'why');
+      check(
+        !!why && (consent || why.meta.exhibit === 'pending'),
+        'Leg 3: Why it matters keeps its exhibit pending until consent is in.',
+        'Leg 3: a journey file with "kind: why" and "exhibit: pending" is needed until DECISIONS.md says consent is in.',
+      );
+    },
+    () =>
+      check(
+        !/\b(cures?|treatment|replacement for care)\b/i.test(textOf('journey')),
+        'Leg 3: no medical claim in the journey.',
+        'Leg 3: the journey uses a word that reads as a medical claim.',
+      ),
+  ],
+  4: [
+    // The eight procedures (docs/PLAN.md, section 4, part 4)
+    () => check(filesIn('procedures').length === 8, 'Leg 4: the eight procedures are written.', `Leg 4: content/procedures has ${filesIn('procedures').length} files, not 8.`),
+    () => {
+      const bad = filesIn('procedures').filter((f) => {
+        const t = read(path.join(CONTENT, 'procedures', f));
+        return !/you should see/i.test(t) || !/^\s*1[.)]\s/m.test(t);
+      });
+      check(!bad.length, 'Leg 4: every procedure has numbered steps and "you should see".', `Leg 4: missing numbered steps or "you should see": ${bad.join(', ')}`);
+    },
+  ],
+  5: [
+    // The forms (docs/PLAN.md, section 4, part 5)
+    () => {
+      const need = ['CLAUDE.md', 'STATUS.md', 'DECISIONS.md', 'IDEAS.md', 'RELAY.md', 'BRIEF.md', 'REPORT.md'];
+      const missing = need.filter((f) => !fs.existsSync(path.join(ROOT, 'kit', f)));
+      check(!missing.length, 'Leg 5: every blank form is in kit/.', `Leg 5: kit/ is missing ${missing.join(', ')}`);
+    },
+    () => check(!!pageFor('/downloads/qrious-coding-kit.zip'), 'Leg 5: the kit downloads in one go.', 'Leg 5: /downloads/qrious-coding-kit.zip is not built.'),
+    () => check(filesIn('forms').length >= 1, 'Leg 5: the Forms station is written.', 'Leg 5: content/forms is empty.'),
+  ],
+  6: [
+    // The evidence (docs/PLAN.md, section 4, part 6)
+    () => check(filesIn('evidence').length >= 4, 'Leg 6: the evidence is filed.', 'Leg 6: content/evidence needs at least four pieces.'),
+    () =>
+      check(
+        /WordPress/.test(textOf('evidence')) && /Fly By Words/.test(textOf('evidence')) && /cost/i.test(textOf('evidence')),
+        'Leg 6: the evidence covers Fly By Words, the costs and WordPress.',
+        'Leg 6: the evidence must cover Fly By Words, what it costs and the cards on WordPress.',
+      ),
+  ],
+  7: [
+    // The journal, contributions and the new marks (docs/PLAN.md, section 4, parts 7 and 8)
+    () => {
+      const bad = filesIn('journal').filter((f) => !/github\.com\/thistwistedyouth\/qrious-coding\//.test(read(path.join(CONTENT, 'journal', f))));
+      check(!bad.length, 'Leg 7: every journal entry gives the address of its change on GitHub.', `Leg 7: no GitHub address in: ${bad.join(', ')}`);
+    },
+    () => {
+      const procedurePages = stations.filter((s) => s.section === 'procedures').map((s) => pageFor(s.url)).filter(Boolean);
+      check(
+        /data-contributions/.test(home()) && procedurePages.every((f) => /data-contributions/.test(read(f))),
+        'Leg 7: the contributions line is at the end of the thread and the foot of each procedure.',
+        'Leg 7: data-contributions is missing from the home page or a procedure page.',
+      );
+    },
+    () =>
+      check(
+        htmlFiles.every((f) => /property="og:title"/.test(read(f)) && /property="og:description"/.test(read(f))),
+        'Leg 7: every page shows a title and a line when its link is pasted into a message.',
+        'Leg 7: some pages have no og:title or og:description.',
+      ),
+    () =>
+      check(
+        /this device/i.test(home()),
+        'Leg 7: the site says the one thing it keeps is on the visitor\'s own device.',
+        'Leg 7: the home page must say what is kept on this device.',
+      ),
+  ],
+};
+
+for (const [leg, checks] of Object.entries(LEGS)) {
+  if (legStarted(Number(leg))) for (const c of checks) c();
+}
+
+report();
+
+function report() {
+  for (const r of results) console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.msg}`);
+  const failed = results.filter((r) => !r.ok).length;
+  console.log(failed ? `\nThe quick round FAILED: ${failed} to mend.` : `\nThe quick round passed: ${results.length} checks.`);
+  process.exit(failed ? 1 : 0);
+}

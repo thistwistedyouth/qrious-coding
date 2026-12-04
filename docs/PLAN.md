@@ -126,6 +126,30 @@ Clive, 4 Dec: "I want to set it up as a website on a server so people can see ho
 
 `IDEAS.md`.
 
-## 13. The contract (leg 1 writes it here)
+## 13. The contract (written by leg 1, 4 Dec; every later leg keeps these names or changes them here first)
 
-Not written yet.
+THE CONTENT
+- One `.md` file per station in `content/<part>/`. The parts, in thread order: `notice`, `journey`, `procedures`, `forms`, `evidence`, `journal` (the list is `SECTIONS` in `tools/lib.mjs`). `content/retired/` is never built. A file starting `_` is skipped.
+- Top lines, `label: words`, then a blank line: `title` (needed), `order` (a number; else the number the file name starts with), `kind`, `date` (YYYY-MM-DD), `time`, `summary` (the line search engines and link previews show), `number` (a filing number, if not the made one), `exhibit` (`pending`, a file name in `content/exhibits/`, or a link), `exhibit-caption`, `exhibit-alt`. A new label may be added; say so here.
+- The words: a blank line starts a new card. A card's first line `## Words` is its heading. Inside a card: `- ` lists, `1. ` numbered steps, `> ` a quote, three backticks fence code (blank lines inside a fence do not split the card). Inline: `` `code` ``, `**strong**`, `*emphasis*`, `[words](address)`.
+- The journal is in date and time order; every other part in `order`.
+- `content/site.md`: the words every page shares (`title`, `line`, `address`, `description`, `from`, `privacy`, `way-on`, `thread-intro`, `contributions`).
+
+THE ADDRESSES
+- A station's address is its part and file name: `content/journal/007-the-foundation.md` is `/journal/007-the-foundation/`. Never renamed once live; a replaced file is retired and its old address may point on.
+- `/` the Notice and the thread; `/index/` the plain Index; `/<part>/` each part's list; `/404.html`; `/build.json` (the save it was built from, the date the thread was last made longer, every page); `/sitemap.xml`; `/robots.txt`; `/.htaccess`.
+- `/assets/` is copied from the repo's `assets/` (styles in `/assets/site.css`; leg 2 adds `/assets/site.js` and `/assets/fonts/`). `/exhibits/` from `content/exhibits/`. Leg 5's kit: `/kit/<file>` and `/downloads/qrious-coding-kit.zip`.
+- Filing numbers: `OWM/<part code>/<nnn>`; the codes are NOT, JNY, PRC, FRM, EVD, JNL.
+
+THE MARKS IN THE PAGES (scripts and checks find things by these)
+- Every page: `<main id="main">`, one `<h1>`, a link to `/index/` marked `data-index-link`, `<meta name="build">`.
+- Home: the thread `ol[data-thread]`, one `li[data-station="<part>-<file name>"]` per station, in order, then `li[data-loose-end]`. Leg 2 adds `[data-station-cards="<id>"]` (a station's cards in the page, so it opens in place) and the map `[data-map]` with one `[data-map-dot]` per station.
+- A station's page: `article[data-station-page="<id>"]`, cards `section.card.sheet[data-card="n"]`, the way along `nav.along` with `a[rel=prev]` and `a[rel=next]`, an exhibit slot `figure[data-exhibit="pending|picture|link"]`.
+- The Index: `li[data-index-entry="<id>"]` for each station.
+- Leg 7 adds `[data-contributions]` and `og:title` / `og:description` on every page.
+
+THE TOOLS
+- `node tools/build.mjs` builds `site/` (never saved in the repo). `node tools/check.mjs` is the quick round; it builds first. `node tools/serve.mjs` shows `site/` at http://localhost:4321. `node tools/check-live.mjs [address]` reads the live site against the build.
+- The checks of legs 2 to 7 are in `tools/check.mjs` (`LEGS`). Each set switches on when that leg's brief, `docs/steps/0N-*.md`, exists. A leg may mend its own checks to keep the plan better, and says so in its brief.
+- `.github/workflows/publish.yml`: on a push to `main`, the quick round, then the upload by FTP with TLS (FTP-Deploy-Action 4.3.5, which keeps its list of uploaded files on the server as `.qrious-coding-uploaded.json` and removes only those), then the live read. The four locked settings: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, `FTP_FOLDER` (optional, ends in `/`, default `public_html/`).
+- Plain Node (22 or later), nothing to install.

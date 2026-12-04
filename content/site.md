@@ -1,0 +1,11 @@
+title: Qrious Coding
+line: Built in plain words
+address: https://qriouscoding.com
+description: A free procedure from the Office of Working Methods: from copying code by hand to building real things with a plan, a repo and a relay of AI sessions.
+from: From the Department of Qrious Threads, Office of Working Methods. Free to use.
+privacy: No cookies, no analytics, no forms. Nothing about your visit is kept.
+way-on: Follow the thread
+thread-intro: Every station, in the order of the journey. Choose one to open it. The thread ends in a loose end, because the site is still being made longer.
+contributions: pending
+
+The words every page shares. Each labelled line above is used by the build; change the words after the colon and push.

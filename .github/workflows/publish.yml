@@ -1,0 +1,61 @@
+# Build and upload: on every save to main, GitHub builds the site, runs the
+# quick round, uploads the site to the server and reads the live site.
+# The server's login lives only in this repo's locked settings
+# (Settings, Secrets and variables, Actions), entered by Clive:
+#   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD, and FTP_FOLDER (optional,
+#   ending in a slash; public_html/ if left out).
+# Until they are entered, the upload is skipped and says so.
+
+name: Build and upload
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      HAS_LOGIN: ${{ secrets.FTP_SERVER != '' && secrets.FTP_USERNAME != '' && secrets.FTP_PASSWORD != '' }}
+    steps:
+      - name: Get the repo
+        uses: actions/checkout@v5
+
+      - name: Get Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Build the site and run the quick round
+        run: node tools/check.mjs
+
+      - name: Upload waiting for the login
+        if: env.HAS_LOGIN != 'true'
+        run: echo "::notice title=Upload skipped::The server's login is not entered yet, so nothing was uploaded. The build and the quick round still ran. Enter the four settings (Settings, Secrets and variables, Actions) and run this again."
+
+      - name: Upload the site to the server (FTP with TLS)
+        if: env.HAS_LOGIN == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: ./site/
+          server-dir: ${{ secrets.FTP_FOLDER || 'public_html/' }}
+          state-name: .qrious-coding-uploaded.json
+
+      - name: Read the live site
+        if: env.HAS_LOGIN == 'true'
+        env:
+          LIVE_TRIES: 6
+        run: node tools/check-live.mjs https://qriouscoding.com
