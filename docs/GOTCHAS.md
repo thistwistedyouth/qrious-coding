@@ -66,6 +66,8 @@ HOW THEY ARE USED: every procedure ends with a WATCH FOR card drawn from here, i
 21. THE FIRST SCREEN THAT DID NOT FIT. HAPPENED here on 5 Dec: the new opening was written, the checks passed, and on a phone its way on sat below the bottom of the screen: a first screen that reads as a dead end. No check measures that. It was found only by taking a picture at 390 by 664 and looking. The fix: fewer words, and its three sheets side by side to swipe. A picture of the first screen, looked at, before every push that changes it.
 22. A PROMISE CHANGED BY A FEATURE. HAPPENED here on 5 Dec: "behind a sign in ... and eventually a donations paywall" was asked for in one line, and three things the site promises in writing stood in its way (not a lock; never a wall; nothing stored). Said before anything was built, it became three stages and one was built. Read what the project has promised before planning a gate, a sign-in or a payment.
 
+23. A RED RUN THAT WAS NOT A BROKEN SITE. HAPPENED here on 5 Dec, on brief 10's push: the site built and uploaded, and the last step, which reads every live page, went red. The host had answered six pages with 429, which means "too many at once": the site had grown to 64 pages and the check asked for them all in a burst. The pages were fine. The fix: the check now reads one page at a time with a short pause and waits out a 429. When a run is red, read which step failed before believing the site is down.
+
 ## And one that is not a snag
 
 13. THE NAME YOU WANT MAY BE GONE. qriouscode.com was taken, and unused. Have a second name ready.

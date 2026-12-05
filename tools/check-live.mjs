@@ -59,10 +59,18 @@ if (live.build !== local.build) {
   process.exit(1);
 }
 
+// The host answers 429 (too many at once) to a burst of requests, and the site
+// has more pages each week. So the pages are read one at a time with a short
+// pause, and a 429 is waited out and asked again (docs/GOTCHAS.md, number 23).
 const missing = [];
 for (const p of local.pages) {
-  const r = await get(address + p);
+  let r = await get(address + p);
+  for (let again = 0; r.status === 429 && again < 4; again++) {
+    await wait(8000);
+    r = await get(address + p);
+  }
   if (r.status !== 200) missing.push(`${p} (${r.status || r.error})`);
+  await wait(400);
 }
 if (missing.length) {
   console.log(`PART: the live site has this build but these pages do not open: ${missing.join(', ')}`);
