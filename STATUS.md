@@ -2,6 +2,8 @@
 
 ## Now (2026-12-05)
 
+THE PLEDGE, CODE FOR HUMANITY (brief 12, journal 030, 15:45). A new station straight after the Undertaking, never dimmed by it: "Solutions, not cages", an invitation, eleven lines with a why each, Fly By Words as a worked example, and on its own page a badge to download, lines to copy and a Share key. Nothing is stored: no list of names. Linked from the opening and the Undertaking. Hashtag #CodeForHumanity. Later, not built: a place to show what you built (after a safety plan), the podcast episode, a licence for the words.
+
 THE GUIDE AND THE OPENING (brief 10, journal 026 and 027). The home page now opens with what the site is and what you get, then the Notice. The Guide is a new part after the Forms: seven sheets of questions on `/guide/the-guide/`, four files handed back filled in, open once the Undertaking is made, answers kept on the visitor's own device. STAGE 1 ONLY: no sign-in, no payment. Before it: three new Forms (brief 9), and the relay of eight legs, done. Clive's one list is `CHECKLIST.md`.
 
 AFTER IT: 14:50, a Watch for card on Tests and switches, the antivirus that blocks your own test (journal 028, `docs/GOTCHAS.md` 16c; Clive has still to say whether the fix held). 15:37, THE MEMBERS' DOOR IS DECIDED and its leg A is done: the records only, nothing on the site changed but the journal (brief 11, journal 029).
@@ -31,6 +33,8 @@ AFTER IT: 14:50, a Watch for card on Tests and switches, the antivirus that bloc
 - [x] Brief 10, the Guide (stage 1) and the opening
 - [x] Brief 11, leg A: the members' door decided and written down
 - [ ] Brief 11, legs B and C
+- [x] Brief 12, the pledge
+- [ ] Clive: read the pledge and change any word (`content/pledge/code-for-humanity.md`)
 - [ ] Clive: `CHECKLIST.md`
 
 ## Known issues

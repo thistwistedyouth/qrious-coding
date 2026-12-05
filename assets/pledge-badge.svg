@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="40" viewBox="0 0 240 40" role="img" aria-label="Trying to code for humanity">
+  <title>Trying to code for humanity: qriouscoding.com/pledge</title>
+  <rect x="0.5" y="0.5" width="239" height="39" rx="8" fill="#0d1016" stroke="#f0b44c" stroke-opacity="0.55"/>
+  <path d="M14 30 C 14 20, 22 22, 22 14 S 30 8, 30 10" fill="none" stroke="#f0b44c" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="30" cy="10" r="2.4" fill="#f0b44c"/>
+  <text x="42" y="19" fill="#f0b44c" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" textLength="184" lengthAdjust="spacingAndGlyphs">Trying to code for humanity</text>
+  <text x="42" y="32" fill="#ebe6da" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9.5" textLength="130" lengthAdjust="spacingAndGlyphs">qriouscoding.com/pledge</text>
+</svg>

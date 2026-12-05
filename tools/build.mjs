@@ -64,6 +64,32 @@ function undertakingKeyHtml() {
 </div>`;
 }
 
+// The pledge's take part box (brief 12), on its own page under its cards: the
+// badge, the line and the badge's code to copy, and Share. The words show with
+// scripts off; the keys appear only when assets/pledge.js runs. Nothing is kept
+// and nothing is sent: there is no list of names.
+function pledgeTakeHtml(site, s) {
+  const address = `${(site.address || 'https://qriouscoding.com').replace(/\/$/, '')}${s.url}`;
+  const line = `Trying to code for humanity: ${address}`;
+  const md = `[![Trying to code for humanity](code-for-humanity-badge.svg)](${address})`;
+  const html = `<a href="${address}"><img src="code-for-humanity-badge.svg" alt="Trying to code for humanity" width="240" height="40"></a>`;
+  const copy = (id, words) => `<pre><code id="${id}">${escapeHtml(words)}</code></pre>
+<button type="button" class="pledge-key" data-pledge-copy="${id}" hidden>Copy</button>`;
+  return `<aside class="pledge-take" data-pledge-take aria-labelledby="pledge-take-title">
+<h2 id="pledge-take-title">Say so on your own project</h2>
+<p><img src="/assets/pledge-badge.svg" alt="A small dark badge with gold words: Trying to code for humanity" width="240" height="40"></p>
+<p><a href="/assets/pledge-badge.svg" download="code-for-humanity-badge.svg">Download the badge</a>, and keep it beside your project's files, so nothing calls back to this site.</p>
+<h3>A line for a read-me or the foot of a page</h3>
+${copy('pledge-line', line)}
+<h3>The badge, in a read-me on GitHub</h3>
+${copy('pledge-md', md)}
+<h3>The badge, on a web page</h3>
+${copy('pledge-html', html)}
+<p><button type="button" class="pledge-key" data-pledge-share data-address="${escapeHtml(address)}" data-words="Solutions, not cages. I'm trying to code for humanity. Want to try with me? #CodeForHumanity" hidden>Share the pledge</button></p>
+<p class="pledge-said" data-pledge-said aria-live="polite"></p>
+</aside>`;
+}
+
 // The line a search engine or a pasted link shows: plain words, cut at a word.
 function plainLine(html, max = 155) {
   const text = String(html)
@@ -203,8 +229,11 @@ export function build() {
   const undertaking = stations.find((s) => s.section === 'undertaking');
   const made = stations.find((s) => s.section === 'evidence' && /made-the-same-way/.test(s.slug));
   const undertakingAt = undertaking ? stations.indexOf(undertaking) : -1;
+  // The pledge (brief 12) is for anyone who codes, so the method's condition
+  // never dims it, though it sits on the thread after the Undertaking.
+  const isBeyond = (s, i) => undertakingAt >= 0 && i > undertakingAt && s.section !== 'pledge';
   const stationHtml = (s, i) => {
-    const beyond = undertakingAt >= 0 && i > undertakingAt;
+    const beyond = isBeyond(s, i);
     const condition = beyond
       ? `<p class="condition-line" data-condition-line hidden><a href="#station-${undertaking.id}">The method is free on one condition</a></p>`
       : '';
@@ -247,7 +276,7 @@ ${contributionsHtml(site, made)}
   // The map: the thread in miniature at the edge of the screen.
   const map = `<nav class="map" data-map aria-label="Map of the thread">
 <ol>
-${stations.map((s, i) => `<li><a data-map-dot href="#station-${s.id}"${undertakingAt >= 0 && i > undertakingAt ? ' data-beyond' : ''}><span class="map-label">${inline(s.title)}</span></a></li>`).join('\n')}
+${stations.map((s, i) => `<li><a data-map-dot href="#station-${s.id}"${isBeyond(s, i) ? ' data-beyond' : ''}><span class="map-label">${inline(s.title)}</span></a></li>`).join('\n')}
 </ol>
 </nav>
 `;
@@ -307,6 +336,7 @@ ${threadList}
     ? guideHtml({ sheets, pledge: undertaking.cards[0] ? undertaking.cards[0].html : '', key: undertakingKeyHtml() })
     : '';
   const guideHead = `\n<link rel="stylesheet" href="/assets/guide.css?v=${v}">\n<script src="/assets/guide.js?v=${v}" defer></script>`;
+  const pledgeHead = `\n<script src="/assets/pledge.js?v=${v}" defer></script>`;
 
   // A plain page for every station.
   stations.forEach((s, n) => {
@@ -324,11 +354,11 @@ ${next ? `<a rel="next" href="${next.url}"><span class="filing">On</span> ${inli
 <h1>${inline(s.title)}</h1>
 ${details ? `<p class="details">${details}</p>` : ''}
 <div class="cards">${cardsHtml(s)}</div>
-${s.section === 'undertaking' ? `${undertakingKeyHtml()}\n` : ''}${s.section === 'guide' ? `${guideTool}\n` : ''}${exhibitHtml(s.meta)}
+${s.section === 'undertaking' ? `${undertakingKeyHtml()}\n` : ''}${s.section === 'guide' ? `${guideTool}\n` : ''}${s.section === 'pledge' ? `${pledgeTakeHtml(site, s)}\n` : ''}${exhibitHtml(s.meta)}
 ${s.section === 'procedures' ? `${contributionsHtml(site, made)}\n` : ''}${along}
 </article>`;
     const description = s.meta.summary || (s.cards[0] ? plainLine(s.cards[0].html) : '');
-    add(`${s.section}/${s.slug}/index.html`, page({ title: s.title, description, url: s.url, bodyClass: `station section-${s.section}`, main, site, build, world: s.world, script: s.section === 'undertaking' || s.section === 'guide', head: s.section === 'guide' && guideTool ? guideHead : '' }), s.url);
+    add(`${s.section}/${s.slug}/index.html`, page({ title: s.title, description, url: s.url, bodyClass: `station section-${s.section}`, main, site, build, world: s.world, script: s.section === 'undertaking' || s.section === 'guide', head: s.section === 'guide' && guideTool ? guideHead : s.section === 'pledge' ? pledgeHead : '' }), s.url);
   });
 
   // A page for each part that has stations.

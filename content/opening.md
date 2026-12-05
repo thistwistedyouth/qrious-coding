@@ -13,5 +13,6 @@ A collaboration hub and a podcast: real projects, the people behind them, and go
 
 ## The ethos
 Make your own world better, and other people's. The method is free on one condition: that what you make helps a person, a place or the planet. **Let's make this place nicer.**
+And for anyone who writes code: [the pledge, Code for humanity](/pledge/code-for-humanity/). Solutions, not cages.
 
 The opening: the first screen of the home page, above the Notice. The top lines are the headline, the line under it and the words on the key; each card below is one sheet. Change the words and push.

@@ -850,6 +850,35 @@ a.contribute:hover { border-color: var(--moon); }
 .kept { margin: 1.25rem 0 0; font-size: 0.85rem; color: var(--moon-dim); max-width: var(--measure); }
 .station-page .contributions { margin-top: 2rem; }
 
+/* THE PLEDGE (brief 12): the take part box on its own page. The keys show only
+   when the script runs; with scripts off the words are there to copy by hand. */
+.pledge-take {
+  margin: 2rem 0 0;
+  padding: 1.1rem 0 0;
+  border-top: 1px dashed var(--ink-line);
+  max-width: var(--measure);
+}
+.pledge-take h2 { font-family: var(--title); font-size: 1.3rem; margin: 0 0 0.75rem; }
+.pledge-take h3 { font-family: var(--title); font-size: 0.95rem; margin: 1.25rem 0 0.4rem; color: var(--moon); }
+.pledge-take pre { background: var(--ink-soft); color: var(--moon); border: 1px solid var(--ink-line); padding: 0.75rem 0.9rem; margin: 0; border-radius: 3px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.pledge-take img { display: block; max-width: 100%; height: auto; }
+.pledge-take [hidden] { display: none; }
+button.pledge-key {
+  min-height: 44px;
+  margin: 0.4rem 0 0;
+  padding: 0.4rem 1.2rem;
+  border: 1px solid var(--moon-dim);
+  border-radius: 999px;
+  background: none;
+  color: var(--moon);
+  font-family: var(--title);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+button.pledge-key:hover { border-color: var(--moon); }
+.pledge-said { min-height: 1.5em; margin: 0.5rem 0 0; font-size: 0.9rem; color: var(--moon-dim); }
+
 /* Less motion: a still thread, with everything else there. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

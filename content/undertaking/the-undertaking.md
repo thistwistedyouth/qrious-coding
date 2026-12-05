@@ -22,3 +22,6 @@ Press **I undertake this** and this sheet is stamped with today's date. The date
 
 ## Who does this help?
 Every blank form in the kit begins with that question, and so does every brief this site was built from. A session reads the answer before it builds anything. If there is no answer yet, that is the first thing to plan.
+
+## Wider than this site
+The Undertaking is the condition for using this method. [The pledge, Code for humanity](/pledge/code-for-humanity/), goes wider: eleven lines for anyone who writes code, with or without AI, with or without this site.

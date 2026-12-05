@@ -74,3 +74,4 @@ Every session ends with this shape, in plain words, under 25 lines.
 | `content/journal/` | The journal: how this site was made, one entry at a time | Every leg adds one |
 | `content/opening.md` | The home page's first screen: what the site is and what you get | Changing the words a first-time visitor reads first |
 | `content/guide/`, `tools/guide.mjs`, `assets/guide.js` | The Guide: seven sheets of questions and the files handed back (`_sheets.md` holds the words at the top of each sheet) | Changing the Guide, its door or what it keeps |
+| `content/pledge/`, `assets/pledge.js`, `assets/pledge-badge.svg` | The pledge, Code for humanity (brief 12): its words, and the take part box on its own page (badge, lines to copy, Share); nothing kept, nothing sent | Changing the pledge, the badge or how people take part |

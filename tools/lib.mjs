@@ -16,6 +16,7 @@ export const SITE = path.join(ROOT, 'site');
 export const SECTIONS = [
   { key: 'notice', title: 'The Notice', code: 'NOT', world: 'pasting' },
   { key: 'undertaking', title: 'The Undertaking', code: 'UND', world: 'pasting' },
+  { key: 'pledge', title: 'The Pledge', code: 'PLG', world: 'pasting' },
   { key: 'journey', title: 'The Journey', code: 'JNY', world: 'pasting' },
   { key: 'procedures', title: 'The Procedures', code: 'PRC', world: 'repo' },
   { key: 'forms', title: 'The Forms', code: 'FRM', world: 'repo' },

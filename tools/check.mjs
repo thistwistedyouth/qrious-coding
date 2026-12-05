@@ -288,7 +288,9 @@ const LEGS = {
         'Leg 3: the key (data-undertake) or its plain line is missing from the home page.',
       ),
     () => {
-      const beyond = stations.length - 1 - stations.findIndex((s) => s.section === 'undertaking');
+      // The pledge (brief 12) sits after the Undertaking but is for anyone, so it is never beyond.
+      const at = stations.findIndex((s) => s.section === 'undertaking');
+      const beyond = stations.filter((s, i) => i > at && s.section !== 'pledge').length;
       check(
         count(home(), /data-condition-line/g) === beyond && count(home(), /data-beyond/g) === beyond * 2,
         'Leg 3: every station beyond the Undertaking (and its dot on the map) can show the one condition.',
@@ -514,6 +516,49 @@ const LEGS = {
       );
     },
     () => check(!/guide\.(js|css)/.test(home()), 'Brief 10: the home page does not carry the Guide\'s script or styles.', 'Brief 10: the home page loads the Guide\'s files; they belong to the Guide\'s page only.'),
+  ],
+  // Brief 12 (docs/steps/12-the-pledge.md): the pledge, Code for humanity.
+  12: [
+    () => {
+      const i = stations.findIndex((s) => s.section === 'pledge');
+      const li = (home().match(/<li class="station[^"]*" id="station-pledge-[^"]*"[^>]*>/) || [''])[0];
+      check(
+        i === 2 && stations[1].section === 'undertaking' && !!li && !/data-beyond/.test(li),
+        'Brief 12: the pledge sits straight after the Undertaking and is never dimmed by its condition.',
+        'Brief 12: the pledge is not the third station, or it carries data-beyond.',
+      );
+    },
+    () => {
+      const words = textOf('pledge');
+      const names = ['People first.', 'Solutions, not cages.', 'Honest by design.', 'Keep the least.', 'Safe for the vulnerable.', 'Open to everyone.', 'Light on the planet.', 'Humans decide.', 'Share what I learn.', 'Own my mistakes.', 'Look after myself.'];
+      check(
+        names.every((n) => words.includes(n)) && /Want to try with me\?/.test(words) && /Fly By Words/.test(words),
+        'Brief 12: the pledge holds its eleven lines, the invitation and the worked example.',
+        'Brief 12: a line of the pledge, the invitation or the Fly By Words example is missing.',
+      );
+    },
+    () => {
+      const f = pageFor('/pledge/code-for-humanity/');
+      const p = f ? read(f) : '';
+      check(
+        /data-pledge-take/.test(p) && /\/assets\/pledge\.js/.test(p) && /download="code-for-humanity-badge\.svg"/.test(p) && !!pageFor('/assets/pledge-badge.svg') && !/pledge\.js/.test(home()),
+        "Brief 12: the pledge's own page has the badge to download, the lines to copy and Share; its script is on that page only.",
+        'Brief 12: the take part box, the badge or pledge.js is missing, or pledge.js is on the home page.',
+      );
+    },
+    () => {
+      const f = pageFor('/assets/pledge.js');
+      const js = f ? read(f) : '';
+      check(
+        !!js && !/fetch\(|XMLHttpRequest|sendBeacon|WebSocket|\.submit\(|localStorage|sessionStorage/.test(js),
+        'Brief 12: taking the pledge keeps nothing and sends nothing; there is no list of names.',
+        'Brief 12: pledge.js must not send or keep anything.',
+      );
+    },
+    () => {
+      const ok = ['opening.md', 'undertaking/the-undertaking.md'].every((f) => read(path.join(CONTENT, f)).includes('/pledge/code-for-humanity/'));
+      check(ok, 'Brief 12: the opening and the Undertaking point to the pledge.', 'Brief 12: the opening or the Undertaking has no link to /pledge/code-for-humanity/.');
+    },
   ],
 };
 
