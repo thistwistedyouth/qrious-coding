@@ -4,6 +4,8 @@
 
 THE GUIDE AND THE OPENING (brief 10, journal 026 and 027). The home page now opens with what the site is and what you get, then the Notice. The Guide is a new part after the Forms: seven sheets of questions on `/guide/the-guide/`, four files handed back filled in, open once the Undertaking is made, answers kept on the visitor's own device. STAGE 1 ONLY: no sign-in, no payment. Before it: three new Forms (brief 9), and the relay of eight legs, done. Clive's one list is `CHECKLIST.md`.
 
+AFTER IT, 14:50: a new Watch for card on Tests and switches, the antivirus that blocks your own test (journal 028, `docs/GOTCHAS.md` 16c). Clive has still to say whether the fix held.
+
 ## Next
 
 1. Clive walks `CHECKLIST.md`: first, delete the stray folder at the host.
