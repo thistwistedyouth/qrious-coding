@@ -35,6 +35,7 @@ HOW THEY ARE USED: every procedure ends with a WATCH FOR card drawn from here, i
 ## Procedure 3, Talk it through before anything is built
 
 12. THE CHEAPEST TIME TO CHANGE YOUR MIND IS BEFORE THE BUILD. HAPPENED: this site's hosting changed from GitHub's free pages to a real server, and seven procedures became eight, in a few minutes of notes, because nothing had been built yet (`content/journal/006-a-real-server.md`).
+12a. THE WALL WITH THE BACK DOOR OPEN. What you see: nothing, which is the trouble: a page that asks for payment, and the same words free to read a click away. Why: in a public repo every file is public, and on a plain-files site a page cannot be locked; anyone with its address can open it. The fix: what is paid for lives somewhere private and is handed over by the checkout, not by the site; and what has already been public stays readable in the repo's history, so make the paid thing new. HAPPENED: this site, 5 Dec, 15:35: a pay-as-you-feel wall was asked for around the templates, and the templates were in this repo. Caught in the talk, before anything was built (brief 11, journal 029).
 
 ## Procedure 2, Write the rules once
 

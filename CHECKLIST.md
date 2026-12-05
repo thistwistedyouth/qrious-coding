@@ -33,13 +33,28 @@ To give any of these, open a session on this repo and say it in your own words, 
 ## 4. Open questions (yours, no hurry; `docs/PLAN.md`, section 11)
 
 - [ ] THE OPENING (5 Dec): the headline and three sheets at the top of the home page are a first draft in your voice, not your words. Keep, change or strike each line (`content/opening.md`).
-- [ ] THE GUIDE (5 Dec): walk its seven sheets once on your phone. Then decide stage 2 (a sign-in) and stage 3 (contributions): each changes what the site promises.
+- [ ] THE GUIDE (5 Dec): walk its seven sheets once on your phone. Stages 2 and 3 are decided (15:37): see part 5, the members' door.
 - [ ] The collaboration hub and the podcast: a name and a first date for each, when you have them.
 
 - [ ] Should the undertaking also be terms that bind? (A question for your reviewer.)
 - [ ] Whose name stands on the site as its owner, and is the one privacy line enough?
 - [ ] Does your filmed journey of the build go on the site?
 
-## 5. When you change something later
+## 5. The members' door (brief 11): the things only you can set up
+
+Do these in any order. Type passwords and bank details into those sites yourself, never into a chat.
+
+- [ ] THE CHECKOUT. Open a free account at ko-fi.com in your own name or the name you want behind it, and connect how you want to be paid, on Ko-fi's own pages.
+  You should see: a page of your own with an address like ko-fi.com/yourname. That address is not a secret; give it to a session.
+- [ ] THE CHAT. In Discord, press the plus at the foot of the left-hand column, choose Create My Own, and name the server. Then make an invitation link set to never expire.
+  You should see: a link beginning discord.gg. Keep it for the pack; do not post it on the open site.
+- [ ] A PRIVATE HOME FOR THE PACK. On GitHub, open github.com/new, name it `qrious-coding-members`, choose Private, press Create repository.
+  You should see: an empty repo with a padlock beside its name.
+- [ ] THE NAME. Say which name stands behind the door: yours, the Department, or Qrious Threads.
+- [ ] A word with whoever does your accounts: money in is income, and tax on digital sales is theirs to advise on.
+
+Then say to a session on this repo: "the door is ready", with the Ko-fi address. It builds the pack and the door (legs B and C of `docs/steps/11-the-members-door.md`).
+
+## 6. When you change something later
 
 Say what you want to a session on this repo. It writes a line in `content/`, runs the quick round, pushes once and opens the live site to look. If anything looks wrong after a push, open the site in a private window first (`docs/GOTCHAS.md`, "New page, old styles").

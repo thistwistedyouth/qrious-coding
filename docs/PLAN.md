@@ -165,7 +165,7 @@ Clive, 4 Dec: "I want to set it up as a website on a server so people can see ho
 - Consent for the video; whether it shows a face or only the screen.
 - Whether his filmed journey of the build goes on the site.
 
-- THE GUIDE'S STAGES 2 AND 3 (5 Dec): a real sign-in, then contributions through it. Each needs something outside these plain files (a membership service), stores an email address, and changes three written promises: "an undertaking you make, not a lock", contributions "never a wall", and nothing stored about a visitor. Until he decides, the Guide opens on the Undertaking alone.
+- THE MEMBERS' DOOR (5 Dec, 15:37, DECIDED; it was "the Guide's stages 2 and 3"): one pay-as-you-feel door run by an outside checkout service (Ko-fi), nothing allowed as a payment; behind it the Guide, a filled pack and the community (Discord); the method, the blank kit and the journal stay free. Three legs, `docs/steps/11-the-members-door.md`. It changes three written promises ("an undertaking you make, not a lock", contributions "never a wall", nothing stored about a visitor), and the new words go live only in the push that opens the door. STILL HIS: the checkout account, the chat, a private repo for the pack, and which name stands behind it.
 
 ## 12. Later (not in this relay)
 
