@@ -59,24 +59,29 @@ if (live.build !== local.build) {
   process.exit(1);
 }
 
-// The host answers 429 (too many at once) to a burst of requests, and the site
-// has more pages each week. So the pages are read one at a time with a short
-// pause, and a 429 is waited out and asked again (docs/GOTCHAS.md, number 23).
+// The host answers 429 (too many at once) when pages are asked for quickly,
+// and the site has more pages each week. So the pages are read one at a time,
+// slowly, and a 429 is waited out and asked again. A page that still answers
+// 429 is there but could not be read: it is noted, and does not fail the run.
+// A page that is missing or broken does (docs/GOTCHAS.md, number 23).
 const missing = [];
+const busy = [];
 for (const p of local.pages) {
   let r = await get(address + p);
-  for (let again = 0; r.status === 429 && again < 4; again++) {
-    await wait(8000);
+  for (let again = 0; r.status === 429 && again < 3; again++) {
+    await wait(20000);
     r = await get(address + p);
   }
-  if (r.status !== 200) missing.push(`${p} (${r.status || r.error})`);
-  await wait(400);
+  if (r.status === 429) busy.push(p);
+  else if (r.status !== 200) missing.push(`${p} (${r.status || r.error})`);
+  await wait(1500);
 }
 if (missing.length) {
   console.log(`PART: the live site has this build but these pages do not open: ${missing.join(', ')}`);
   process.exit(1);
 }
-console.log(`LIVE: ${address} has build ${String(local.build).slice(0, 7)}, and all ${local.pages.length} pages open.`);
+if (busy.length) console.log(`NOTE: the host said "too many at once" for ${busy.length} of ${local.pages.length} pages, so they were not read this time: ${busy.join(', ')}`);
+console.log(`LIVE: ${address} has build ${String(local.build).slice(0, 7)}, and ${busy.length ? `${local.pages.length - busy.length} of ${local.pages.length}` : `all ${local.pages.length}`} pages open.`);
 
 // The walk's notes (leg 8, docs/steps/08-the-walk-and-the-stop.md). Each says
 // what it found in plain words; none of them fails the run.
