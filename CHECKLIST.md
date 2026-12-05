@@ -32,6 +32,10 @@ To give any of these, open a session on this repo and say it in your own words, 
 
 ## 4. Open questions (yours, no hurry; `docs/PLAN.md`, section 11)
 
+- [ ] THE OPENING (5 Dec): the headline and three sheets at the top of the home page are a first draft in your voice, not your words. Keep, change or strike each line (`content/opening.md`).
+- [ ] THE GUIDE (5 Dec): walk its seven sheets once on your phone. Then decide stage 2 (a sign-in) and stage 3 (contributions): each changes what the site promises.
+- [ ] The collaboration hub and the podcast: a name and a first date for each, when you have them.
+
 - [ ] Should the undertaking also be terms that bind? (A question for your reviewer.)
 - [ ] Whose name stands on the site as its owner, and is the one privacy line enough?
 - [ ] Does your filmed journey of the build go on the site?

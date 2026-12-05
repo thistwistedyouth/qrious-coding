@@ -1,6 +1,6 @@
 # Qrious Coding: project instructions for Claude Code
 
-Purpose: the rules and the map every session needs | Read when: every session, first | Reviewed: 2026-12-04
+Purpose: the rules and the map every session needs | Read when: every session, first | Reviewed: 2026-12-05
 
 ## What this is
 
@@ -26,7 +26,7 @@ Clive is not a coder. Plain words, exact steps, and explain any jargon the first
 - **The ethos (`docs/PLAN.md`, section 1a).** The method is free on one condition: it is used to make things that help other people or the planet. "Let's make this place nicer." Every part keeps to it, never preaches it, and gives no figure about energy or water without its source beside it.
 - **Clear for all.** Every instruction a learner follows is in plain words with exact steps and "you should see". The Department's voice frames titles and openings; it never replaces a clear step.
 - **It works for everyone.** Every part can be read with scripts switched off, with Less motion asked for by the device, by keyboard alone, and on a phone held upright (try 390 by 664). There is always a plain Index one tap away. Nothing flashes.
-- **Nothing is stored about a visitor.** No cookies, no analytics, no forms. The one thing kept is on the visitor's own device (which stations they have seen), and the site says so.
+- **Nothing is stored about a visitor.** No cookies, no analytics, no form that sends anything, nothing to sign up for. What is kept is on the visitor's own device only (the date of the undertaking, which stations they have seen, and their answers in the Guide), each with a way to forget it, and the site says so. The Guide has fields and no `form` element: nothing typed is sent anywhere (brief 10). A sign-in or a payment would change this rule and is Clive's to decide first (`docs/PLAN.md`, section 11).
 - **The content is plain text files in `content/`.** Adding a file adds a page with the design applied. A session never makes Clive touch the layout to add words.
 - **The journal is part of the work.** Every leg adds one entry to `content/journal/`: the date, what Clive asked in his own words, what was built, and the address of the change on GitHub.
 - **Clive's asides go in too.** A thought he mentions in passing (what else he is working on, how it feels, what he noticed) becomes its own short journal entry, `kind: aside`, in his own words, added by whichever session hears it, with any picture he sends (checked for anything private first, and a line in `docs/EXHIBITS.md`). Clive, 4 Dec: "My aside thoughts can also be included so if I give them to you please throw them into the site as you see fit."
@@ -72,3 +72,5 @@ Every session ends with this shape, in plain words, under 25 lines.
 | `docs/GOTCHAS.md` | Watch for: every snag that really tripped this build or Clive's other projects, by procedure | Writing a procedure, the Evidence or the Forms; ADD A LINE whenever something trips a leg or Clive |
 | `docs/EXHIBITS.md` | One line for each of Clive's pictures in `content/exhibits/`, and where it belongs | Writing a station that could show one; ADD A LINE when a picture is added |
 | `content/journal/` | The journal: how this site was made, one entry at a time | Every leg adds one |
+| `content/opening.md` | The home page's first screen: what the site is and what you get | Changing the words a first-time visitor reads first |
+| `content/guide/`, `tools/guide.mjs`, `assets/guide.js` | The Guide: seven sheets of questions and the files handed back (`_sheets.md` holds the words at the top of each sheet) | Changing the Guide, its door or what it keeps |

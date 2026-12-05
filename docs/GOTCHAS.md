@@ -61,6 +61,11 @@ HOW THEY ARE USED: every procedure ends with a WATCH FOR card drawn from here, i
 3. THE PAGE THAT STOPPED WHILE THE RELAY RAN ON. What you see: nothing. HAPPENED: Fly By Words, 4 Dec: a leg left a fault in the front page, the controls were gone for every visitor for about ninety minutes, and six more legs were built on top, because no check opened the page. The fix: a check that the page starts, before every save. It is the first thing a relay builds.
 4. A BLOCK TO COPY WIDER THAN THE PHONE. What you see: a page that can be dragged sideways on a phone. Why: a block of text to copy does not wrap by default, so one long line makes the whole page as wide as the line. The fix: the block wraps inside its sheet. HAPPENED: this build, 5 Dec, the first two pages with a block to copy; found by measuring the page at 390 wide before the push.
 
+## The Guide and the opening (brief 10, 5 Dec)
+
+21. THE FIRST SCREEN THAT DID NOT FIT. HAPPENED here on 5 Dec: the new opening was written, the checks passed, and on a phone its way on sat below the bottom of the screen: a first screen that reads as a dead end. No check measures that. It was found only by taking a picture at 390 by 664 and looking. The fix: fewer words, and its three sheets side by side to swipe. A picture of the first screen, looked at, before every push that changes it.
+22. A PROMISE CHANGED BY A FEATURE. HAPPENED here on 5 Dec: "behind a sign in ... and eventually a donations paywall" was asked for in one line, and three things the site promises in writing stood in its way (not a lock; never a wall; nothing stored). Said before anything was built, it became three stages and one was built. Read what the project has promised before planning a gate, a sign-in or a payment.
+
 ## And one that is not a snag
 
 13. THE NAME YOU WANT MAY BE GONE. qriouscode.com was taken, and unused. Have a second name ready.

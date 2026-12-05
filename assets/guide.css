@@ -1,0 +1,99 @@
+/* Qrious Coding: THE GUIDE (brief 10, docs/steps/10-the-guide-and-the-opening.md).
+   Loaded by the Guide's own page only. The site's look: sheets of warm paper on
+   the night, and the thread's colour for the way on and nothing else. Motion is
+   stopped for Less motion by the block in site.css, which covers every page. */
+
+.guide { margin-top: 2.5rem; scroll-margin-top: calc(var(--mast) + 0.5rem); }
+.guide [hidden] { display: none !important; }
+.guide > h2 { font-size: clamp(1.6rem, 6vw, 2.1rem); margin-bottom: 1rem; }
+.guide .sheet { margin: 0 0 1rem; min-width: 0; }
+.guide .sheet h4 { font-family: var(--title); font-size: 1.1rem; line-height: 1.15; margin: 0 0 0.7rem; padding-bottom: 0.45rem; border-bottom: 1px solid var(--paper-edge); }
+.g-door .undertaking-key { justify-content: flex-start; margin: 1.25rem 0 0; }
+
+/* The seven knots: where you are on the thread of sheets. */
+.g-knots { list-style: none; display: flex; align-items: center; margin: 0 0 1.25rem; padding: 0; }
+.g-knots li { display: flex; align-items: center; flex: 1; }
+.g-knots li:last-child { flex: none; }
+.g-knots li::after { content: ""; flex: 1; height: 2px; background: var(--ink-line); }
+.g-knots li:last-child::after { display: none; }
+.g-knots li.is-done::after { background: var(--thread-soft); }
+.g-knot { width: 44px; height: 44px; border: 0; background: none; padding: 0; display: grid; place-items: center; cursor: pointer; flex: none; }
+.g-knot:disabled { cursor: default; }
+.g-knot i { width: 0.9rem; height: 0.9rem; border-radius: 50%; border: 2px solid var(--ink-line); background: var(--ink); display: block; transition: box-shadow 0.4s, border-color 0.4s, background 0.4s; }
+.is-done .g-knot i { border-color: var(--thread); background: var(--thread-soft); }
+.is-here .g-knot i { border-color: var(--thread); background: var(--thread); box-shadow: 0 0 0 5px var(--thread-soft), 0 0 18px var(--thread); }
+
+.g-sheet > .filing { margin: 0 0 0.2rem; }
+.g-sheet > h3 { font-size: clamp(1.7rem, 7.5vw, 2.4rem); margin: 0 0 0.6rem; }
+.g-sheet > h3:focus { outline: none; }
+.g-office { margin: 0 0 1.1rem; color: var(--moon-dim); font-style: italic; }
+
+.g-field { margin: 0 0 1rem; }
+.g-field:last-child { margin-bottom: 0; }
+.g-field > label, .g-q { display: block; font-weight: 700; margin: 0 0 0.25rem; }
+.g-hint { display: block; margin: 0 0 0.4rem; color: var(--paper-dim); font-size: 0.9rem; }
+.g-dim { color: var(--paper-dim); font-size: 0.9rem; }
+.guide input[type="text"], .guide textarea, .guide select {
+  width: 100%;
+  font: inherit;
+  background: #fffdf7;
+  color: var(--paper-ink);
+  border: 1px solid var(--paper-edge);
+  border-bottom: 2px solid var(--paper-dim);
+  border-radius: 3px;
+  padding: 0.6rem 0.7rem;
+  min-height: 44px;
+}
+.guide textarea { min-height: 6.5rem; resize: vertical; line-height: 1.45; }
+.guide textarea.g-tall { min-height: 11rem; }
+.guide input:focus-visible, .guide textarea:focus-visible, .guide select:focus-visible { outline: 3px solid var(--thread); outline-offset: 2px; }
+
+.g-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.g-pills.g-col { flex-direction: column; }
+.g-pills label { position: relative; display: block; }
+.g-pills input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.g-pill { display: flex; align-items: center; gap: 0.55rem; min-height: 44px; padding: 0.45rem 0.9rem; border: 1px solid var(--paper-dim); border-radius: 999px; background: #fffdf7; }
+.g-pills.g-col .g-pill { border-radius: 6px; }
+.g-pill::before { content: ""; width: 0.9rem; height: 0.9rem; border: 2px solid var(--paper-dim); border-radius: 50%; flex: none; }
+.g-pills.g-box .g-pill::before { border-radius: 3px; }
+.g-pills input:checked + .g-pill { background: var(--paper-ink); color: var(--paper); border-color: var(--paper-ink); }
+.g-pills input:checked + .g-pill::before { background: var(--paper); border-color: var(--paper); }
+.g-pills input:disabled + .g-pill { opacity: 0.75; }
+.g-pills input:focus-visible + .g-pill { outline: 3px solid var(--thread); outline-offset: 2px; }
+
+.g-see { margin: 0.9rem 0 0; padding-top: 0.7rem; border-top: 1px dashed var(--paper-edge); font-size: 0.95rem; }
+.g-see b { font-family: var(--type); font-weight: 400; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--paper-dim); display: block; }
+.g-mode { font-size: 1.2rem; padding: 0.35rem 1rem; letter-spacing: 0.2em; }
+
+.g-leg { display: grid; grid-template-columns: 2.4rem 1fr; gap: 0.25rem 0.75rem; padding: 0 0 1rem; margin: 0 0 1rem; border-bottom: 1px solid var(--paper-edge); }
+.g-leg > div { min-width: 0; }
+.g-leg .g-n { font-family: var(--title); font-weight: 700; font-size: 1.9rem; line-height: 1; color: var(--paper-dim); }
+.guide .sheet .g-leg h4 { border: 0; padding: 0; margin: 0 0 0.3rem; font-size: 1.05rem; }
+.g-leg .g-field { margin: 0.5rem 0 0; }
+.g-stop { grid-column: 1 / -1; margin: 0.6rem 0 0; }
+.g-stop .stamp { font-size: 0.78rem; }
+
+.g-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.8rem; }
+.g-tabs button { min-height: 44px; padding: 0.4rem 0.9rem; border: 1px solid var(--paper-dim); border-radius: 6px; background: #fffdf7; color: var(--paper-ink); cursor: pointer; font-family: var(--type); font-size: 0.78rem; letter-spacing: 0.04em; }
+.g-tabs button[aria-pressed="true"] { background: var(--paper-ink); color: var(--paper); border-color: var(--paper-ink); }
+.g-where { margin: 0 0 0.6rem; font-size: 0.95rem; }
+.guide pre.g-out { margin: 0; background: var(--ink); color: var(--moon); padding: 0.9rem; border-radius: 3px; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; font-family: var(--type); font-size: 0.8rem; line-height: 1.5; max-height: 26rem; overflow-y: auto; }
+.g-copyrow { display: flex; align-items: center; gap: 0.75rem; margin: 0.7rem 0 0; flex-wrap: wrap; }
+.g-copied { font-family: var(--type); font-size: 0.78rem; color: var(--paper-dim); }
+.g-ghost { min-height: 44px; padding: 0.5rem 1rem; border: 1px solid var(--paper-dim); border-radius: 999px; background: none; color: var(--paper-ink); font: inherit; cursor: pointer; }
+
+.g-need { margin: 0 0 1rem; padding: 0.6rem 0.8rem; border: 1px solid var(--stamp); border-left-width: 4px; border-radius: 3px; background: rgba(157, 59, 42, 0.18); }
+.g-way { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-top: 1.25rem; flex-wrap: wrap; }
+.g-way .g-on { margin-left: auto; }
+.g-on { min-height: 52px; padding: 0.8rem 1.6rem; border: 0; border-radius: 999px; background: var(--thread); color: var(--ink); font-family: var(--title); font-weight: 700; font-size: 1.05rem; cursor: pointer; box-shadow: 0 0 0 6px rgba(240, 180, 76, 0.12), 0 0 40px rgba(240, 180, 76, 0.25); }
+.g-on:hover { box-shadow: 0 0 0 6px rgba(240, 180, 76, 0.22), 0 0 48px rgba(240, 180, 76, 0.4); }
+.g-back { min-height: 44px; padding: 0.5rem 1rem; border: 1px solid var(--ink-line); border-radius: 999px; background: none; color: var(--moon-dim); cursor: pointer; font-family: var(--type); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.g-back:hover { border-color: var(--moon-dim); color: var(--moon); }
+.g-kept { margin: 1.5rem 0 0; font-size: 0.85rem; color: var(--moon-dim); }
+
+@media (forced-colors: active) {
+  .g-on, .g-knot i, .g-pill { border: 2px solid CanvasText; }
+}
+@media print {
+  .g-knots, .g-way, .g-kept, .g-copyrow, .g-tabs { display: none; }
+}

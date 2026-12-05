@@ -19,6 +19,7 @@ export const SECTIONS = [
   { key: 'journey', title: 'The Journey', code: 'JNY', world: 'pasting' },
   { key: 'procedures', title: 'The Procedures', code: 'PRC', world: 'repo' },
   { key: 'forms', title: 'The Forms', code: 'FRM', world: 'repo' },
+  { key: 'guide', title: 'The Guide', code: 'GDE', world: 'repo' },
   { key: 'evidence', title: 'The Evidence', code: 'EVD', world: 'relay' },
   { key: 'journal', title: 'The Journal', code: 'JNL', world: 'relay' },
 ];

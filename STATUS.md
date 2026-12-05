@@ -2,15 +2,18 @@
 
 ## Now (2026-12-05)
 
-THREE NEW FORMS (brief 9, journal 024 and 025): the set-up prompt, the words, and Go fast or safe, from Clive's chat of 5 Dec. Before it: THE RELAY IS DONE: all eight legs. Leg 8, the walk (`docs/steps/08-the-walk-and-the-stop.md`, journal 021), opened every page at four sizes, by keyboard, with Less motion and with scripts off, and mended what it found: every station's own page had been opening half way down (since the stop, about 17:00); the Notice's stamp ran off a 320-wide phone; the Down arrow skipped the rest of a long card. Pages are now asked for fresh after every push. Clive's one list is `CHECKLIST.md`.
+THE GUIDE AND THE OPENING (brief 10, journal 026 and 027). The home page now opens with what the site is and what you get, then the Notice. The Guide is a new part after the Forms: seven sheets of questions on `/guide/the-guide/`, four files handed back filled in, open once the Undertaking is made, answers kept on the visitor's own device. STAGE 1 ONLY: no sign-in, no payment. Before it: three new Forms (brief 9), and the relay of eight legs, done. Clive's one list is `CHECKLIST.md`.
 
 ## Next
 
 1. Clive walks `CHECKLIST.md`: first, delete the stray folder at the host.
-2. Anything after that is a new brief in `docs/steps/` (numbered from 9), from Clive's words or a line in `IDEAS.md` he chooses.
+2. Anything after that is a new brief in `docs/steps/` (numbered from 11), from Clive's words or a line in `IDEAS.md` he chooses.
 
 ## Waiting for Clive (all in `CHECKLIST.md`; none of it stops the site)
 
+- The opening's words (`content/opening.md`): a first draft, his to keep, change or strike (5 Dec).
+- The Guide: stage 2 (a sign-in) and stage 3 (contributions through it), each a change to what the site promises (`docs/PLAN.md`, section 11).
+- The collaboration hub and the podcast: named on the opening as coming; nothing built.
 - The words marked new on [The words](content/forms/3-the-words.md): keep, change or strike each (5 Dec).
 - The stray folder (`public_html/public_html/` on the server): delete the inner one.
 - Who Spam Radio, Qrious Bee, Fly By Words and Qrious Therapy help, a line each in his words.
@@ -23,6 +26,7 @@ THREE NEW FORMS (brief 9, journal 024 and 025): the set-up prompt, the words, an
 
 - [x] Legs 1 to 7 (`docs/RELAY.md`)
 - [x] Leg 8, the walk and the stop
+- [x] Brief 10, the Guide (stage 1) and the opening
 - [ ] Clive: `CHECKLIST.md`
 
 ## Known issues

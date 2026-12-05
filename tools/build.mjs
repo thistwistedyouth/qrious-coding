@@ -6,7 +6,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { ROOT, CONTENT, SITE, SECTIONS, loadContent, escapeHtml, inline, longDate } from './lib.mjs';
+import { ROOT, CONTENT, SITE, SECTIONS, loadContent, parseFile, splitCards, renderCard, escapeHtml, inline, longDate } from './lib.mjs';
+import { loadSheets, guideHtml } from './guide.mjs';
 import { makeZip } from './zip.mjs';
 
 const REPO = 'https://github.com/thistwistedyouth/qrious-coding';
@@ -121,7 +122,7 @@ function worldHtml(world) {
 // The styles and the script are linked with the build's number (?v=...), so a
 // browser that kept an old copy fetches the new one after every push
 // (docs/GOTCHAS.md, "New page, old styles").
-function page({ title, description, url, bodyClass, main, site, build, world, after = '', script = false }) {
+function page({ title, description, url, bodyClass, main, site, build, world, after = '', script = false, head = '' }) {
   const name = site.title || 'Qrious Coding';
   const fullTitle = title === name ? name : `${title} | ${name}`;
   const address = (site.address || 'https://qriouscoding.com').replace(/\/$/, '');
@@ -145,7 +146,7 @@ function page({ title, description, url, bodyClass, main, site, build, world, af
 <meta name="theme-color" content="#0e1117">
 <link rel="stylesheet" href="/assets/site.css?v=${String(build).slice(0, 7)}">
 <link rel="preload" href="/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/atkinson-hyperlegible-400.woff2" as="font" type="font/woff2" crossorigin>${script ? `\n<script src="/assets/site.js?v=${String(build).slice(0, 7)}" defer></script>` : ''}
+<link rel="preload" href="/assets/fonts/atkinson-hyperlegible-400.woff2" as="font" type="font/woff2" crossorigin>${script ? `\n<script src="/assets/site.js?v=${String(build).slice(0, 7)}" defer></script>` : ''}${head}
 </head>
 <body class="${bodyClass}">
 ${world ? worldHtml(world) + '\n' : ''}<a class="skip" href="#main">Skip to the words</a>
@@ -251,15 +252,36 @@ ${stations.map((s, i) => `<li><a data-map-dot href="#station-${s.id}"${undertaki
 </nav>
 `;
 
-  // Home: the Notice as the first screen, then the thread.
+  // THE OPENING (brief 10, docs/PLAN.md, section 4, part 12): the first screen,
+  // above the Notice. What the site is and what a person gets from it, in plain
+  // words, from content/opening.md: the headline, one line, a sheet for each
+  // card, and one way on, to the Notice.
+  const openingFile = path.join(CONTENT, 'opening.md');
+  const opening = fs.existsSync(openingFile) ? parseFile(fs.readFileSync(openingFile, 'utf8')) : null;
+  const openingCards = opening ? splitCards(opening.body).map(renderCard).filter((c) => c.heading) : [];
+  const openingHtml = opening && opening.meta.title
+    ? `<section class="opening" data-opening aria-labelledby="opening-title">
+<p class="filing">${escapeHtml(site.department || 'Department of Qrious Threads')}</p>
+<h1 id="opening-title">${inline(opening.meta.title)}</h1>
+<p class="opening-line">${inline(opening.meta.line || '')}</p>
+<div class="opening-cards" tabindex="0" role="group" aria-label="What this site is: ${openingCards.length} sheets, swipe sideways on a phone">
+${openingCards.map((c) => `<section class="sheet"><h2>${inline(c.heading)}</h2>${c.html}</section>`).join('\n')}
+</div>
+<p class="way-on"><a href="#notice">${escapeHtml(opening.meta['way-on'] || 'Read the Notice')}</a></p>
+</section>
+`
+    : '';
+  const nh = openingHtml ? 'h2' : 'h1';
+
+  // Home: the opening, then the Notice, then the thread.
   const notice = stations.find((s) => s.section === 'notice');
   const filed = notice && notice.meta.date ? ` <span>Filed ${longDate(notice.meta.date)}</span>` : '';
-  const home = `<article class="notice" aria-labelledby="notice-title">
+  const home = `${openingHtml}<article class="notice" id="notice" aria-labelledby="notice-title">
 <div class="notice-sheet">
 <p class="letterhead"><span>${escapeHtml(site.department || 'Department of Qrious Threads')}</span><span>${escapeHtml(site.office || 'Office of Working Methods')}</span></p>
 <p class="filing">${escapeHtml(notice ? notice.filing : '')}${filed}</p>
-<div class="notice-title"><h1 id="notice-title">${notice ? inline(notice.title) : 'Notice'}</h1><p class="stamp notice-stamp"><span>Free,</span> <span>on one condition</span></p></div>
-<div class="notice-body">${notice ? cardsHtml(notice) : ''}</div>
+<div class="notice-title"><${nh} id="notice-title" class="notice-h">${notice ? inline(notice.title) : 'Notice'}</${nh}><p class="stamp notice-stamp"><span>Free,</span> <span>on one condition</span></p></div>
+<div class="notice-body">${notice ? cardsHtml(notice, openingHtml ? 3 : 2) : ''}</div>
 </div>
 <p class="way-on"><a href="${undertaking ? `#station-${undertaking.id}` : '#thread'}">${escapeHtml(site['way-on'] || 'Follow the thread')}</a></p>
 </article>
@@ -278,6 +300,14 @@ ${threadList}
     '/',
   );
 
+  // The Guide's sheets (brief 10): on the Guide's own page, under its cards.
+  const sheets = loadSheets();
+  const v = String(build).slice(0, 7);
+  const guideTool = undertaking && sheets.length === 7
+    ? guideHtml({ sheets, pledge: undertaking.cards[0] ? undertaking.cards[0].html : '', key: undertakingKeyHtml() })
+    : '';
+  const guideHead = `\n<link rel="stylesheet" href="/assets/guide.css?v=${v}">\n<script src="/assets/guide.js?v=${v}" defer></script>`;
+
   // A plain page for every station.
   stations.forEach((s, n) => {
     const prev = stations[n - 1];
@@ -294,11 +324,11 @@ ${next ? `<a rel="next" href="${next.url}"><span class="filing">On</span> ${inli
 <h1>${inline(s.title)}</h1>
 ${details ? `<p class="details">${details}</p>` : ''}
 <div class="cards">${cardsHtml(s)}</div>
-${s.section === 'undertaking' ? `${undertakingKeyHtml()}\n` : ''}${exhibitHtml(s.meta)}
+${s.section === 'undertaking' ? `${undertakingKeyHtml()}\n` : ''}${s.section === 'guide' ? `${guideTool}\n` : ''}${exhibitHtml(s.meta)}
 ${s.section === 'procedures' ? `${contributionsHtml(site, made)}\n` : ''}${along}
 </article>`;
     const description = s.meta.summary || (s.cards[0] ? plainLine(s.cards[0].html) : '');
-    add(`${s.section}/${s.slug}/index.html`, page({ title: s.title, description, url: s.url, bodyClass: `station section-${s.section}`, main, site, build, world: s.world, script: s.section === 'undertaking' }), s.url);
+    add(`${s.section}/${s.slug}/index.html`, page({ title: s.title, description, url: s.url, bodyClass: `station section-${s.section}`, main, site, build, world: s.world, script: s.section === 'undertaking' || s.section === 'guide', head: s.section === 'guide' && guideTool ? guideHead : '' }), s.url);
   });
 
   // A page for each part that has stations.

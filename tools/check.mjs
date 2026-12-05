@@ -482,6 +482,39 @@ const LEGS = {
       );
     },
   ],
+  // Brief 10 (docs/steps/10-the-guide-and-the-opening.md): the opening on the
+  // home page, and the Guide on its own page.
+  10: [
+    () => {
+      const h = home();
+      const at = h.indexOf('data-opening');
+      check(
+        at > 0 && at < h.indexOf('class="notice"') && /<p class="way-on"><a href="#notice">/.test(h) && count(h.slice(at, h.indexOf('class="notice"')), /<section class="sheet">/g) >= 3,
+        'Brief 10: the home page opens with what the site is and what you get, then one way on to the Notice.',
+        'Brief 10: the opening is missing from the home page, is not above the Notice, has fewer than three sheets or no way on to the Notice.',
+      );
+    },
+    () => {
+      const f = pageFor('/guide/the-guide/');
+      const g = f ? read(f) : '';
+      const plainPart = (g.match(/data-guide-plain>[\s\S]*?<\/ol>/) || [''])[0];
+      check(
+        /data-guide-root/.test(g) && count(g, /data-sheet="/g) === 7 && count(plainPart, /<li><strong>/g) === 7 && /data-undertaking-key/.test(g) && /\/assets\/guide\.js/.test(g),
+        'Brief 10: the Guide has its door, seven sheets, and the seven questions as a plain sheet with scripts off.',
+        'Brief 10: the Guide page lacks its door, its seven sheets or the plain sheet of seven questions.',
+      );
+    },
+    () => {
+      const f = pageFor('/assets/guide.js');
+      const js = f ? read(f) : '';
+      check(
+        !!js && !/fetch\(|XMLHttpRequest|sendBeacon|WebSocket|\.submit\(/.test(js) && /'qc-guide'/.test(js) && /removeItem\(KEY\)/.test(js),
+        'Brief 10: the Guide sends nothing anywhere; its answers are kept on the device under one name and can be forgotten.',
+        'Brief 10: the Guide\'s script must send nothing, keep its answers under qc-guide only, and be able to forget them.',
+      );
+    },
+    () => check(!/guide\.(js|css)/.test(home()), 'Brief 10: the home page does not carry the Guide\'s script or styles.', 'Brief 10: the home page loads the Guide\'s files; they belong to the Guide\'s page only.'),
+  ],
 };
 
 for (const [leg, checks] of Object.entries(LEGS)) {

@@ -90,6 +90,12 @@ THE WHOLE SITE IS ONE THREAD. It runs from the top of the page to the bottom, an
    Each card's "who it helps" line is in his words or waits for them; never guessed.
 10. BY THE CLOCK (added 4 Dec, 17:18, section 1a). The whole making of this site on one line of hours, from the journal's own dates and times: the first question, the site live, each leg, each aside. In the Evidence, beside what it cost in sessions.
 
+11. THE GUIDE (added 5 Dec, brief 10; Clive: "the magic summarised which guides them through creating a great project"). A part of its own on the thread, after the Forms. Seven sheets of questions (who does this help, pour, what exists already, go fast or safe, what may it keep and what must it never do, the first three legs, your baton), and four files handed back filled in: the baton, `CLAUDE.md`, `docs/RELAY.md` and the set-up prompt. STAGE 1, BUILT: it opens once the Undertaking is made on the device; a door, not a lock; the answers are kept on the visitor's own device and nowhere else. STAGES 2 AND 3 (a sign-in, then contributions through it) are NOT BUILT and are Clive's to decide (section 11).
+
+12. THE OPENING (added 5 Dec, brief 10; Clive: "sell the idea at the top of what the site is and what people can get from it"). The home page's first screen, above the Notice, from `content/opening.md`: a headline, one line, three sheets (what you get, what it is becoming, the ethos), and one way on, to the Notice. It sells by saying plainly what is here; it adds no boast (section 1a).
+
+13. WHAT IT IS BECOMING (Clive, 5 Dec, 12:40; NOT BUILT): "a collaboration hub and podcast to document the real life projects and people behind them and good working practice to make your own world and others better. Our ethos." Named on the opening as coming. A real person appears only with their consent (`CLAUDE.md`).
+
 ## 5. The look (fresh; not the Department's beige and black)
 
 - A NIGHT ARCHIVE. Deep ink for the space, one thread of warm light through it, and DOCUMENTS ON WARM PAPER: each card is a sheet with a filing number, a stamp, a ruled line.
@@ -159,6 +165,8 @@ Clive, 4 Dec: "I want to set it up as a website on a server so people can see ho
 - Consent for the video; whether it shows a face or only the screen.
 - Whether his filmed journey of the build goes on the site.
 
+- THE GUIDE'S STAGES 2 AND 3 (5 Dec): a real sign-in, then contributions through it. Each needs something outside these plain files (a membership service), stores an email address, and changes three written promises: "an undertaking you make, not a lock", contributions "never a wall", and nothing stored about a visitor. Until he decides, the Guide opens on the Undertaking alone.
+
 ## 12. Later (not in this relay)
 
 `IDEAS.md`.
@@ -191,3 +199,4 @@ THE TOOLS
 - The checks of legs 2 to 7 are in `tools/check.mjs` (`LEGS`). Each set switches on when that leg's brief, `docs/steps/0N-*.md`, exists. A leg may mend its own checks to keep the plan better, and says so in its brief.
 - `.github/workflows/publish.yml`: on a push to `main`, the quick round, then the upload by FTP with TLS (FTP-Deploy-Action 4.3.5, which keeps its list of uploaded files on the server as `.qrious-coding-uploaded.json` and removes only those), then the live read. The four locked settings: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, `FTP_FOLDER` (optional, ends in `/`, default `public_html/`).
 - Plain Node (22 or later), nothing to install.
+- Brief 10 (`docs/steps/10-the-guide-and-the-opening.md`): the part `guide` (in `SECTIONS`, after `forms`, code `GDE`). `content/opening.md`: top lines `title` (the headline), `line`, `way-on`; each card with a heading is one sheet. On the home page: `section.opening[data-opening]` with the page's one `h1`, then `article.notice#notice` whose title is `h2.notice-h` and whose cards are `h3`. `content/guide/_sheets.md` (the underline keeps it off the thread): seven cards, each a title, the Office's line and a line beginning "You should see:". `tools/guide.mjs` (`loadSheets`, `guideHtml`) builds `section.guide#the-guide[data-guide-root]` on the Guide's own page: `[data-guide-plain]` (scripts off), `[data-guide-door]` (the Undertaking's first card and its key), `[data-guide]` with `[data-sheet="1"]` to `"7"`, `[data-guide-knots]`, `[data-guide-next]`, `[data-guide-back]`, `[data-guide-need]`, `[data-guide-tab]`, `[data-guide-copy]`, `[data-guide-forget]`; every field's id and name begins `g-`. `assets/guide.js` and `assets/guide.css` are loaded by that page only. The third thing kept on the device: `localStorage` `qc-guide` (the answers, as one JSON text). No `form` element anywhere.
