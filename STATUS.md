@@ -1,8 +1,8 @@
 # Status
 
-## Now (2026-12-04)
+## Now (2026-12-05)
 
-THE RELAY IS DONE: all eight legs. Leg 8, the walk (`docs/steps/08-the-walk-and-the-stop.md`, journal 021), opened every page at four sizes, by keyboard, with Less motion and with scripts off, and mended what it found: every station's own page had been opening half way down (since the stop, about 17:00); the Notice's stamp ran off a 320-wide phone; the Down arrow skipped the rest of a long card. Pages are now asked for fresh after every push. Clive's one list is `CHECKLIST.md`.
+THREE NEW FORMS (brief 9, journal 024 and 025): the set-up prompt, the words, and Go fast or safe, from Clive's chat of 5 Dec. Before it: THE RELAY IS DONE: all eight legs. Leg 8, the walk (`docs/steps/08-the-walk-and-the-stop.md`, journal 021), opened every page at four sizes, by keyboard, with Less motion and with scripts off, and mended what it found: every station's own page had been opening half way down (since the stop, about 17:00); the Notice's stamp ran off a 320-wide phone; the Down arrow skipped the rest of a long card. Pages are now asked for fresh after every push. Clive's one list is `CHECKLIST.md`.
 
 ## Next
 
@@ -11,6 +11,7 @@ THE RELAY IS DONE: all eight legs. Leg 8, the walk (`docs/steps/08-the-walk-and-
 
 ## Waiting for Clive (all in `CHECKLIST.md`; none of it stops the site)
 
+- The words marked new on [The words](content/forms/3-the-words.md): keep, change or strike each (5 Dec).
 - The stray folder (`public_html/public_html/` on the server): delete the inner one.
 - Who Spam Radio, Qrious Bee, Fly By Words and Qrious Therapy help, a line each in his words.
 - A sentence or two for the relay era; a check of the eras' dates.

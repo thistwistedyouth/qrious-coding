@@ -54,6 +54,13 @@ HOW THEY ARE USED: every procedure ends with a WATCH FOR card drawn from here, i
 
 17. THE OLD DECISION STILL FOLLOWED. What you see: a session doing what was said last week, not today. Why: the new decision went in as a new line and the old one still stood. The fix: say which line a new decision replaces, and mark the old one. HAPPENED: Fly By Words, 30 Nov 2026, the rule on when to run the long tests changed twice in a day; the new line names the one it replaces.
 
+## The Forms: the set-up prompt, the words, the two ways (brief 9, 5 Dec)
+
+1. THE BLANK ANSWERS. What you see: a sheet of questions comes back with lines left empty, and the session asks again or guesses without saying. The fix: one sentence in the prompt, "a blank means take the recommendation", and the guesses listed under "I decided for you". HAPPENED: Fly By Words, 5 Dec, three lines of a sheet.
+2. ONE WORD, TWO MEANINGS. What you see: a plan that reads well and is built wrong. HAPPENED: Fly By Words, 5 Dec: "looks" meant the picture one deck plays and a whole saved screen, until there were three words (visuals, looks, sets). The fix: give one of the jobs a new word and write both down.
+3. THE PAGE THAT STOPPED WHILE THE RELAY RAN ON. What you see: nothing. HAPPENED: Fly By Words, 4 Dec: a leg left a fault in the front page, the controls were gone for every visitor for about ninety minutes, and six more legs were built on top, because no check opened the page. The fix: a check that the page starts, before every save. It is the first thing a relay builds.
+4. A BLOCK TO COPY WIDER THAN THE PHONE. What you see: a page that can be dragged sideways on a phone. Why: a block of text to copy does not wrap by default, so one long line makes the whole page as wide as the line. The fix: the block wraps inside its sheet. HAPPENED: this build, 5 Dec, the first two pages with a block to copy; found by measuring the page at 390 wide before the push.
+
 ## And one that is not a snag
 
 13. THE NAME YOU WANT MAY BE GONE. qriouscode.com was taken, and unused. Have a second name ready.

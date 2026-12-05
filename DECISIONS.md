@@ -1,5 +1,7 @@
 # Decisions (one line each, newest first; Clive's own words in quotes)
 
+- 2026-12-05, 11:46: THE TWO WAYS, HIS WORDS AND A SET-UP PROMPT GO ON THE SITE: "we need distinction of go fast or safe.. Creating terms unique to my working practice would be good as well as a prompt people could use to set their ai up to support them working like this.. Are you able to create this and also add it to Qriouscoding.com as diary records and resources?" Built as Forms 2 to 4 and journal 024 and 025 (`docs/steps/09-the-words-the-two-ways-and-the-set-up-prompt.md`). The words marked new are his to keep, change or strike.
+
 - 2026-12-04, 17:43: CONSENT IS IN for the eye-communication story: "Consent for the eye-communication video. Given.. will just use image." A still picture, not the video. How the picture goes in (what is cropped or blurred) is being agreed with Clive before any file is added; until then Why it matters stays "Exhibit pending".
 - 2026-12-04, 17:43: RENTHERAPY, WHO IT HELPS: "people looking for self reflection and to embark on a journey of change"; a site because YouTube links "gave adverts" (`docs/PLAN.md`, section 4, part 9; journal 019). The contributions link: "Not yet."
 

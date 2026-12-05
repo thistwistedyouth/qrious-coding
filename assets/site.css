@@ -155,6 +155,7 @@ h3 { font-size: 1.15rem; margin: 0 0 0.5rem; }
 
 /* Documents on warm paper: a filing number, a ruled line. */
 .cards { display: grid; gap: 1rem; }
+.cards > * { min-width: 0; }
 .sheet {
   position: relative;
   background: var(--paper);
@@ -178,7 +179,8 @@ h3 { font-size: 1.15rem; margin: 0 0 0.5rem; }
 .sheet blockquote { margin: 0 0 0.75rem; padding-left: 0.9rem; border-left: 3px solid var(--paper-edge); font-style: italic; }
 code, pre { font-family: var(--type); font-size: 0.88em; }
 .sheet code { background: rgba(29, 27, 23, 0.07); padding: 0.05em 0.3em; border-radius: 2px; }
-.sheet pre { background: var(--ink); color: var(--moon); padding: 0.9rem; overflow-x: auto; border-radius: 3px; }
+/* A block to copy wraps inside its sheet: on a phone a long line once pushed the whole page wider than the screen (brief 9). */
+.sheet pre { background: var(--ink); color: var(--moon); padding: 0.9rem; overflow-x: auto; border-radius: 3px; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; }
 .sheet pre code { background: none; padding: 0; }
 
 /* THE NOTICE: one Department document on the first screen. */
